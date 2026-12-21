@@ -190,6 +190,57 @@ namespace geetRPCS.UI.Modern
             finally { _netGate.Release(); }
         }
 
+        // ------------------------------------------------------------------
+        // Plain image URLs (fallback icons, custom URL large keys)
+        // ------------------------------------------------------------------
+        public static Task<ImageSource> GetUrlImageAsync(string url)
+        {
+            if (!FallbackIcons.IsImageUrl(url)) return Task.FromResult<ImageSource>(null);
+            return _assets.GetOrAdd("url:" + url, _ => LoadUrlAsync(url));
+        }
+
+        private static async Task<ImageSource> LoadUrlAsync(string url)
+        {
+            string disk = Path.Combine(CacheDir, "url_" + Hash(url) + ".img");
+            try
+            {
+                if (File.Exists(disk))
+                {
+                    var cached = Decode(await File.ReadAllBytesAsync(disk).ConfigureAwait(false));
+                    if (cached != null) return cached;
+                }
+                byte[] bytes;
+                await _netGate.WaitAsync().ConfigureAwait(false);
+                try
+                {
+                    using var resp = await _http.GetAsync(url).ConfigureAwait(false);
+                    if (!resp.IsSuccessStatusCode) { _assets.TryRemove("url:" + url, out _); return null; }
+                    bytes = await resp.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+                }
+                finally { _netGate.Release(); }
+                var img = Decode(bytes);
+                if (img != null)
+                {
+                    try { Directory.CreateDirectory(CacheDir); await File.WriteAllBytesAsync(disk, bytes).ConfigureAwait(false); }
+                    catch { }
+                }
+                else _assets.TryRemove("url:" + url, out _);
+                return img;
+            }
+            catch (Exception ex)
+            {
+                _assets.TryRemove("url:" + url, out _);
+                LogService.Log($"Image URL load failed ({url}): {ex.Message}", "DEBUG", "PresenceStudio");
+                return null;
+            }
+        }
+
+        private static string Hash(string s)
+        {
+            var h = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(s));
+            return Convert.ToHexString(h, 0, 12).ToLowerInvariant();
+        }
+
         private static ImageSource Decode(byte[] bytes)
         {
             if (bytes == null || bytes.Length == 0) return null;

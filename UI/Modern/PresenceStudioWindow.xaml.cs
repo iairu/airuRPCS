@@ -50,6 +50,8 @@ namespace geetRPCS.UI.Modern
         private readonly ListCollectionView _supportedView;
         private readonly ListCollectionView _suggestionsView;
         private readonly List<PresetChipViewModel> _presets;
+        private readonly List<FallbackIconChipViewModel> _icons;
+        private const string CustomIconId = "custom";
         private readonly DispatcherTimer _searchTimer;
         private PresenceCardViewModel _editing;
         private bool _scanning;
@@ -101,6 +103,17 @@ namespace geetRPCS.UI.Modern
             _presets = PresencePresets.All.Select(p => new PresetChipViewModel(p)).ToList();
             PresetList.ItemsSource = _presets;
             SelectPreset(_host.ActivePreset, apply: false);
+
+            IconsLabel.Text = L.StudioIconsLabel ?? "ICON FOR APPS WITHOUT THEIR OWN ARTWORK";
+            CustomIconApply.Content = L.StudioIconApply ?? "Use";
+            ModernWpf.Controls.Primitives.ControlHelper.SetPlaceholderText(CustomIconBox, L.StudioIconUrlPlaceholder ?? "https://… image URL (PNG / JPG / GIF)");
+            _icons = FallbackIcons.All
+                .Select(i => new FallbackIconChipViewModel(i.Id, i.Name, i.Url, i.Url == null ? "RPC" : null))
+                .ToList();
+            _icons.Add(new FallbackIconChipViewModel(CustomIconId, L.StudioIconCustom ?? "Your own image URL…", null, "URL"));
+            IconList.ItemsSource = _icons;
+            SelectIcon(_host.FallbackIcon, apply: false);
+            _ = LoadIconChipsAsync();
 
             _supportedView = new ListCollectionView(_supported);
             _suggestionsView = new ListCollectionView(_suggestions);
@@ -226,7 +239,9 @@ namespace geetRPCS.UI.Modern
         private async Task LoadLargeImageAsync(PresenceCardViewModel c)
         {
             string appId = c.AssetApplicationId, key = c.AssetKey;
-            var img = await PresenceImages.GetDiscordAssetAsync(appId, key);
+            var img = FallbackIcons.IsImageUrl(key)
+                ? await PresenceImages.GetUrlImageAsync(key)
+                : await PresenceImages.GetDiscordAssetAsync(appId, key);
             // A later edit may have changed the key while we were downloading.
             if (appId == c.AssetApplicationId && key == c.AssetKey) c.LargeImage = img;
         }
@@ -249,6 +264,85 @@ namespace geetRPCS.UI.Modern
             _host.SetPreset(preset.Id);
             foreach (var c in _supported.Concat(_suggestions)) c.RefreshPreview();
             UpdateSummary();
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        // ------------------------------------------------------------------
+        // Fallback icon
+        // ------------------------------------------------------------------
+        private async Task LoadIconChipsAsync()
+        {
+            foreach (var chip in _icons)
+            {
+                if (chip.Url != null) chip.Image = await PresenceImages.GetUrlImageAsync(chip.Url);
+                else if (chip.Id == FallbackIcons.DefaultId)
+                    chip.Image = await PresenceImages.GetDiscordAssetAsync(
+                        _host.Config?.Discord?.ApplicationId, FallbackIcons.DefaultLogoKey);
+            }
+            await RefreshCustomChipImageAsync();
+        }
+
+        private async Task RefreshCustomChipImageAsync()
+        {
+            var custom = _icons.First(i => i.Id == CustomIconId);
+            string url = FallbackIcons.IsImageUrl(_host.FallbackIcon) ? _host.FallbackIcon : null;
+            custom.Image = url != null ? await PresenceImages.GetUrlImageAsync(url) : null;
+        }
+
+        private void OnIconClick(object sender, RoutedEventArgs e)
+        {
+            if ((sender as FrameworkElement)?.DataContext is not FallbackIconChipViewModel chip) return;
+            if (chip.Id == CustomIconId)
+            {
+                foreach (var c in _icons) c.IsSelected = c == chip;
+                CustomIconPanel.Visibility = Visibility.Visible;
+                if (FallbackIcons.IsImageUrl(_host.FallbackIcon)) CustomIconBox.Text = _host.FallbackIcon;
+                IconDescription.Text = LanguageManager.Current.StudioIconCustomHint
+                    ?? "Paste a direct https link to an image (for example a bot's avatar) and press Use.";
+                CustomIconBox.Focus();
+                CustomIconBox.SelectAll();
+                return;
+            }
+            SelectIcon(chip.Id, apply: true);
+        }
+
+        private void OnCustomIconKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter) return;
+            e.Handled = true;
+            OnCustomIconApply(sender, e);
+        }
+
+        private void OnCustomIconApply(object sender, RoutedEventArgs e)
+        {
+            string url = CustomIconBox.Text?.Trim();
+            if (!FallbackIcons.IsImageUrl(url))
+            {
+                IconDescription.Text = LanguageManager.Current.StudioIconUrlInvalid
+                    ?? "That doesn't look like an https image link (max 256 characters).";
+                return;
+            }
+            SelectIcon(url, apply: true);
+        }
+
+        internal void SelectIcon(string setting, bool apply)
+        {
+            bool custom = FallbackIcons.IsImageUrl(setting);
+            string id = custom ? CustomIconId
+                : (FallbackIcons.All.Any(i => string.Equals(i.Id, setting, StringComparison.OrdinalIgnoreCase))
+                    ? setting.ToLowerInvariant() : FallbackIcons.DefaultId);
+            foreach (var c in _icons) c.IsSelected = c.Id == id;
+            CustomIconPanel.Visibility = custom ? Visibility.Visible : Visibility.Collapsed;
+            if (custom) CustomIconBox.Text = setting;
+            var L = LanguageManager.Current;
+            string name = _icons.First(c => c.Id == id).Name;
+            IconDescription.Text = id == FallbackIcons.DefaultId
+                ? (L.StudioIconDefaultHint ?? "Apps without their own Discord artwork show the airuRPCS logo.")
+                : string.Format(L.StudioIconChosenHint ?? "Apps without their own Discord artwork show “{0}” instead of the airuRPCS logo.", name);
+            if (!apply) return;
+            _host.SetFallbackIcon(custom ? setting : id);
+            foreach (var c in _supported.Concat(_suggestions)) c.RefreshPreview();
+            _ = RefreshCustomChipImageAsync();
             Changed?.Invoke(this, EventArgs.Empty);
         }
 

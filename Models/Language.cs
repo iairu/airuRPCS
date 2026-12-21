@@ -662,5 +662,21 @@ namespace geetRPCS.Models
         public string StudioCardOff { get; set; }
         [JsonPropertyName("studio_sample_window_title")]
         public string StudioSampleWindowTitle { get; set; }
+        [JsonPropertyName("studio_icons_label")]
+        public string StudioIconsLabel { get; set; }
+        [JsonPropertyName("studio_icon_apply")]
+        public string StudioIconApply { get; set; }
+        [JsonPropertyName("studio_icon_url_placeholder")]
+        public string StudioIconUrlPlaceholder { get; set; }
+        [JsonPropertyName("studio_icon_custom")]
+        public string StudioIconCustom { get; set; }
+        [JsonPropertyName("studio_icon_custom_hint")]
+        public string StudioIconCustomHint { get; set; }
+        [JsonPropertyName("studio_icon_url_invalid")]
+        public string StudioIconUrlInvalid { get; set; }
+        [JsonPropertyName("studio_icon_default_hint")]
+        public string StudioIconDefaultHint { get; set; }
+        [JsonPropertyName("studio_icon_chosen_hint")]
+        public string StudioIconChosenHint { get; set; }
     }
 }

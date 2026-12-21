@@ -462,6 +462,15 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         public void AddCustomApp(geetRPCS.Models.AppConfig app) => _coordinator.AddCustomApp(app);
         public void RemoveCustomApp(string process) => _coordinator.RemoveCustomApp(process);
 
+        public string FallbackIcon => SettingsService.Instance.FallbackIcon;
+        public void SetFallbackIcon(string idOrUrl)
+        {
+            SettingsService.Instance.FallbackIcon = idOrUrl;
+            _ = _coordinator.SaveSettingsAsync();
+            _coordinator.RefreshCurrentPresence();
+            Log($"Fallback icon set to '{idOrUrl}'", "INFO", "PresenceStudio");
+        }
+
         public void SetPreset(string presetId)
         {
             SettingsService.Instance.ActivePreset = presetId;

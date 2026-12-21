@@ -40,6 +40,9 @@ namespace geetRPCS.UI.Modern
         void AddCustomApp(AppConfig app);
         void RemoveCustomApp(string process);
         void SetPreset(string presetId);
+        /// <summary>Fallback icon setting: an id from FallbackIcons.All or an https URL.</summary>
+        string FallbackIcon { get; }
+        void SetFallbackIcon(string idOrUrl);
         /// <summary>Opens the classic full-library window (modal); may be null.</summary>
         Action OpenFullLibrary { get; }
     }
@@ -66,6 +69,27 @@ namespace geetRPCS.UI.Modern
         public string Label => $"{Preset.Emoji}  {Preset.Name}";
         public string Description => Preset.Description;
         public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value, nameof(IsSelected)); }
+    }
+
+    /// <summary>One choice in the "icon for apps without artwork" row.</summary>
+    internal sealed class FallbackIconChipViewModel : NotifyBase
+    {
+        private bool _isSelected;
+        private ImageSource _image;
+        public FallbackIconChipViewModel(string id, string name, string url, string glyph = null)
+        { Id = id; Name = name; Url = url; Glyph = glyph; }
+        public string Id { get; }
+        public string Name { get; }
+        public string Url { get; }
+        /// <summary>Text shown when there is no image (app logo / custom URL).</summary>
+        public string Glyph { get; }
+        public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value, nameof(IsSelected)); }
+        public ImageSource Image
+        {
+            get => _image;
+            set { if (Set(ref _image, value, nameof(Image))) Raise(nameof(HasImage)); }
+        }
+        public bool HasImage => _image != null;
     }
 
     internal sealed class PresenceCardViewModel : NotifyBase
@@ -229,7 +253,7 @@ namespace geetRPCS.UI.Modern
             HasOverride = ov != null;
 
             AssetApplicationId = !string.IsNullOrWhiteSpace(eff.ClientId) ? eff.ClientId : cfg?.Discord?.ApplicationId;
-            AssetKey = !string.IsNullOrWhiteSpace(eff.LargeKey) ? eff.LargeKey : cfg?.Discord?.Assets?.LargeImageKey;
+            AssetKey = FallbackIcons.ResolveLargeKey(eff, ov, cfg?.Discord?.Assets?.LargeImageKey, _host.FallbackIcon);
             Raise(nameof(AssetKey));
         }
 

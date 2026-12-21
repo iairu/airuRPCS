@@ -15,6 +15,7 @@
 using System;
 using System.Linq;
 using DiscordRPC;
+using geetRPCS.Models;
 using geetRPCS.Services;
 
 namespace geetRPCS.Utils
@@ -27,9 +28,13 @@ namespace geetRPCS.Utils
             // Effective entry so the user's largeKey/largeText override wins
             // over the apps.json value.
             var app = AppConfigManager.GetEffectiveApp(processName);
+            AppOverrideConfig ov = null;
+            if (app != null) SettingsService.Instance.AppOverrides.TryGetValue(app.Process, out ov);
             var assets = new Assets
             {
-                LargeImageKey = app?.LargeKey ?? fallback.LargeImageKey,
+                // Apps with no artwork of their own get the user's chosen
+                // fallback icon (an image URL) instead of the generic logo.
+                LargeImageKey = FallbackIcons.ResolveLargeKey(app, ov, fallback.LargeImageKey),
                 LargeImageText = app?.LargeText ?? fallback.LargeImageText,
                 SmallImageKey = "geetrpcs-small", // "Patented" key
                 SmallImageText = "airuRPCS"       // "Patented" text

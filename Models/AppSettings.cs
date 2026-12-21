@@ -50,6 +50,13 @@ namespace geetRPCS.Models
         /// first launch opens it automatically (scan + one-click setup).</summary>
         [JsonPropertyName("setupCompleted")]
         public bool SetupCompleted { get; set; } = false;
+
+        /// <summary>Fallback large image for apps without Discord artwork:
+        /// an id from FallbackIcons.All ("default" keeps the app logo) or an
+        /// https image URL.</summary>
+        [JsonPropertyName("fallbackIcon")]
+        public string FallbackIcon { get; set; } = "default";
+
         [JsonPropertyName("shortcutPreferences")]
         public ShortcutPreferences ShortcutPreferences { get; set; } = new ShortcutPreferences();
     }

@@ -311,5 +311,13 @@
   "studio_installed": "Installed",
   "studio_card_on": "ON",
   "studio_card_off": "OFF",
-  "studio_sample_window_title": "Untitled project"
+  "studio_sample_window_title": "Untitled project",
+  "studio_icons_label": "ICON FOR APPS WITHOUT THEIR OWN ARTWORK",
+  "studio_icon_apply": "Use",
+  "studio_icon_url_placeholder": "https://… image URL (PNG / JPG / GIF)",
+  "studio_icon_custom": "Your own image URL…",
+  "studio_icon_custom_hint": "Paste a direct https link to an image (for example a bot's avatar) and press Use.",
+  "studio_icon_url_invalid": "That doesn't look like an https image link (max 256 characters).",
+  "studio_icon_default_hint": "Apps without their own Discord artwork show the airuRPCS logo.",
+  "studio_icon_chosen_hint": "Apps without their own Discord artwork show “{0}” instead of the airuRPCS logo."
 }

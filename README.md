@@ -109,6 +109,7 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 - 🔍 **Scans your PC** (running apps, Start menu, installed programs) and lists *your* programs instead of the whole app database
 - 🪟 **Live Discord previews in a two-column grid** — click any card to switch that app on or off; changes apply instantly
 - 🎛️ **Quick styles** for every app at once: ✨ Witty · 🎯 Focused · 🪶 Minimal · 🔥 Locked in · 🕶️ Incognito · 🐧 **Linus** (rotating Linus Torvalds quotes via `{linus_text}` — *talk is cheap, show me the code*)
+- 🖼️ **Fun icon for apps without artwork** — swap the generic logo for Linus (Torvalds or LTT), Tux, 🗿, 🤓, 🔥, 💀, 🧠, ☕, 🦆, 🐸 or any image URL
 - ✎ Editing a presence is optional — the editor slides in beside the grid; programs geetRPCS doesn't know yet are offered as one-click suggestions
 - Opens automatically on first launch; afterwards via tray → **Manage Apps**
 

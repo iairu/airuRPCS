@@ -246,6 +246,28 @@ namespace Tests
                 AppConfigManager.Apps.All(a => !a.Process.Equals("myapp", StringComparison.OrdinalIgnoreCase)));
             AppConfigManager.Reload(); // restore real state for anything later
 
+            Console.WriteLine("Fallback icons (apps without artwork):");
+            {
+                const string def = "geetrpcs-logo";
+                var noArt = new AppConfig { Process = "gw2-64", LargeKey = def };
+                var scanned = new AppConfig { Process = "mytool", LargeKey = null };
+                var withArt = new AppConfig { Process = "fl64", LargeKey = "flstudio" };
+                string linusUrl = FallbackIcons.GetUrl("linus");
+                Check("linus icon is an https URL", FallbackIcons.IsImageUrl(linusUrl));
+                Check("every built-in icon URL fits Discord's 256-char key",
+                    FallbackIcons.All.All(i => i.Url == null || FallbackIcons.IsImageUrl(i.Url)));
+                Check("default setting keeps the app logo", FallbackIcons.ResolveLargeKey(noArt, null, def, "default") == def);
+                Check("unknown id keeps the app logo", FallbackIcons.ResolveLargeKey(noArt, null, def, "nope") == def);
+                Check("chosen icon replaces the generic logo", FallbackIcons.ResolveLargeKey(noArt, null, def, "linus") == linusUrl);
+                Check("chosen icon covers apps with no key at all", FallbackIcons.ResolveLargeKey(scanned, null, def, "tux") == FallbackIcons.GetUrl("tux"));
+                Check("apps with real artwork are untouched", FallbackIcons.ResolveLargeKey(withArt, null, def, "linus") == "flstudio");
+                Check("a hand-set large key wins over the fallback",
+                    FallbackIcons.ResolveLargeKey(noArt, new AppOverrideConfig { LargeKey = def }, def, "linus") == def);
+                Check("custom https URL is used as-is",
+                    FallbackIcons.ResolveLargeKey(noArt, null, def, "https://example.com/a.png") == "https://example.com/a.png");
+                Check("http (not https) URL is rejected", FallbackIcons.GetUrl("http://example.com/a.png") == null);
+            }
+
             Console.WriteLine("Presence presets (template precedence):");
             var presetCfg = AppCoordinator.GetDefaultConfig();
             var wittyApp = new AppConfig { Process = "fl64", AppName = "FL Studio", CustomDetails = "{witty_text}" };

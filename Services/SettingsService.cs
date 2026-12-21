@@ -96,6 +96,11 @@ namespace geetRPCS.Services
             get { lock (_lock) { return _settings.ActivePreset; } }
             set { lock (_lock) { _settings.ActivePreset = value; } }
         }
+        public string FallbackIcon
+        {
+            get { lock (_lock) { return _settings.FallbackIcon; } }
+            set { lock (_lock) { _settings.FallbackIcon = value; } }
+        }
         public bool SetupCompleted
         {
             get { lock (_lock) { return _settings.SetupCompleted; } }
