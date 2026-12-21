@@ -678,5 +678,75 @@ namespace geetRPCS.Models
         public string StudioIconDefaultHint { get; set; }
         [JsonPropertyName("studio_icon_chosen_hint")]
         public string StudioIconChosenHint { get; set; }
+        [JsonPropertyName("menu_keyboard_shortcuts")]
+        public string MenuKeyboardShortcuts { get; set; }
+        [JsonPropertyName("hk_window_title")]
+        public string HkWindowTitle { get; set; }
+        [JsonPropertyName("hk_title")]
+        public string HkTitle { get; set; }
+        [JsonPropertyName("hk_subtitle")]
+        public string HkSubtitle { get; set; }
+        [JsonPropertyName("hk_paused_note")]
+        public string HkPausedNote { get; set; }
+        [JsonPropertyName("hk_sound")]
+        public string HkSound { get; set; }
+        [JsonPropertyName("hk_restore_defaults")]
+        public string HkRestoreDefaults { get; set; }
+        [JsonPropertyName("hk_remove_all")]
+        public string HkRemoveAll { get; set; }
+        [JsonPropertyName("hk_field_tip")]
+        public string HkFieldTip { get; set; }
+        [JsonPropertyName("hk_reset_tip")]
+        public string HkResetTip { get; set; }
+        [JsonPropertyName("hk_remove_tip")]
+        public string HkRemoveTip { get; set; }
+        [JsonPropertyName("hk_not_set")]
+        public string HkNotSet { get; set; }
+        [JsonPropertyName("hk_action_pause")]
+        public string HkActionPause { get; set; }
+        [JsonPropertyName("hk_action_private")]
+        public string HkActionPrivate { get; set; }
+        [JsonPropertyName("hk_action_preview")]
+        public string HkActionPreview { get; set; }
+        [JsonPropertyName("hk_action_reload")]
+        public string HkActionReload { get; set; }
+        [JsonPropertyName("hk_action_stats")]
+        public string HkActionStats { get; set; }
+        [JsonPropertyName("hk_action_studio")]
+        public string HkActionStudio { get; set; }
+        [JsonPropertyName("hk_desc_pause")]
+        public string HkDescPause { get; set; }
+        [JsonPropertyName("hk_desc_private")]
+        public string HkDescPrivate { get; set; }
+        [JsonPropertyName("hk_desc_preview")]
+        public string HkDescPreview { get; set; }
+        [JsonPropertyName("hk_desc_reload")]
+        public string HkDescReload { get; set; }
+        [JsonPropertyName("hk_desc_stats")]
+        public string HkDescStats { get; set; }
+        [JsonPropertyName("hk_desc_studio")]
+        public string HkDescStudio { get; set; }
+        [JsonPropertyName("hk_default_is")]
+        public string HkDefaultIs { get; set; }
+        [JsonPropertyName("hk_no_default")]
+        public string HkNoDefault { get; set; }
+        [JsonPropertyName("hk_duplicate")]
+        public string HkDuplicate { get; set; }
+        [JsonPropertyName("hk_restored")]
+        public string HkRestored { get; set; }
+        [JsonPropertyName("hk_removed")]
+        public string HkRemoved { get; set; }
+        [JsonPropertyName("hk_press")]
+        public string HkPress { get; set; }
+        [JsonPropertyName("hk_needs_modifier")]
+        public string HkNeedsModifier { get; set; }
+        [JsonPropertyName("hk_unsupported")]
+        public string HkUnsupported { get; set; }
+        [JsonPropertyName("hk_taken")]
+        public string HkTaken { get; set; }
+        [JsonPropertyName("hk_saved")]
+        public string HkSaved { get; set; }
+        [JsonPropertyName("hk_balloon_failed")]
+        public string HkBalloonFailed { get; set; }
     }
 }
