@@ -1,5 +1,5 @@
 {
-  "_version": "1.3.1",
+  "_version": "1.3.2",
   "_comment_version": "Witty Texts Database Version - DO NOT REMOVE",
   "_comment_music_production": "========== MUSIC PRODUCTION ==========",
 
@@ -1742,5 +1742,442 @@
     "Lighting bake forever ⏳",
     "Unity Hub: 47 projects 📚",
     "Android build prayer 🙏"
+  ],
+
+  "_comment_games": "========== GAMES ==========",
+
+  "Gw2-64": [
+    "Farming Orr like it's 2012 ⚔️",
+    "Fashion Wars is the real endgame 👗",
+    "Waiting for the meta event 🐉",
+    "Mount-hopping across Tyria 🦅",
+    "Dodging in Fractals (mostly) 🌀",
+    "Map completion OCD activated 🗺️",
+    "Inventory full of mystery stuff 🎒",
+    "Checking the Trading Post again 💰"
+  ],
+
+  "aion2": [
+    "Wings out over Atreia 🪽",
+    "Daevas don't skip leg day 💪",
+    "Queueing for the Abyss ⚔️",
+    "Gear enchant roulette 🎰",
+    "Flying faster than my ping ✈️",
+    "Elyos or Asmodian? Yes. 🌗"
+  ],
+
+  "Wow": [
+    "LF1M tank, then go 🛡️",
+    "Mount up, gotta go fast 🐎",
+    "Rolling Need, sorry not sorry 🎲",
+    "Hearthstone on cooldown 🏠",
+    "Just one more dungeon 🏰",
+    "Leeroooy... 🫡",
+    "Fishing in Orgrimmar 🎣"
+  ],
+
+  "Wow-64": [
+    "LF1M tank, then go 🛡️",
+    "Mount up, gotta go fast 🐎",
+    "Rolling Need, sorry not sorry 🎲",
+    "Hearthstone on cooldown 🏠",
+    "Just one more dungeon 🏰",
+    "Leeroooy... 🫡",
+    "Fishing in Orgrimmar 🎣"
+  ],
+
+  "WowClassic": [
+    "LF1M tank, then go 🛡️",
+    "Mount up, gotta go fast 🐎",
+    "Rolling Need, sorry not sorry 🎲",
+    "Hearthstone on cooldown 🏠",
+    "Just one more dungeon 🏰",
+    "Leeroooy... 🫡",
+    "Fishing in Orgrimmar 🎣"
+  ],
+
+  "openmw": [
+    "Exploring Tamriel Rebuilt 🗺️",
+    "N'wah? How dare you 😤",
+    "Cliff racers. Again. 🦅",
+    "Silt strider to Balmora 🦗",
+    "Reading every single book 📚",
+    "Jumping to level Acrobatics 🦘"
+  ],
+
+  "Morrowind": [
+    "Exploring Tamriel Rebuilt 🗺️",
+    "Cliff racers. Again. 🦅",
+    "Missing every swing, as tradition 🗡️",
+    "Silt strider to Vivec 🦗",
+    "Stealing every fork 🍴",
+    "Waiting 24 hours by a fire 🔥"
+  ],
+
+  "osu!": [
+    "Click the circles! ⭕",
+    "Farming PP 📈",
+    "Just one more retry 🔁",
+    "Wrist warm-up pending 🖐️",
+    "Streaming jumps at 240 BPM 🥁",
+    "FC denied at 99% 😭"
+  ],
+
+  "wwm": [
+    "Wandering the Jianghu 🗡️",
+    "Kung fu, but on the rooftops 🥋",
+    "Learning a forbidden technique 📜",
+    "Taking the scenic route 🏞️",
+    "Tea break between duels 🍵",
+    "Wind-walking across Song China 🍃"
+  ],
+
+  "_comment_game_launchers": "========== GAME LAUNCHERS ==========",
+
+  "steam": [
+    "Browsing the backlog 📚",
+    "Wishlist grew again 🛒",
+    "Shader pre-caching... ⏳",
+    "Summer sale self-control: 0 💸",
+    "Deciding what to play for 40 min 🤔"
+  ],
+
+  "GalaxyClient": [
+    "DRM-free and happy 🕊️",
+    "Organizing all the launchers 🗂️",
+    "Checking for classic deals 💾",
+    "Backlog, but neatly sorted 📚"
+  ],
+
+  "_comment_development": "========== DEVELOPMENT ==========",
+
+  "Code": [
+    "It works on my machine 💻",
+    "Fixing one bug, making two 🐛",
+    "Ctrl+Shift+P to the rescue ⌨️",
+    "Extension count: too many 🧩",
+    "Tabs vs spaces, round 47 ⚔️",
+    "git blame says it was me 🫣",
+    "Stack Overflow in the other window 📚"
+  ],
+
+  "Cursor": [
+    "Pair programming with an AI 🤖",
+    "Tab, tab, tab, ship 🚀",
+    "Prompting harder than coding 💬",
+    "Reviewing what the AI wrote 👀",
+    "Vibe coding responsibly 🎧"
+  ],
+
+  "Zed": [
+    "Editing at 120 FPS ⚡",
+    "Rust-powered keystrokes 🦀",
+    "Multibuffer magic ✨",
+    "Too fast to procrastinate 🏎️",
+    "Collaborating in real time 👥"
+  ],
+
+  "OpenCode": [
+    "Agent is cooking 🧑‍🍳",
+    "Reading the diff very carefully 👀",
+    "Prompt engineering in progress 💬",
+    "Talk is cheap, show me the code 🐧"
+  ],
+
+  "Fork": [
+    "Untangling merge conflicts 🧶",
+    "Interactive rebase, wish me luck 🎢",
+    "Staging line by line ✂️",
+    "Cherry-picking the good stuff 🍒",
+    "Force push? Not today 🙅"
+  ],
+
+  "Wireshark": [
+    "Sniffing packets (legally) 🦈",
+    "Following the TCP stream 🌊",
+    "Who is spamming ARP? 🕵️",
+    "Filter: tcp.port == 443 🔍",
+    "The network is always guilty 🌐"
+  ],
+
+  "WinSCP": [
+    "Dragging files to the server 📤",
+    "Editing prod over SFTP 😬",
+    "Synchronizing directories 🔄",
+    "chmod 755 and pray 🙏"
+  ],
+
+  "filezilla": [
+    "Uploading via FTP like it's 2005 📡",
+    "Transfer queue: 1,337 files 📦",
+    "Overwrite? Yes to all 😅"
+  ],
+
+  "putty": [
+    "SSH'd into the mainframe 🖥️",
+    "sudo make me a sandwich 🥪",
+    "Tailing logs in the dark 📜",
+    "Typing commands, hoping it's not prod ⚠️"
+  ],
+
+  "_comment_notes_productivity": "========== NOTES & PRODUCTIVITY ==========",
+
+  "Obsidian": [
+    "Linking thoughts together 🔗",
+    "Graph view looks cool, does nothing 🕸️",
+    "Building a second brain 🧠",
+    "Plugin rabbit hole 🐇",
+    "Daily note, day 312 📅"
+  ],
+
+  "ONENOTE": [
+    "Scribbling in a notebook 📓",
+    "Section tabs: rainbow edition 🌈",
+    "Taking notes I'll never reread ✍️",
+    "Organizing pages of pages 🗂️"
+  ],
+
+  "anki": [
+    "Reviewing flashcards 🃏",
+    "Due cards: 482 😱",
+    "Spaced repetition grind 🧠",
+    "Again. Again. Good. 🔁",
+    "Memorizing the unmemorizable 📚"
+  ],
+
+  "soffice.bin": [
+    "Writing documents, freely 📝",
+    "Spreadsheet formulas go brrr 📊",
+    "Saving as .odt, proudly 💾",
+    "Fixing table formatting again 📐",
+    "Office suite without the subscription 🆓"
+  ],
+
+  "soffice": [
+    "Writing documents, freely 📝",
+    "Spreadsheet formulas go brrr 📊",
+    "Saving as .odt, proudly 💾",
+    "Fixing table formatting again 📐",
+    "Office suite without the subscription 🆓"
+  ],
+
+  "swriter": [
+    "Writing documents, freely 📝",
+    "Spreadsheet formulas go brrr 📊",
+    "Saving as .odt, proudly 💾",
+    "Fixing table formatting again 📐",
+    "Office suite without the subscription 🆓"
+  ],
+
+  "scalc": [
+    "Writing documents, freely 📝",
+    "Spreadsheet formulas go brrr 📊",
+    "Saving as .odt, proudly 💾",
+    "Fixing table formatting again 📐",
+    "Office suite without the subscription 🆓"
+  ],
+
+  "simpress": [
+    "Writing documents, freely 📝",
+    "Spreadsheet formulas go brrr 📊",
+    "Saving as .odt, proudly 💾",
+    "Fixing table formatting again 📐",
+    "Office suite without the subscription 🆓"
+  ],
+
+  "draw.io": [
+    "Boxes and arrows, lots of them 📦",
+    "Aligning shapes by 1px 📐",
+    "Architecture diagram v12 🏗️",
+    "Making it look like a plan 🗺️"
+  ],
+
+  "SumatraPDF": [
+    "Reading a PDF at light speed 📄",
+    "Zero bloat, full focus 🎯",
+    "Page 1 of 742 📖"
+  ],
+
+  "NAPS2": [
+    "Scanning paper like a boss 🖨️",
+    "OCR doing its best 🔤",
+    "Turning paper into PDFs 📄"
+  ],
+
+  "Buzz": [
+    "Transcribing audio offline 🎙️",
+    "Whisper is listening 👂",
+    "Subtitles writing themselves 📝"
+  ],
+
+  "_comment_utilities": "========== UTILITIES ==========",
+
+  "ShareX": [
+    "Screenshotting everything 📸",
+    "Annotating with red arrows ➡️",
+    "Recording a GIF for proof 🎞️",
+    "Ctrl+PrtSc enthusiast 🖼️"
+  ],
+
+  "JDownloader2": [
+    "Grabbing links 🔗",
+    "Download queue: infinite ⬇️",
+    "Waiting for the captcha 🤖",
+    "Unpacking archives 📦"
+  ],
+
+  "qbittorrent": [
+    "Seeding Linux ISOs 🐧",
+    "Ratio is looking healthy 📈",
+    "Downloading totally legal stuff 😇"
+  ],
+
+  "PartAssist": [
+    "Resizing partitions, holding breath 😮‍💨",
+    "Moving bytes very carefully 💽",
+    "Please don't lose power ⚡"
+  ],
+
+  "windhawk": [
+    "Modding Windows itself 🪟",
+    "Fixing the taskbar my way 🛠️",
+    "One more tweak, I promise 🔧"
+  ],
+
+  "CCleaner64": [
+    "Freeing up some space 🧹",
+    "Cleaning temp files 🗑️",
+    "Disk is breathing again 💨"
+  ],
+
+  "CCleaner": [
+    "Freeing up some space 🧹",
+    "Cleaning temp files 🗑️",
+    "Disk is breathing again 💨"
+  ],
+
+  "Everything": [
+    "Found it in 0.01 seconds ⚡",
+    "Searching the whole disk 🔍",
+    "Where did I save that? 🤔"
+  ],
+
+  "windirstat": [
+    "Hunting the space hogs 🐷",
+    "Colorful blocks of regret 🟥",
+    "Who is using 200 GB? 🕵️"
+  ],
+
+  "7zFM": [
+    "Extracting archives 📦",
+    "Ultra compression mode 🗜️",
+    "Archive inside an archive 🪆"
+  ],
+
+  "notepad++": [
+    "Quick edit, 40 tabs open 📝",
+    "Regex find & replace wizardry 🧙",
+    "Unsaved new 37 📄"
+  ],
+
+  "HandBrake": [
+    "Transcoding video 🎬",
+    "Encode ETA: 2 hours ⏳",
+    "H.265 squeeze in progress 🗜️"
+  ],
+
+  "aegisub64": [
+    "Timing subtitles frame by frame 🎞️",
+    "Karaoke effects, nerd mode 🎤",
+    "Typesetting signs ✍️"
+  ],
+
+  "aegisub32": [
+    "Timing subtitles frame by frame 🎞️",
+    "Karaoke effects, nerd mode 🎤",
+    "Typesetting signs ✍️"
+  ],
+
+  "_comment_media_entertainment": "========== MEDIA & ENTERTAINMENT ==========",
+
+  "mpc-hc64": [
+    "Watching with the classic player 🎞️",
+    "Codecs: fully loaded 🎬",
+    "Pause, rewind, rewatch 🔁"
+  ],
+
+  "mpc-hc": [
+    "Watching with the classic player 🎞️",
+    "Codecs: fully loaded 🎬",
+    "Pause, rewind, rewatch 🔁"
+  ],
+
+  "foobar2000": [
+    "Audiophile mode engaged 🎧",
+    "Tagging the library 🏷️",
+    "FLAC only, of course 💿"
+  ],
+
+  "iTunes": [
+    "Syncing like it's 2010 📱",
+    "Managing the music library 🎵",
+    "Agreed to the terms (didn't read) 📜"
+  ],
+
+  "obs64": [
+    "Going live soon 🔴",
+    "Scene switching like a pro 🎛️",
+    "Is my mic on? 🎙️",
+    "Recording the masterpiece 🎥"
+  ],
+
+  "mangayomi": [
+    "One more chapter 📖",
+    "Reading right to left ⬅️",
+    "Binging a manga series 🍿"
+  ],
+
+  "mypaint": [
+    "Painting on an infinite canvas 🎨",
+    "Brush engine go swish 🖌️",
+    "Sketching freely ✏️"
+  ],
+
+  "_comment_craft_suite_extras": "========== CRAFT SUITE (EXTRAS) ==========",
+
+  "solidcraft": [
+    "Modeling solids, natively 🧊",
+    "Extrude, fillet, repeat 🔁",
+    "Parametric dreams 📐"
+  ],
+
+  "mailcraft": [
+    "Inbox zero attempt #42 📥",
+    "Writing the perfect email ✉️",
+    "Reply all? Never. 🙅"
+  ],
+
+  "texturecraft": [
+    "Painting texture maps 🧱",
+    "Tiling seamlessly 🔁",
+    "Roughness at 0.42 ✨"
+  ],
+
+  "materialcraft": [
+    "Mixing materials 🧪",
+    "Node graph spaghetti 🍝",
+    "PBR all the way 💎"
+  ],
+
+  "anicraft": [
+    "Keyframing life ⏱️",
+    "Easing curves are art 📈",
+    "Onion skin on 🧅"
+  ],
+
+  "artcraft": [
+    "Launching the Craft suite 🚀",
+    "Picking the right tool 🧰",
+    "Crafting something new ✨"
   ]
 }

@@ -147,6 +147,13 @@ Output ada di `publish/portable/` atau `publish/minimal/`.
 | 💬 **Komunikasi** | Telegram, Slack, WhatsApp, Zoom |
 | 📈 **Data** | Orange Data Mining |
 | 🎮 **Game Engine** | Unity, Unreal Engine, Godot Engine, Roblox Studio |
+| 🕹️ **Games** | Guild Wars 2, AION 2, World of Warcraft, OpenMW / Morrowind (Tamriel Rebuilt), osu!, Where Winds Meet |
+| 🚀 **Game Launchers** | Steam, GOG GALAXY |
+| 🧑‍💻 **Development** | Visual Studio Code, Cursor, Zed, OpenCode, Fork, Wireshark, WinSCP, FileZilla, PuTTY |
+| 📝 **Notes & Productivity** | Obsidian, OneNote, Anki, LibreOffice, draw.io, SumatraPDF, NAPS2, Buzz |
+| 🧰 **Utilities** | ShareX, JDownloader 2, qBittorrent, AOMEI Partition Assistant, Windhawk, CCleaner, Everything, WinDirStat, 7-Zip, Notepad++, HandBrake, Aegisub |
+| 🍿 **Media** | VLC, MPC-HC, foobar2000, iTunes, OBS Studio, Mangayomi, MyPaint |
+| 🧩 **Craft Suite** | PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, SolidCraft, MailCraft, TextureCraft, MaterialCraft, AniCraft, ArtCraft |
 
 > 💡 Tambahkan sendiri lewat tray → **Manage Apps** → **➕ Add Custom App** (GUI) atau edit [`apps.json`](apps.json) lalu tekan `Ctrl+Alt+R`.
 

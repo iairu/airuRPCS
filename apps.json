@@ -1,6 +1,6 @@
 ﻿[
   {
-    "db_version": "1.4.5",
+    "db_version": "1.4.6",
     "_comment": "Database Version - DO NOT REMOVE"
   },
   {
@@ -994,6 +994,629 @@
     "largeText": "Godot Engine",
     "smallKey": "geetrpcs-small",
     "customDetails": "{witty_text}",
+    "buttons": []
+  },
+  {
+    "_comment": "========== GAMES =========="
+  },
+  {
+    "process": "Gw2-64",
+    "appName": "Guild Wars 2",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Guild Wars 2",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "aion2",
+    "processMatchMode": "Contains",
+    "appName": "AION 2",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "AION 2",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Wow",
+    "appName": "World of Warcraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "World of Warcraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Wow-64",
+    "appName": "World of Warcraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "World of Warcraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "WowClassic",
+    "appName": "World of Warcraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "World of Warcraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "openmw",
+    "appName": "OpenMW",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "OpenMW",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Morrowind",
+    "appName": "The Elder Scrolls III: Morrowind",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "The Elder Scrolls III: Morrowind",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "osu!",
+    "appName": "osu!",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "osu!",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "wwm",
+    "appName": "Where Winds Meet",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Where Winds Meet",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "_comment": "========== GAME LAUNCHERS =========="
+  },
+  {
+    "process": "steam",
+    "appName": "Steam",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Steam",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "GalaxyClient",
+    "appName": "GOG GALAXY",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "GOG GALAXY",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "_comment": "========== DEVELOPMENT =========="
+  },
+  {
+    "process": "Code",
+    "appName": "Visual Studio Code",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Visual Studio Code",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Cursor",
+    "appName": "Cursor",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Cursor",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Zed",
+    "appName": "Zed",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Zed",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "OpenCode",
+    "appName": "OpenCode",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "OpenCode",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Fork",
+    "appName": "Fork",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Fork",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Wireshark",
+    "appName": "Wireshark",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Wireshark",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "WinSCP",
+    "appName": "WinSCP",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "WinSCP",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "filezilla",
+    "appName": "FileZilla",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "FileZilla",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "putty",
+    "appName": "PuTTY",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "PuTTY",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "_comment": "========== NOTES & PRODUCTIVITY =========="
+  },
+  {
+    "process": "Obsidian",
+    "appName": "Obsidian",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Obsidian",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "ONENOTE",
+    "appName": "Microsoft OneNote",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Microsoft OneNote",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "anki",
+    "appName": "Anki",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Anki",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "soffice.bin",
+    "appName": "LibreOffice",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "LibreOffice",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "soffice",
+    "appName": "LibreOffice",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "LibreOffice",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "swriter",
+    "appName": "LibreOffice",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "LibreOffice",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "scalc",
+    "appName": "LibreOffice",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "LibreOffice",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "simpress",
+    "appName": "LibreOffice",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "LibreOffice",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "draw.io",
+    "appName": "draw.io",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "draw.io",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "SumatraPDF",
+    "appName": "SumatraPDF",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "SumatraPDF",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "NAPS2",
+    "appName": "NAPS2",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "NAPS2",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Buzz",
+    "appName": "Buzz",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Buzz",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "_comment": "========== UTILITIES =========="
+  },
+  {
+    "process": "ShareX",
+    "appName": "ShareX",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "ShareX",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "JDownloader2",
+    "appName": "JDownloader 2",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "JDownloader 2",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "qbittorrent",
+    "appName": "qBittorrent",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "qBittorrent",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "PartAssist",
+    "appName": "AOMEI Partition Assistant",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "AOMEI Partition Assistant",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "windhawk",
+    "appName": "Windhawk",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Windhawk",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "CCleaner64",
+    "appName": "CCleaner",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "CCleaner",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "CCleaner",
+    "appName": "CCleaner",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "CCleaner",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "Everything",
+    "appName": "Everything",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Everything",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "windirstat",
+    "appName": "WinDirStat",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "WinDirStat",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "7zFM",
+    "appName": "7-Zip",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "7-Zip",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "notepad++",
+    "appName": "Notepad++",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Notepad++",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "HandBrake",
+    "appName": "HandBrake",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "HandBrake",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "aegisub64",
+    "appName": "Aegisub",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Aegisub",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "aegisub32",
+    "appName": "Aegisub",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Aegisub",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "_comment": "========== MEDIA & ENTERTAINMENT =========="
+  },
+  {
+    "process": "vlc",
+    "appName": "VLC media player",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "VLC media player",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "mpc-hc64",
+    "appName": "MPC-HC",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "MPC-HC",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "mpc-hc",
+    "appName": "MPC-HC",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "MPC-HC",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "foobar2000",
+    "appName": "foobar2000",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "foobar2000",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "iTunes",
+    "appName": "iTunes",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "iTunes",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "obs64",
+    "appName": "OBS Studio",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "OBS Studio",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "mangayomi",
+    "appName": "Mangayomi",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "Mangayomi",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "mypaint",
+    "appName": "MyPaint",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "MyPaint",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "_comment": "========== CRAFT SUITE (EXTRAS) =========="
+  },
+  {
+    "process": "solidcraft",
+    "appName": "SolidCraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "SolidCraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "mailcraft",
+    "appName": "MailCraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "MailCraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "texturecraft",
+    "appName": "TextureCraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "TextureCraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "materialcraft",
+    "appName": "MaterialCraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "MaterialCraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "anicraft",
+    "appName": "AniCraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "AniCraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
+    "buttons": []
+  },
+  {
+    "process": "artcraft",
+    "processMatchMode": "StartsWith",
+    "appName": "ArtCraft",
+    "clientId": "1433700335863726183",
+    "largeKey": "geetrpcs-logo",
+    "largeText": "ArtCraft",
+    "smallKey": "geetrpcs-small",
+    "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   }
 ]

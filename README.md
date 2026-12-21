@@ -139,7 +139,7 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 
 ## 🎯 Supported Apps
 
-76 process entries ship in `apps.json` across:
+150 process entries ship in `apps.json` across:
 
 | Category | Applications |
 | :--- | :--- |
@@ -155,6 +155,13 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 | 💬 **Communication** | Telegram, Slack, WhatsApp, Zoom |
 | 📈 **Data** | Orange Data Mining |
 | 🎮 **Game Engines** | Unity, Unreal Engine, Godot Engine, Roblox Studio |
+| 🕹️ **Games** | Guild Wars 2, AION 2, World of Warcraft, OpenMW / Morrowind (Tamriel Rebuilt), osu!, Where Winds Meet |
+| 🚀 **Game Launchers** | Steam, GOG GALAXY |
+| 🧑‍💻 **Development** | Visual Studio Code, Cursor, Zed, OpenCode, Fork, Wireshark, WinSCP, FileZilla, PuTTY |
+| 📝 **Notes & Productivity** | Obsidian, OneNote, Anki, LibreOffice, draw.io, SumatraPDF, NAPS2, Buzz |
+| 🧰 **Utilities** | ShareX, JDownloader 2, qBittorrent, AOMEI Partition Assistant, Windhawk, CCleaner, Everything, WinDirStat, 7-Zip, Notepad++, HandBrake, Aegisub |
+| 🍿 **Media** | VLC, MPC-HC, foobar2000, iTunes, OBS Studio, Mangayomi, MyPaint |
+| 🧩 **Craft Suite** | PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, SolidCraft, MailCraft, TextureCraft, MaterialCraft, AniCraft, ArtCraft |
 
 > 💡 Programs found on your PC but missing here are offered automatically in tray → **Manage Apps** (one click to add). You can also use **Full library…** → **➕ Add Custom App** (GUI) or edit [`apps.json`](apps.json) and press `Ctrl+Alt+R`.
 
