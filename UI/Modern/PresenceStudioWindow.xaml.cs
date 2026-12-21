@@ -77,14 +77,14 @@ namespace geetRPCS.UI.Modern
             DataContext = this;
 
             var L = LanguageManager.Current;
-            Title = L.StudioWindowTitle ?? "geetRPCS — Your Discord presence";
+            Title = L.StudioWindowTitle ?? "airuRPCS — Your Discord presence";
             HeaderTitle.Text = firstRun
                 ? (L.StudioWelcomeTitle ?? "Welcome! Let's set up your Discord presence")
                 : (L.StudioTitle ?? "Your Discord presence");
             HeaderSubtitle.Text = L.StudioScanningSubtitle ?? "Looking for your programs…";
             RescanButton.Content = L.StudioRescan ?? "↻ Rescan";
             LibraryButton.Content = L.StudioFullLibrary ?? "Full library…";
-            LibraryButton.ToolTip = L.StudioFullLibraryTip ?? "Every app geetRPCS supports, custom apps and advanced options";
+            LibraryButton.ToolTip = L.StudioFullLibraryTip ?? "Every app airuRPCS supports, custom apps and advanced options";
             LibraryButton.Visibility = host.OpenFullLibrary != null ? Visibility.Visible : Visibility.Collapsed;
             PresetsLabel.Text = L.StudioPresetsLabel ?? "QUICK STYLE — applies to every app";
             SearchPlaceholder.Text = L.StudioSearch ?? "Filter apps…";
@@ -92,7 +92,7 @@ namespace geetRPCS.UI.Modern
             AllOffButton.Content = L.StudioAllOff ?? "Turn all off";
             SupportedHint.Text = L.StudioSupportedHint ?? "Click a card to switch it on or off. That's it — changes apply instantly.";
             SuggestionsHint.Text = L.StudioSuggestionsHint
-                ?? "geetRPCS has no special artwork for these yet, but it can still show them. Click to add.";
+                ?? "airuRPCS has no special artwork for these yet, but it can still show them. Click to add.";
             ScanTitle.Text = L.StudioScanTitle ?? "Scanning your PC…";
             DoneButton.Content = firstRun ? (L.StudioStart ?? "Start sharing") : (L.StudioDone ?? "Done");
             EditorResetButton.Content = L.ManageResetOverride ?? "Reset to default";
@@ -178,7 +178,7 @@ namespace geetRPCS.UI.Modern
 
             HeaderSubtitle.Text = string.Format(
                 _firstRun
-                    ? (L.StudioWelcomeSubtitle ?? "We found {0} apps on your PC that geetRPCS can show on Discord — they're already on. Pick a style, click any card to switch it off, and you're done.")
+                    ? (L.StudioWelcomeSubtitle ?? "We found {0} apps on your PC that airuRPCS can show on Discord — they're already on. Pick a style, click any card to switch it off, and you're done.")
                     : (L.StudioSubtitle ?? "{0} supported apps found on this PC. Click a card to switch it on or off."),
                 _supported.Count);
             ApplyFilter();

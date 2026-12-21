@@ -936,7 +936,7 @@ namespace Tests
                     State = "Coding",
                     Assets = new Assets
                     {
-                        LargeImageText = "geetRPCS",
+                        LargeImageText = "airuRPCS",
                         LargeImageKey = "geetrpcs-logo",
                         SmallImageKey = "geetrpcs-small"
                     },
@@ -947,7 +947,7 @@ namespace Tests
                     System.Windows.Forms.Application.DoEvents();
                     Thread.Sleep(10);
                 }
-                Check("app name updated from presence", preview.AppNameValue == "geetRPCS");
+                Check("app name updated from presence", preview.AppNameValue == "airuRPCS");
                 Check("details updated from presence", preview.DetailsValue == "Working on something");
                 Check("state updated from presence", preview.StateValue == "Coding");
                 Check("presence button 1 visible", preview.IsButton1Visible);
@@ -959,7 +959,7 @@ namespace Tests
 
                 preview.SetIdleState();
                 Check("idle state resets buttons", !preview.IsButton1Visible);
-                Check("idle state restores app name", preview.AppNameValue == "geetRPCS");
+                Check("idle state restores app name", preview.AppNameValue == "airuRPCS");
                 Check("idle state restores live status", preview.StatusValue == LanguageManager.Current.PreviewLive);
 
                 preview.ToggleVisibility();
