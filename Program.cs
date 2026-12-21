@@ -42,6 +42,7 @@ class Program : ApplicationContext, IAppHost, ITrayShell
     private readonly Control _threadMarshaller = new Control();
     private PresencePreviewWindow? _previewForm;
     private ManageAppsWindow? _manageAppsWindow;
+    private PresenceStudioWindow? _studioWindow;
     private TrayMenuController? _trayMenu;
     private AppCoordinator? _coordinator;
     private UpdateOrchestrator? _updater;
@@ -177,6 +178,11 @@ class Program : ApplicationContext, IAppHost, ITrayShell
                 idleTimer.Start();
             }
 
+            // First launch: open the Presence Studio right away (scan + one-click
+            // setup) instead of making the user hunt for it in the tray menu.
+            if (!SettingsService.Instance.SetupCompleted && !SelfTestManageApps && !SelfTestIdle)
+                _threadMarshaller.BeginInvoke(new Action(() => OpenPresenceStudio(firstRun: true)));
+
             Log("geetRPCS initialized successfully!");
             // Off the UI thread: TrimMemory now runs a blocking Gen2 collection
             // (all call sites are background), and the startup path must not
@@ -232,7 +238,8 @@ class Program : ApplicationContext, IAppHost, ITrayShell
     public bool IsPreviewVisible => _previewForm != null && _previewForm.IsVisible;
     // IsVisible (not IsLoaded): the startup pre-created window is Loaded=true
     // while hidden, and the checkmark must only show while the dialog is open.
-    public bool IsManageAppsOpen => _manageAppsWindow != null && _manageAppsWindow.IsVisible;
+    public bool IsManageAppsOpen => (_studioWindow != null && _studioWindow.IsVisible)
+        || (_manageAppsWindow != null && _manageAppsWindow.IsVisible);
     public bool IsStatsOpen => StatisticsWindow.Instance != null && StatisticsWindow.Instance.IsVisible;
     public void TogglePreviewVisibility()
     {
@@ -367,6 +374,7 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             {
                 closer.Stop();
                 try { _manageAppsWindow?.Close(); } catch { }
+                try { _studioWindow?.Close(); } catch { }
             };
             closer.Start();
             // Close the menu right after the click starts processing, so the
@@ -385,7 +393,87 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         t.Start();
     }
 
+    /// <summary>Tray "Manage Apps": opens the Presence Studio (PC scan + live
+    /// preview grid). The classic full-library window stays reachable from
+    /// the studio's "Full library…" button.</summary>
     public void ToggleManageAppsVisibility()
+    {
+        if (_studioWindow != null && _studioWindow.IsVisible) { _studioWindow.Activate(); return; }
+        if (_manageAppsWindow != null && _manageAppsWindow.IsVisible) { _manageAppsWindow.Activate(); return; }
+        OpenPresenceStudio(firstRun: false);
+    }
+
+    /// <summary>Opens the Presence Studio modally (same ShowDialog lifecycle as
+    /// the other tray dialogs, which reliably wins keyboard focus from the
+    /// closing tray menu). Closing it once marks first-run setup as done.</summary>
+    private void OpenPresenceStudio(bool firstRun)
+    {
+        if (_coordinator == null) return;
+        if (_studioWindow != null) { _studioWindow.Activate(); return; }
+        Log($"Opening PresenceStudioWindow (firstRun={firstRun})...", "INFO", "PresenceStudio");
+        var win = new PresenceStudioWindow(new StudioHost(this, _coordinator), firstRun);
+        _studioWindow = win;
+        TrayMenuController.SetToggleState(_trayMenu?.ManageAppsMenuItem, true);
+        try
+        {
+            win.ShowDialog();
+        }
+        finally
+        {
+            _studioWindow = null;
+            TrayMenuController.SetToggleState(_trayMenu?.ManageAppsMenuItem, false);
+            if (!SettingsService.Instance.SetupCompleted)
+            {
+                SettingsService.Instance.SetupCompleted = true;
+                _ = _coordinator.SaveSettingsAsync();
+            }
+        }
+    }
+
+    /// <summary>Bridges the studio to the coordinator; every call persists.</summary>
+    private sealed class StudioHost : IPresenceStudioHost
+    {
+        private readonly Program _shell;
+        private readonly AppCoordinator _coordinator;
+        public StudioHost(Program shell, AppCoordinator coordinator) { _shell = shell; _coordinator = coordinator; }
+
+        public geetRPCS.Models.Config Config => _coordinator.Config;
+        public IReadOnlyList<geetRPCS.Models.AppConfig> Apps => AppConfigManager.Apps;
+        public ICollection<string> DisabledApps
+            => new HashSet<string>(_coordinator.DisabledApps, StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, geetRPCS.Models.AppOverrideConfig> Overrides => _coordinator.Overrides;
+        public ICollection<string> CustomProcesses => CustomProcessSet();
+        public string ActivePreset => SettingsService.Instance.ActivePreset;
+        public Action OpenFullLibrary => _shell.OpenFullLibrary;
+
+        public void SetAppEnabled(string process, bool enabled)
+        {
+            _coordinator.SetAppDisabled(process, enabled);
+            _ = _coordinator.SaveSettingsAsync();
+        }
+
+        public void SetOverride(string process, geetRPCS.Models.AppOverrideConfig? ov)
+        {
+            _coordinator.SetAppOverride(process, ov);
+            _ = _coordinator.SaveSettingsAsync();
+            _coordinator.RefreshCurrentPresence();
+        }
+
+        public void AddCustomApp(geetRPCS.Models.AppConfig app) => _coordinator.AddCustomApp(app);
+        public void RemoveCustomApp(string process) => _coordinator.RemoveCustomApp(process);
+
+        public void SetPreset(string presetId)
+        {
+            SettingsService.Instance.ActivePreset = presetId;
+            _ = _coordinator.SaveSettingsAsync();
+            _coordinator.RefreshCurrentPresence();
+            Log($"Presence preset set to '{presetId}'", "INFO", "PresenceStudio");
+        }
+    }
+
+    /// <summary>The classic Manage Applications window (whole database, custom
+    /// apps, per-app editor). Opened from the Presence Studio.</summary>
+    private void OpenFullLibrary()
     {
         if (_coordinator == null) return;
         if (_manageAppsWindow == null || !_manageAppsWindow.IsVisible)
@@ -719,4 +807,4 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         catch { }
         finally { Application.Exit(); }
     }
-}
+}

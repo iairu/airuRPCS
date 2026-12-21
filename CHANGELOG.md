@@ -4,6 +4,25 @@ All notable changes to **geetRPCS**, newest first. Entries before v1.3.4 are con
 
 ---
 
+## Unreleased — Presence Studio
+
+Getting good rich presence no longer means scrolling the whole app database and filling in forms. **Manage Apps** now opens the **Presence Studio**: geetRPCS scans the PC, shows each program it found as a live Discord rich-presence preview in a two-column grid, and a click on a card switches that app on or off. A row of quick styles (including a Linus Torvalds meme preset) restyles every preview at once. Editing stays available but is optional. On first launch the studio opens by itself, so setup is: launch → pick a style → Start sharing.
+
+### Added ✨
+
+- `[FEAT]` **PC Scan (`Services/AppScanner.cs`)** – Collects programs from running processes with a window (`QueryFullProcessImageNameW`), Start-menu shortcuts (`IShellLinkW`), the Uninstall registry (`DisplayIcon` + top-level `InstallLocation` exes) and App Paths. Results are matched against `apps.json` + custom apps with the same match modes as `TaskbarWatcher` (exact / contains / startswith / endswith / regex). Entries for the same product (FL + FL64) are grouped into one card. Generic hosts (`python`, `java`, `node`, …) only match when the shortcut name fits, so `python.exe` is no longer mistaken for Orange Data Mining. Unknown real programs (Start menu or running, without uninstallers/updaters/helpers/docs/Windows components) are offered as suggestions.
+- `[FEAT]` **Presence Studio (`UI/Modern/PresenceStudioWindow`)** – Scan overlay with progress steps, a two-column grid of Discord-style preview cards (exe icon, real large image from the Discord CDN, details/state/elapsed/buttons computed with the live template precedence), click/Space/Enter to toggle with an animated switch, filter box, turn all on/off, rescan, and a slide-in editor panel (the full per-app override editor, no extra dialog). Suggestions become custom apps when switched on and are removed again when switched off. **Full library…** opens the classic Manage Applications window.
+- `[FEAT]` **Quick Styles (`Services/PresencePresets.cs`)** – ✨ Witty (classic), 🎯 Focused, 🪶 Minimal, 🔥 Locked in, 🕶️ Incognito and 🐧 Linus. Saved as `activePreset` in `settings.json`. Template precedence is now: per-app override > style > `apps.json` `customDetails` > `config.json`.
+- `[FEAT]` **`{linus_text}` placeholder** – Rotating Linus Torvalds quotes ("Talk is cheap. Show me the code.", "WE DO NOT BREAK USERSPACE!", "NVIDIA, f*** you! 🖕", …) on the same 60 s cadence as witty texts.
+- `[UX]` **First-run setup** – The studio opens automatically on first launch (`setupCompleted` in `settings.json`).
+- `[TEST]` Preset precedence, Linus line limits and rotation, and scanner composition (grouping, source merge, generic-host guard, noise filter, suggestions).
+
+### Changed 🔄
+
+- `[FIX]` An empty state line (Minimal style) with Mouse Energy on now shows just the energy label instead of ` | Focused`.
+
+---
+
 ## v1.4.4 — Miro Support
 
 This update adds **Miro** to the app database so the collaborative whiteboard is detected and surfaces a Rich Presence with a custom icon and 18 new witty status lines. The data-driven model keeps the change to two JSON files (no code) and bumps both database versions to keep the in-app updater in sync.

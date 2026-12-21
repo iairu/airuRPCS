@@ -246,6 +246,77 @@ namespace Tests
                 AppConfigManager.Apps.All(a => !a.Process.Equals("myapp", StringComparison.OrdinalIgnoreCase)));
             AppConfigManager.Reload(); // restore real state for anything later
 
+            Console.WriteLine("Presence presets (template precedence):");
+            var presetCfg = AppCoordinator.GetDefaultConfig();
+            var wittyApp = new AppConfig { Process = "fl64", AppName = "FL Studio", CustomDetails = "{witty_text}" };
+            var witty = PresencePresets.Get("witty");
+            var linus = PresencePresets.Get("linus");
+            Check("unknown preset id falls back to witty", PresencePresets.Get("nope").Id == "witty");
+            Check("witty preset keeps apps.json details",
+                PresencePresets.ResolveDetails(null, wittyApp, witty, presetCfg) == "{witty_text}");
+            Check("witty preset keeps config state",
+                PresencePresets.ResolveState(null, witty, presetCfg) == presetCfg.Discord.ActiveState);
+            Check("linus preset overrides details",
+                PresencePresets.ResolveDetails(null, wittyApp, linus, presetCfg) == "{linus_text}");
+            Check("per-app override beats preset",
+                PresencePresets.ResolveDetails(new AppOverrideConfig { Details = "mine" }, wittyApp, linus, presetCfg) == "mine");
+            Check("minimal preset can blank the state line",
+                PresencePresets.ResolveState(null, PresencePresets.Get("minimal"), presetCfg) == "");
+            Check("linus lines fit Discord's 128-char field",
+                PresencePresets.LinusLines.All(l => System.Text.Encoding.UTF8.GetByteCount(l) <= 128));
+            string l1 = PresencePresets.GetLinusLine("fl64");
+            Check("linus line is stable within the rotation window",
+                PresencePresets.LinusLines.Contains(l1) && PresencePresets.GetLinusLine("fl64") == l1);
+            var presetBuilder = new PresenceBuilder(presetCfg);
+            Check("{linus_text} placeholder expands",
+                PresencePresets.LinusLines.Contains(presetBuilder.ReplacePlaceholders("{linus_text}", "fl64", IntPtr.Zero)));
+
+            Console.WriteLine("PC scanner (AppScanner.Compose / Matches / IsNoise):");
+            var scanDb = new List<AppConfig>
+            {
+                new AppConfig { Process = "FL64", AppName = "FL Studio 2026" },
+                new AppConfig { Process = "FL", AppName = "FL Studio 2026" },
+                new AppConfig { Process = "blender", AppName = "Blender" },
+                new AppConfig { Process = "pythonw", AppName = "Orange Data Mining" },
+                new AppConfig { Process = "Godot_v", AppName = "Godot Engine", ProcessMatchMode = "StartsWith" },
+                new AppConfig { Process = "myTool", AppName = "My Tool" },
+            };
+            var scanFound = new List<DetectedProgram>
+            {
+                new DetectedProgram { ExeName = "FL64", ExePath = @"C:\Apps\FL64.exe", Source = ProgramSource.Installed, DisplayName = "Image-Line FL Studio" },
+                new DetectedProgram { ExeName = "fl64", ExePath = @"C:\Apps\FL64.exe", Source = ProgramSource.StartMenu, DisplayName = "FL Studio 2026" },
+                new DetectedProgram { ExeName = "FL", ExePath = @"C:\Apps\FL.exe", Source = ProgramSource.StartMenu, DisplayName = "FL Studio (32-bit)" },
+                new DetectedProgram { ExeName = "Godot_v4.3-stable_win64", Source = ProgramSource.Running, IsRunning = true },
+                new DetectedProgram { ExeName = "pythonw", Source = ProgramSource.StartMenu, DisplayName = "IDLE (Python 3.13)" },
+                new DetectedProgram { ExeName = "obsidian", Source = ProgramSource.StartMenu, DisplayName = "Obsidian", ExePath = @"C:\Apps\Obsidian.exe" },
+                new DetectedProgram { ExeName = "unins000", Source = ProgramSource.StartMenu, DisplayName = "Uninstall Foo" },
+                new DetectedProgram { ExeName = "foo", Source = ProgramSource.StartMenu, DisplayName = "Foo Readme" },
+                new DetectedProgram { ExeName = "paintdotnet", Source = ProgramSource.Installed, DisplayName = "Paint.NET" },
+            };
+            var scan = AppScanner.Compose(scanFound, scanDb, new[] { "myTool" });
+            var flCard = scan.Supported.FirstOrDefault(m => m.Primary.AppName == "FL Studio 2026");
+            Check("FL + FL64 grouped into one card", flCard != null && flCard.Entries.Count == 2);
+            Check("duplicate exe merged across sources",
+                scan.Supported.Count(m => m.Primary.AppName == "FL Studio 2026") == 1);
+            Check("StartsWith match mode honored", scan.Supported.Any(m => m.Primary.AppName == "Godot Engine"));
+            Check("running app sorted first", scan.Supported[0].Primary.AppName == "Godot Engine");
+            Check("generic host needs a matching name (IDLE is not Orange)",
+                scan.Supported.All(m => m.Primary.AppName != "Orange Data Mining"));
+            Check("custom app kept even when not found", scan.Supported.Any(m => m.Primary.Process == "myTool" && m.IsCustom));
+            Check("unknown not-installed app not matched", scan.Supported.All(m => m.Primary.AppName != "Blender"));
+            Check("unknown real program suggested", scan.Suggestions.Any(p => p.ExeName == "obsidian"));
+            Check("uninstaller / readme filtered out",
+                scan.Suggestions.All(p => p.ExeName != "unins000" && p.ExeName != "foo"));
+            Check("installed-only programs are not suggested", scan.Suggestions.All(p => p.ExeName != "paintdotnet"));
+            Check("matched exes are not suggested", scan.Suggestions.All(p => !p.ExeName.Equals("fl64", StringComparison.OrdinalIgnoreCase)));
+            Check("generic host matches when the name fits",
+                AppScanner.Matches(scanDb[3], new DetectedProgram { ExeName = "pythonw", DisplayName = "Orange Data Mining" }));
+            Check("CleanPath strips quotes and icon index",
+                AppScanner.CleanPath("\"C:\\X\\app.exe\",0") == @"C:\X\app.exe");
+            var customFromScan = AppScanner.CreateCustomApp(scanFound[5]);
+            Check("suggestion becomes an exact-match custom app",
+                customFromScan.Process == "obsidian" && customFromScan.AppName == "Obsidian" && customFromScan.ClientId == null);
+
             Console.WriteLine("Config JSON round-trip (AppCoordinator.SerializeConfig):");
             var roundCfg = AppCoordinator.GetDefaultConfig();
             roundCfg.Discord.Details = "Idle text";

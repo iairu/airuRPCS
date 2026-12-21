@@ -91,6 +91,16 @@ namespace geetRPCS.Services
             get { lock (_lock) { return _settings.CustomApps; } }
             set { lock (_lock) { _settings.CustomApps = value; } }
         }
+        public string ActivePreset
+        {
+            get { lock (_lock) { return _settings.ActivePreset; } }
+            set { lock (_lock) { _settings.ActivePreset = value; } }
+        }
+        public bool SetupCompleted
+        {
+            get { lock (_lock) { return _settings.SetupCompleted; } }
+            set { lock (_lock) { _settings.SetupCompleted = value; } }
+        }
         public string LogLevel
         {
             get { lock (_lock) { return _settings.LogLevel; } }

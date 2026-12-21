@@ -104,6 +104,14 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 - 🛡️ **Automatic private-browsing detection** — Chrome, Edge, Firefox, Brave, Zen in any UI language; titles masked as `**********`
 - 🔄 **Sticky presence** + zero input lag + JSON-with-comments support
 
+**Setup in one click — Presence Studio**
+
+- 🔍 **Scans your PC** (running apps, Start menu, installed programs) and lists *your* programs instead of the whole app database
+- 🪟 **Live Discord previews in a two-column grid** — click any card to switch that app on or off; changes apply instantly
+- 🎛️ **Quick styles** for every app at once: ✨ Witty · 🎯 Focused · 🪶 Minimal · 🔥 Locked in · 🕶️ Incognito · 🐧 **Linus** (rotating Linus Torvalds quotes via `{linus_text}` — *talk is cheap, show me the code*)
+- ✎ Editing a presence is optional — the editor slides in beside the grid; programs geetRPCS doesn't know yet are offered as one-click suggestions
+- Opens automatically on first launch; afterwards via tray → **Manage Apps**
+
 **Control**
 
 - ⏸️ Pause • 🔒 Private Mode • 📊 Statistics (CSV/JSON export) • 🛠️ Manage Apps
@@ -148,7 +156,7 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 | 📈 **Data** | Orange Data Mining |
 | 🎮 **Game Engines** | Unity, Unreal Engine, Godot Engine, Roblox Studio |
 
-> 💡 Add your own via tray → **Manage Apps** → **➕ Add Custom App** (GUI) or edit [`apps.json`](apps.json) and press `Ctrl+Alt+R`.
+> 💡 Programs found on your PC but missing here are offered automatically in tray → **Manage Apps** (one click to add). You can also use **Full library…** → **➕ Add Custom App** (GUI) or edit [`apps.json`](apps.json) and press `Ctrl+Alt+R`.
 
 ---
 
@@ -174,7 +182,7 @@ Right-click the tray icon:
 | ⏸️ Pause / 🔒 Private Mode | Toggle presence or mask window titles |
 | 🖱️ Mouse Energy / 🔄 Auto-Update / 🎨 Tray Animation / 📡 Telemetry | Feature toggles |
 | 🌓 Theme | Switch UI theme: System / Dark / Light |
-| 🛠️ Manage Apps | Enable/disable apps, per-app presence editor, **Add Custom App** |
+| 🛠️ Manage Apps | **Presence Studio**: PC scan, live preview grid, click-to-toggle, quick styles, optional editor; **Full library…** keeps the classic list + **Add Custom App** |
 | ✨ Custom Rich Presence | Build your own presence (text, buttons, elapsed time, your own Application ID) |
 | 👀 Preview Window | Live preview of the Discord presence |
 | 📊 Statistics | View & export CSV/JSON |

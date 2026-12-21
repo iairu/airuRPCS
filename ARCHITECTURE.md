@@ -85,6 +85,8 @@ The following services were added in the v1.4 line:
 | **`AppCoordinator`**     | Orchestrates app detection, state and RPC updates; validates Discord Application IDs.                 |
 | **`PresenceBuilder`**    | Assembles the Discord presence payload from app config, narrative text and mouse energy.              |
 | **`StatsCoordinator`**   | Tracks per-app usage statistics and handles CSV/JSON export.                                          |
+| **`AppScanner`**         | Scans the PC (running apps, Start menu, Uninstall registry, App Paths) and matches it against the app database for the Presence Studio. |
+| **`PresencePresets`**    | Quick presence styles (Witty, Focused, Minimal, Locked in, Incognito, Linus) and the Details/State template precedence. |
 | **`UpdateOrchestrator`** | Coordinates update checks, downloads and the auto-update flow together with `UpdateDownloader`.      |
 | **`LanguageManager`**    | Single access point for localization: loads `Languages/*.json`, merges missing keys with `en.json`, logs a warning for every fallback (see [LOCALIZATION.md](LOCALIZATION.md)). |
 | **`LogService`**         | Centralized logging with levels and rotation.                                                        |

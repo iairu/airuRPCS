@@ -42,6 +42,14 @@ namespace geetRPCS.Models
         public string LogLevel { get; set; } = "INFO"; // DEBUG, INFO, WARN, ERROR
         [JsonPropertyName("autoUpdateEnabled")]
         public bool AutoUpdateEnabled { get; set; } = false;
+        /// <summary>Quick presence style applied to every app (see PresencePresets).
+        /// "witty" keeps the classic apps.json behavior.</summary>
+        [JsonPropertyName("activePreset")]
+        public string ActivePreset { get; set; } = "witty";
+        /// <summary>False until the user closed the Presence Studio once: the
+        /// first launch opens it automatically (scan + one-click setup).</summary>
+        [JsonPropertyName("setupCompleted")]
+        public bool SetupCompleted { get; set; } = false;
         [JsonPropertyName("shortcutPreferences")]
         public ShortcutPreferences ShortcutPreferences { get; set; } = new ShortcutPreferences();
     }

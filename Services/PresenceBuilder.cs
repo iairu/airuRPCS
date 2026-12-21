@@ -59,7 +59,10 @@ namespace geetRPCS.Services
         {
             string details = ReplacePlaceholders(GetCustomDetailsForApp(processName), processName, hWnd);
             string state = ReplacePlaceholders(GetCustomStateForApp(processName), processName, hWnd);
-            if (!string.IsNullOrEmpty(energyState)) state = $"{state} | {energyState}";
+            // An empty state line is legal (e.g. the Minimal preset): show the
+            // energy label alone instead of a dangling " | ".
+            if (!string.IsNullOrEmpty(energyState))
+                state = string.IsNullOrWhiteSpace(state) ? energyState : $"{state} | {energyState}";
 
             var presence = new RichPresence
             {
@@ -79,22 +82,18 @@ namespace geetRPCS.Services
             return presence;
         }
 
-        /// <summary>Template resolution for the detail line (override &gt; app &gt; active).</summary>
+        /// <summary>Template resolution for the detail line (override &gt; preset &gt; app &gt; active).</summary>
         public string GetCustomDetailsForApp(string processName)
         {
-            if (SettingsService.Instance.AppOverrides.TryGetValue(processName, out var ov) && !string.IsNullOrWhiteSpace(ov.Details))
-                return ov.Details;
-            var app = AppConfigManager.FindExact(processName);
-            if (!string.IsNullOrWhiteSpace(app?.CustomDetails)) return app.CustomDetails;
-            return Config.Discord?.ActiveDetails ?? "";
+            SettingsService.Instance.AppOverrides.TryGetValue(processName, out var ov);
+            return PresencePresets.ResolveDetails(ov, AppConfigManager.FindExact(processName), PresencePresets.Active, Config);
         }
 
-        /// <summary>Trampled state line (override &gt; config active state).</summary>
+        /// <summary>State line template (override &gt; preset &gt; config active state).</summary>
         public string GetCustomStateForApp(string processName)
         {
-            if (SettingsService.Instance.AppOverrides.TryGetValue(processName, out var ov) && !string.IsNullOrWhiteSpace(ov.State))
-                return ov.State;
-            return Config.Discord?.ActiveState ?? "";
+            SettingsService.Instance.AppOverrides.TryGetValue(processName, out var ov);
+            return PresencePresets.ResolveState(ov, PresencePresets.Active, Config);
         }
 
         public Assets GetDefaultAssets() => new Assets
@@ -138,6 +137,7 @@ namespace geetRPCS.Services
                 bool hasAppName = format.IndexOf("{app_name}", StringComparison.Ordinal) >= 0;
                 bool hasWindowTitle = format.IndexOf("{window_title}", StringComparison.Ordinal) >= 0;
                 bool hasWittyText = format.IndexOf("{witty_text}", StringComparison.Ordinal) >= 0;
+                bool hasLinusText = format.IndexOf("{linus_text}", StringComparison.Ordinal) >= 0;
 
                 string appName = hasAppName ? Placeholders.GetAppName(processName) : null;
                 string title = null;
@@ -160,7 +160,8 @@ namespace geetRPCS.Services
                 return format.Replace("{process_name}", hasProcessName ? processName ?? "" : "")
                     .Replace("{app_name}", hasAppName ? appName ?? processName ?? "" : "")
                     .Replace("{window_title}", hasWindowTitle ? title : "")
-                    .Replace("{witty_text}", hasWittyText ? wittyText : "");
+                    .Replace("{witty_text}", hasWittyText ? wittyText : "")
+                    .Replace("{linus_text}", hasLinusText ? PresencePresets.GetLinusLine(processName) : "");
             }
             catch (Exception ex)
             {

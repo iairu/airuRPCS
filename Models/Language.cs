@@ -589,5 +589,78 @@ namespace geetRPCS.Models
         public string GuideLinkReleases { get; set; }
         [JsonPropertyName("guide_link_app_id_doc")]
         public string GuideLinkAppIdDoc { get; set; }
+            // --- Presence Studio (PC scan + live preview grid + presets) ---
+        [JsonPropertyName("studio_window_title")]
+        public string StudioWindowTitle { get; set; }
+        [JsonPropertyName("studio_welcome_title")]
+        public string StudioWelcomeTitle { get; set; }
+        [JsonPropertyName("studio_title")]
+        public string StudioTitle { get; set; }
+        [JsonPropertyName("studio_scanning_subtitle")]
+        public string StudioScanningSubtitle { get; set; }
+        [JsonPropertyName("studio_welcome_subtitle")]
+        public string StudioWelcomeSubtitle { get; set; }
+        [JsonPropertyName("studio_subtitle")]
+        public string StudioSubtitle { get; set; }
+        [JsonPropertyName("studio_rescan")]
+        public string StudioRescan { get; set; }
+        [JsonPropertyName("studio_full_library")]
+        public string StudioFullLibrary { get; set; }
+        [JsonPropertyName("studio_full_library_tip")]
+        public string StudioFullLibraryTip { get; set; }
+        [JsonPropertyName("studio_presets_label")]
+        public string StudioPresetsLabel { get; set; }
+        [JsonPropertyName("studio_search")]
+        public string StudioSearch { get; set; }
+        [JsonPropertyName("studio_all_on")]
+        public string StudioAllOn { get; set; }
+        [JsonPropertyName("studio_all_off")]
+        public string StudioAllOff { get; set; }
+        [JsonPropertyName("studio_supported_header")]
+        public string StudioSupportedHeader { get; set; }
+        [JsonPropertyName("studio_supported_hint")]
+        public string StudioSupportedHint { get; set; }
+        [JsonPropertyName("studio_suggestions_header")]
+        public string StudioSuggestionsHeader { get; set; }
+        [JsonPropertyName("studio_suggestions_hint")]
+        public string StudioSuggestionsHint { get; set; }
+        [JsonPropertyName("studio_scan_title")]
+        public string StudioScanTitle { get; set; }
+        [JsonPropertyName("studio_scan_running")]
+        public string StudioScanRunning { get; set; }
+        [JsonPropertyName("studio_scan_start_menu")]
+        public string StudioScanStartMenu { get; set; }
+        [JsonPropertyName("studio_scan_installed")]
+        public string StudioScanInstalled { get; set; }
+        [JsonPropertyName("studio_scan_matching")]
+        public string StudioScanMatching { get; set; }
+        [JsonPropertyName("studio_summary")]
+        public string StudioSummary { get; set; }
+        [JsonPropertyName("studio_start")]
+        public string StudioStart { get; set; }
+        [JsonPropertyName("studio_done")]
+        public string StudioDone { get; set; }
+        [JsonPropertyName("studio_playing")]
+        public string StudioPlaying { get; set; }
+        [JsonPropertyName("studio_customize")]
+        public string StudioCustomize { get; set; }
+        [JsonPropertyName("studio_customized")]
+        public string StudioCustomized { get; set; }
+        [JsonPropertyName("studio_placeholder_hint")]
+        public string StudioPlaceholderHint { get; set; }
+        [JsonPropertyName("studio_running_now")]
+        public string StudioRunningNow { get; set; }
+        [JsonPropertyName("studio_custom_app")]
+        public string StudioCustomApp { get; set; }
+        [JsonPropertyName("studio_in_start_menu")]
+        public string StudioInStartMenu { get; set; }
+        [JsonPropertyName("studio_installed")]
+        public string StudioInstalled { get; set; }
+        [JsonPropertyName("studio_card_on")]
+        public string StudioCardOn { get; set; }
+        [JsonPropertyName("studio_card_off")]
+        public string StudioCardOff { get; set; }
+        [JsonPropertyName("studio_sample_window_title")]
+        public string StudioSampleWindowTitle { get; set; }
     }
 }
