@@ -144,3 +144,8 @@ assets/*
 
 # Local visual-test scratch (scripts, run outputs, screenshots)
 .visual/
+
+# Hand-written GitHub release notes (release.yml, sync-releases.yml)
+!.github/release-notes/
+!.github/release-notes/*.md
+!assets/presence-icons/CREDITS.md
