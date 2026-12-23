@@ -177,12 +177,21 @@ namespace Richcord.Services
             // 2) Match against the database, grouped by product name.
             var groups = new Dictionary<string, MatchedApp>(StringComparer.OrdinalIgnoreCase);
             var matchedExes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            // Exact-mode entries (nearly all of a database with thousands of
+            // entries) only look at programs with the same exe name.
+            var programsByExe = programs.GroupBy(p => p.ExeName, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
             foreach (var app in database ?? Array.Empty<AppConfig>())
             {
                 if (app == null || string.IsNullOrWhiteSpace(app.Process)) continue;
                 bool isCustom = custom.Contains(app.Process);
+                bool exact = string.IsNullOrEmpty(app.ProcessMatchMode)
+                    || app.ProcessMatchMode.Equals("exact", StringComparison.OrdinalIgnoreCase);
+                IEnumerable<DetectedProgram> candidates = !exact ? programs
+                    : programsByExe.TryGetValue(app.Process, out var same) ? same
+                    : Enumerable.Empty<DetectedProgram>();
                 DetectedProgram hit = null;
-                foreach (var p in programs)
+                foreach (var p in candidates)
                 {
                     if (!Matches(app, p)) continue;
                     if (hit == null || (p.IsRunning && !hit.IsRunning)) hit = p;

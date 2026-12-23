@@ -158,6 +158,12 @@ namespace Richcord.Services
                             selectedText = app.WittyTexts[_random.Next(app.WittyTexts.Count)];
                         }
                     }
+                    else if (app != null && app.OffByDefault
+                             && _wittyTexts.TryGetValue("_game", out var gameLines) && gameLines != null && gameLines.Count > 0)
+                    {
+                        // A game without lines of its own: the shared gaming pool.
+                        selectedText = gameLines[_random.Next(gameLines.Count)];
+                    }
                     else
                     {
                         if (LogService.IsDebugEnabled) LogService.Debug("Using fallback text", "NarrativeService");

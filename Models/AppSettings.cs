@@ -24,6 +24,9 @@ namespace Richcord.Models
         public string Language { get; set; } = "en";
         [JsonPropertyName("disabledApps")]
         public List<string> DisabledApps { get; set; } = new List<string>();
+        /// <summary>Apps that are off by default (games) which the user switched on.</summary>
+        [JsonPropertyName("enabledApps")]
+        public List<string> EnabledApps { get; set; } = new List<string>();
         [JsonPropertyName("mouseEnergyEnabled")]
         public bool MouseEnergyEnabled { get; set; } = true;
         [JsonPropertyName("trayAnimationEnabled")]

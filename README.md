@@ -32,7 +32,7 @@ Richcord is a Windows tray app that shows what you are working on as your Discor
 
 ## Features
 
-- Detects the focused app and updates your Discord presence instantly, with 150 apps supported out of the box
+- Detects the focused app and updates your Discord presence instantly, with about 9,800 apps and games supported out of the box (games start switched off, since most have their own presence)
 - Presence Studio: scan your PC, preview each app as a Discord card and switch it on or off with one click
 - Quick styles for every app at once (Witty, Focused, Minimal, Locked in, Incognito, Linus)
 - Private mode and automatic private-browsing detection that mask window titles

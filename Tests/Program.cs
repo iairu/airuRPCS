@@ -252,6 +252,32 @@ namespace Tests
             AppConfigManager.Reload(builtIns, null);
             Check("no custom apps leaves built-ins untouched",
                 AppConfigManager.Apps.All(a => !a.Process.Equals("myapp", StringComparison.OrdinalIgnoreCase)));
+
+            Console.WriteLine("Games are off by default:");
+            {
+                AppConfigManager.Reload(new List<AppConfig>
+                {
+                    new AppConfig { Process = "somegame", AppName = "Some Game", Category = "game" },
+                    new AppConfig { Process = "someeditor", AppName = "Some Editor" }
+                }, null);
+                var coord = new AppCoordinator(new FakeAppHost());
+                Check("a game starts off", coord.IsAppDisabled("somegame") && coord.DisabledApps.Contains("somegame"));
+                Check("an app starts on", !coord.IsAppDisabled("someeditor") && !coord.DisabledApps.Contains("someeditor"));
+                coord.SetAppDisabled("SomeGame", true);
+                Check("switching a game on sticks (case-insensitive)",
+                    !coord.IsAppDisabled("somegame") && !coord.DisabledApps.Contains("somegame"));
+                coord.SetAppDisabled("somegame", false);
+                Check("switching it off again", coord.IsAppDisabled("somegame"));
+                coord.SetAppDisabled("someeditor", false);
+                Check("switching an app off still works", coord.IsAppDisabled("someeditor"));
+                coord.SetAppDisabled("someeditor", true);
+                Check("and back on", !coord.IsAppDisabled("someeditor"));
+                AppConfigManager.Reload(new List<AppConfig>
+                {
+                    new AppConfig { Process = "somegame", AppName = "Some Game", Category = "game" }
+                }, new List<AppConfig> { new AppConfig { Process = "somegame", AppName = "My Game" } });
+                Check("a custom app replacing a game starts on", !AppConfigManager.IsOffByDefault("somegame"));
+            }
             AppConfigManager.Reload(); // restore real state for anything later
 
             Console.WriteLine("Tray submenu placement:");
@@ -560,6 +586,14 @@ namespace Tests
                 foreach (var d in dupes)
                     Console.WriteLine($"      duplicate process '{d}'");
                 Check("process names are unique", dupes.Count == 0);
+
+                int games = realApps.Count(x => x.OffByDefault);
+                Check($"games are marked off by default ({games} entries)", games > 1000);
+                var loadSw = System.Diagnostics.Stopwatch.StartNew();
+                AppConfig.Load(appsPath);
+                loadSw.Stop();
+                Console.WriteLine($"      [apps.json load] {loadSw.ElapsedMilliseconds} ms for {realApps.Count} entries");
+                Check("apps.json loads in under 1.5s", loadSw.ElapsedMilliseconds < 1500);
 
                 var noKey = realApps.Where(a => string.IsNullOrEmpty(a.LargeKey)).Select(a => a.Process).ToList();
                 foreach (var p in noKey)

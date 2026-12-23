@@ -53,6 +53,14 @@ namespace Richcord.Models
         [JsonPropertyName("titleMatchMode")]
         public string TitleMatchMode { get; set; }
 
+        /// <summary>"game" for games. Games usually publish their own rich
+        /// presence, so they stay off until the user switches them on.</summary>
+        [JsonPropertyName("category")]
+        public string Category { get; set; }
+
+        [JsonIgnore]
+        public bool OffByDefault => string.Equals(Category, "game", System.StringComparison.OrdinalIgnoreCase);
+
         [JsonIgnore]
         public System.Text.RegularExpressions.Regex ProcessRegex { get; set; }
 

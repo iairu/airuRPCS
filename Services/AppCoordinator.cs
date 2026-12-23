@@ -61,6 +61,8 @@ namespace Richcord.Services
         private IntPtr _currentHWnd;
         private bool _privateMode, _isPaused;
         private readonly HashSet<string> _disabledApps = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // Off-by-default apps (games) the user switched on.
+        private readonly HashSet<string> _enabledApps = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _appsUsedThisSession = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private AppStatistics _statistics = new AppStatistics();
         private DateTime _lastStatsUpdate = DateTime.Now, _sessionStartTime, _lastEnergyRpcUpdate = DateTime.MinValue;
@@ -89,7 +91,32 @@ namespace Richcord.Services
 
         // Interface view: the tray menu only needs the stats views/exports.
         IStatsCoordinator ITrayCoordinator.Stats => _stats;
-        public IReadOnlyCollection<string> DisabledApps => _disabledApps;
+        /// <summary>Every app that is currently off: the ones the user switched
+        /// off, plus off-by-default apps (games) they have not switched on.</summary>
+        public IReadOnlyCollection<string> DisabledApps
+        {
+            get
+            {
+                lock (_lock)
+                {
+                    var off = new HashSet<string>(_disabledApps, StringComparer.OrdinalIgnoreCase);
+                    foreach (var p in AppConfigManager.OffByDefaultProcesses)
+                        if (!_enabledApps.Contains(p)) off.Add(p);
+                    return off;
+                }
+            }
+        }
+
+        public bool IsAppDisabled(string proc)
+        {
+            if (string.IsNullOrEmpty(proc)) return false;
+            lock (_lock)
+            {
+                return AppConfigManager.IsOffByDefault(proc)
+                    ? !_enabledApps.Contains(proc)
+                    : _disabledApps.Contains(proc);
+            }
+        }
         public Dictionary<string, AppOverrideConfig> Overrides => SettingsService.Instance.AppOverrides;
         public TimeSpan SessionDuration => DateTime.Now - _sessionStartTime;
         public int AppsUsedCount => _appsUsedThisSession.Count;
@@ -269,7 +296,7 @@ namespace Richcord.Services
         {
             if (_isPaused) return;
             bool isDisabled;
-            lock (_lock) { isDisabled = _disabledApps.Contains(proc); }
+            isDisabled = IsAppDisabled(proc);
             if (isDisabled)
             {
                 bool wasCurrent;
@@ -523,10 +550,15 @@ namespace Richcord.Services
         {
             lock (_lock)
             {
-                if (enabled) _disabledApps.Remove(proc);
-                else
+                if (AppConfigManager.IsOffByDefault(proc))
                 {
-                    _disabledApps.Add(proc);
+                    if (enabled) _enabledApps.Add(proc); else _enabledApps.Remove(proc);
+                    _disabledApps.Remove(proc);
+                }
+                else if (enabled) _disabledApps.Remove(proc);
+                else _disabledApps.Add(proc);
+                if (!enabled)
+                {
                     if (_currentApp == proc)
                     {
                         SetCurrentApp(null);
@@ -611,7 +643,11 @@ namespace Richcord.Services
 
         public async Task SaveSettingsAsync()
         {
-            lock (_lock) { SettingsService.Instance.DisabledApps = _disabledApps.ToList(); }
+            lock (_lock)
+            {
+                SettingsService.Instance.DisabledApps = _disabledApps.ToList();
+                SettingsService.Instance.EnabledApps = _enabledApps.ToList();
+            }
             try { await SettingsService.SaveAsync(); }
             catch (Exception ex) { LogService.Log($"Error saving settings: {ex.Message}", "ERROR", "AppCoordinator"); }
         }
@@ -691,6 +727,9 @@ namespace Richcord.Services
                     _disabledApps.Clear();
                     foreach (var app in settings.DisabledApps)
                         if (!string.IsNullOrEmpty(app)) _disabledApps.Add(app);
+                    _enabledApps.Clear();
+                    foreach (var app in settings.EnabledApps)
+                        if (!string.IsNullOrEmpty(app)) _enabledApps.Add(app);
                 }
                 LogService.Log($"Settings loaded - Disabled apps: {_disabledApps.Count}", "INFO", "AppCoordinator");
             }

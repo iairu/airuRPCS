@@ -27,6 +27,7 @@ namespace Richcord.Services
     {
         private static List<AppConfig> _apps;
         private static HashSet<string> _processNames;
+        private static HashSet<string> _offByDefault;
         private static List<AppConfig> _exactProcessApps;
         private static List<AppConfig> _advancedProcessApps;
         private static Dictionary<string, AppConfig> _exactLookup;
@@ -66,9 +67,11 @@ namespace Richcord.Services
                     _exactProcessApps = new List<AppConfig>();
                     _advancedProcessApps = new List<AppConfig>();
                     _processNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    _offByDefault = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
                     foreach (var app in _apps)
                     {
+                        if (app.OffByDefault) _offByDefault.Add(app.Process);
                         // Default to Exact for Process if not specified or unrecognized
                         bool isAdvancedProcess = !string.IsNullOrEmpty(app.ProcessMatchMode) && 
                             !app.ProcessMatchMode.Equals("Exact", StringComparison.OrdinalIgnoreCase);
@@ -117,6 +120,7 @@ namespace Richcord.Services
                     _exactProcessApps = new List<AppConfig>();
                     _advancedProcessApps = new List<AppConfig>();
                     _processNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    _offByDefault = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                     _exactLookup = new Dictionary<string, AppConfig>(StringComparer.OrdinalIgnoreCase);
                 }
             }
@@ -147,6 +151,19 @@ namespace Richcord.Services
 
         /// <summary>First apps entry whose Process equals processName (ordinal
         /// ignore case), via the lookup dictionary built in Reload.</summary>
+        /// <summary>Processes that stay off until the user switches them on
+        /// (games: they usually publish their own rich presence).</summary>
+        public static IReadOnlyCollection<string> OffByDefaultProcesses
+        {
+            get { lock (_lock) { if (_offByDefault == null) Reload(); return _offByDefault; } }
+        }
+
+        public static bool IsOffByDefault(string processName)
+        {
+            if (string.IsNullOrEmpty(processName)) return false;
+            lock (_lock) { if (_offByDefault == null) Reload(); return _offByDefault.Contains(processName); }
+        }
+
         public static AppConfig FindExact(string processName)
         {
             if (string.IsNullOrEmpty(processName)) return null;

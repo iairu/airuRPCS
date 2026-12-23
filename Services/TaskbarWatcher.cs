@@ -333,8 +333,8 @@ namespace Richcord.Services
                 }
                 if (_matchCache.TryGetValue(procName, out var cached)) return cached;
 
-                var exactMatches = AppConfigManager.Apps.Where(a =>
-                    AppConfigManager.ExactProcessNames.Contains(procName) &&
+                bool known = AppConfigManager.ExactProcessNames.Contains(procName);
+                var exactMatches = (known ? AppConfigManager.Apps : Array.Empty<AppConfig>()).Where(a =>
                     a.Process != null &&
                     a.Process.Equals(procName, StringComparison.OrdinalIgnoreCase)).ToList();
 

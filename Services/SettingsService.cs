@@ -56,6 +56,11 @@ namespace Richcord.Services
             get { lock (_lock) { return _settings.DisabledApps; } }
             set { lock (_lock) { _settings.DisabledApps = value; } }
         }
+        public List<string> EnabledApps
+        {
+            get { lock (_lock) { return _settings.EnabledApps ??= new List<string>(); } }
+            set { lock (_lock) { _settings.EnabledApps = value; } }
+        }
         public bool MouseEnergyEnabled
         {
             get { lock (_lock) { return _settings.MouseEnergyEnabled; } }

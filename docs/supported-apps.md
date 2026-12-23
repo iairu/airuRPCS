@@ -1,6 +1,13 @@
 # Supported apps
 
-The app database, [`apps.json`](../apps.json), ships with 150 process entries:
+The app database, [`apps.json`](../apps.json), has about 9,800 entries in two parts:
+
+- **About 150 hand-picked apps and games** (below), each with its own artwork and status lines.
+- **About 9,600 games and apps from Discord's own list** of programs it can recognize. They are imported by [`tools/import_discord_apps.py`](../tools/import_discord_apps.py) and use each game's own Discord application, so your profile shows its real name and icon.
+
+**Games are off by default.** Most games already publish their own rich presence, so Richcord leaves them alone until you switch one on in Presence Studio (or in Manage apps). Everything else is on by default.
+
+Hand-picked entries:
 
 | Category | Applications |
 | :--- | :--- |
@@ -23,6 +30,14 @@ The app database, [`apps.json`](../apps.json), ships with 150 process entries:
 | Utilities | ShareX, JDownloader 2, qBittorrent, AOMEI Partition Assistant, Windhawk, CCleaner, Everything, WinDirStat, 7-Zip, Notepad++, HandBrake, Aegisub |
 | Media | VLC, MPC-HC, foobar2000, iTunes, OBS Studio, Mangayomi, MyPaint |
 | Craft Suite | PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, SolidCraft, MailCraft, TextureCraft, MaterialCraft, AniCraft, ArtCraft |
+
+## Refreshing the Discord list
+
+```bash
+python3 tools/import_discord_apps.py
+```
+
+It downloads the current list, replaces the generated section at the end of `apps.json` and leaves the hand-picked entries alone. It keeps a Windows exe name only when it belongs to exactly one game, skips generic names such as `game.exe` or `launcher.exe`, and skips processes the hand-picked part already covers. Bump `db_version` at the top of `apps.json` afterwards so installed copies pick up the new list.
 
 ## Adding an app that is not listed
 

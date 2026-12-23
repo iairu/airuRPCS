@@ -32,7 +32,7 @@ Richcord adalah aplikasi tray Windows yang menampilkan apa yang sedang Anda kerj
 
 ## Fitur
 
-- Mendeteksi aplikasi yang sedang aktif dan memperbarui presence Discord seketika, dengan 150 aplikasi yang didukung sejak awal
+- Mendeteksi aplikasi yang sedang aktif dan memperbarui presence Discord seketika, dengan sekitar 9.800 aplikasi dan game yang didukung sejak awal (game awalnya nonaktif, karena kebanyakan sudah punya presence sendiri)
 - Presence Studio: pindai PC, lihat pratinjau setiap aplikasi sebagai kartu Discord, aktifkan atau matikan dengan satu klik
 - Gaya cepat untuk semua aplikasi sekaligus (Witty, Focused, Minimal, Locked in, Incognito, Linus)
 - Mode privat dan deteksi otomatis jendela penjelajahan privat yang menyamarkan judul jendela

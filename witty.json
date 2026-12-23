@@ -1,6 +1,20 @@
 {
-  "_version": "1.3.2",
+  "_version": "1.4.0",
   "_comment_version": "Witty Texts Database Version - DO NOT REMOVE",
+  "_comment_games": "Lines for any game without its own list (most of the games imported from Discord's list)",
+  "_game": [
+    "Just one more round 🎮",
+    "Locked in, do not disturb 🔒",
+    "Grinding a little longer ⏳",
+    "Respawning in 3... 2... 1... 🔁",
+    "Pretending this is a quick session 🕹️",
+    "Snack break pending 🍿",
+    "Hunting for the next achievement 🏆",
+    "Learning the hard way 💀",
+    "Side quests first, story later 🗺️",
+    "Tuning the settings again ⚙️"
+  ],
+
   "_comment_music_production": "========== MUSIC PRODUCTION ==========",
 
   "FL64": [
