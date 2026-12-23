@@ -34,6 +34,7 @@ namespace Richcord.Services
         // apps.json (which lacks the fork's apps) never overwrites the local one.
         private const string GITHUB_API_URL = "https://api.github.com/repos/iairu/richcord/releases/latest";
         private const string APPS_RAW_URL = "https://raw.githubusercontent.com/iairu/richcord/main/apps.json";
+        private const string DISCORD_APPS_RAW_URL = "https://raw.githubusercontent.com/iairu/richcord/main/apps-discord.json";
         private const string WITTY_RAW_URL = "https://raw.githubusercontent.com/iairu/richcord/main/witty.json";
         private static string CURRENT_VERSION => Utils.AppVersion.VersionText;
         private static readonly string AppFolder = Utils.AppPaths.InstallDir;
@@ -204,7 +205,50 @@ namespace Richcord.Services
         #endregion
 
         #region ----- Update Checks -----
+        /// <summary>Updates apps.json (asking first when not silent), then the
+        /// Discord import in apps-discord.json (always silently: it follows the
+        /// hand-picked database). True when either file changed.</summary>
         public static async Task<bool> CheckForAppsUpdate(bool silent = true)
+        {
+            bool curated = await CheckForCuratedAppsUpdate(silent);
+            bool imported = await CheckForDiscordAppsUpdate();
+            return curated || imported;
+        }
+
+        private static string DbVersion(string json, string fallback)
+        {
+            using (JsonDocument doc = JsonDocument.Parse(json))
+            {
+                if (doc.RootElement.ValueKind == JsonValueKind.Array && doc.RootElement.GetArrayLength() > 0
+                    && doc.RootElement[0].TryGetProperty("db_version", out var verProp))
+                    return verProp.GetString() ?? fallback;
+            }
+            return fallback;
+        }
+
+        private static async Task<bool> CheckForDiscordAppsUpdate()
+        {
+            string path = Utils.AppPaths.DiscordAppsPath;
+            try
+            {
+                string localVersion = File.Exists(path) ? DbVersion(File.ReadAllText(path), "0.0.0") : "0.0.0";
+                string? remoteJson = await RetryStringAsync(
+                    () => SharedHttpClient.GetStringAsync(DISCORD_APPS_RAW_URL), "Fetch apps-discord.json");
+                if (remoteJson == null) return false;
+                string remoteVersion = DbVersion(remoteJson, "0.0.0");
+                if (!IsNewerVersion(remoteVersion, localVersion)) return false;
+                File.WriteAllText(path, remoteJson);
+                Log($"apps-discord.json updated to {remoteVersion}", "INFO");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log($"Discord apps update check failed: {ex.Message}", "ERROR");
+                return false;
+            }
+        }
+
+        private static async Task<bool> CheckForCuratedAppsUpdate(bool silent)
         {
             try
             {

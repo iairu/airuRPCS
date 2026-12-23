@@ -31,6 +31,10 @@ namespace Richcord.Utils
 
         // --- Application resources (next to the executable) ---
         public static string AppsPath => Path.Combine(InstallDir, "apps.json");
+        /// <summary>Games and apps imported from Discord's detectable list
+        /// (tools/import_discord_apps.py). Separate from apps.json, which
+        /// pre-1.7.0 copies update without knowing that games start off.</summary>
+        public static string DiscordAppsPath => Path.Combine(InstallDir, "apps-discord.json");
         public static string WittyPath => Path.Combine(InstallDir, "witty.json");
         public static string IconPath => Path.Combine(InstallDir, "rpicon.ico");
         public static string LanguagesDir => Path.Combine(InstallDir, "Languages");

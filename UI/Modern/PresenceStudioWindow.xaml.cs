@@ -43,6 +43,34 @@ namespace Richcord.UI.Modern
 {
     public partial class PresenceStudioWindow : Window
     {
+        /// <summary>Narrowest a presence card may get before a column is dropped.</summary>
+        internal const double MinCardWidth = 320;
+
+        public static readonly DependencyProperty CardColumnsProperty = DependencyProperty.Register(
+            nameof(CardColumns), typeof(int), typeof(PresenceStudioWindow), new PropertyMetadata(2));
+
+        /// <summary>Cards per row: as many as fit the cards area.</summary>
+        public int CardColumns
+        {
+            get => (int)GetValue(CardColumnsProperty);
+            set => SetValue(CardColumnsProperty, value);
+        }
+
+        /// <summary>Columns for a cards area this wide (padding and the
+        /// scroll bar included). Pure, for tests.</summary>
+        internal static int ColumnsFor(double areaWidth)
+        {
+            double usable = areaWidth - 32 - 16; // ScrollViewer padding + scroll bar
+            if (double.IsNaN(usable) || usable <= 0) return 1;
+            return Math.Max(1, (int)(usable / MinCardWidth));
+        }
+
+        private void OnCardsAreaSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            int columns = ColumnsFor(e.NewSize.Width);
+            if (columns != CardColumns) CardColumns = columns;
+        }
+
         private readonly IPresenceStudioHost _host;
         private readonly bool _firstRun;
         private readonly ObservableCollection<PresenceCardViewModel> _supported = new ObservableCollection<PresenceCardViewModel>();

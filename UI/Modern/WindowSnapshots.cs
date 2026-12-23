@@ -67,6 +67,7 @@ namespace Richcord.UI.Modern
             var config = AppCoordinator.GetDefaultConfig();
             var apps = AppConfigManager.Apps ?? new List<AppConfig>();
             yield return ("presence-studio", () => new PresenceStudioWindow(new SampleStudioHost(config, apps)));
+            yield return ("presence-studio-wide", () => new PresenceStudioWindow(new SampleStudioHost(config, apps)) { Width = 1680 });
             yield return ("presence-studio-first-run", () => new PresenceStudioWindow(new SampleStudioHost(config, apps), firstRun: true));
             yield return ("manage-apps", () => new ManageAppsWindow(apps,
                 new HashSet<string>(apps.Skip(2).Take(3).Select(a => a.Process), StringComparer.OrdinalIgnoreCase),

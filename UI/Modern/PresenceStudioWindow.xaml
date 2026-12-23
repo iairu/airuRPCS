@@ -268,8 +268,10 @@
             </DataTemplate.Triggers>
         </DataTemplate>
 
+        <!-- As many columns as fit (CardColumns follows the window width). -->
         <ItemsPanelTemplate x:Key="TwoColumns">
-            <UniformGrid Columns="2" VerticalAlignment="Top" />
+            <UniformGrid VerticalAlignment="Top"
+                         Columns="{Binding CardColumns, RelativeSource={RelativeSource AncestorType=Window}}" />
         </ItemsPanelTemplate>
     </Window.Resources>
 
@@ -369,7 +371,8 @@
             </Grid>
 
             <!-- Cards (8px card margins + 16px padding = 24px from the edges) -->
-            <ScrollViewer x:Name="CardsScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="16,0,16,16">
+            <ScrollViewer x:Name="CardsScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="16,0,16,16"
+                          SizeChanged="OnCardsAreaSizeChanged">
                 <StackPanel>
                     <TextBlock x:Name="SupportedHeader" Style="{StaticResource TitleText}" Margin="8,16,8,0" />
                     <TextBlock x:Name="SupportedHint" Style="{StaticResource CaptionText}" Margin="8,4,8,0" />

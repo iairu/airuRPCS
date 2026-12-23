@@ -50,7 +50,24 @@ namespace Richcord.Services
         }
 
         public static void Reload()
-            => Reload(AppConfig.Load(AppsPath), SettingsService.Instance.CustomApps);
+            => Reload(CombineDatabases(AppConfig.Load(AppsPath), LoadOptional(AppPaths.DiscordAppsPath)),
+                      SettingsService.Instance.CustomApps);
+
+        private static List<AppConfig> LoadOptional(string path)
+            => File.Exists(path) ? AppConfig.Load(path) : new List<AppConfig>();
+
+        /// <summary>The hand-picked database first, then the Discord import
+        /// without the processes the hand-picked one already has.</summary>
+        internal static List<AppConfig> CombineDatabases(List<AppConfig> curated, List<AppConfig> imported)
+        {
+            var all = new List<AppConfig>(curated ?? new List<AppConfig>());
+            var seen = new HashSet<string>(
+                all.Where(a => !string.IsNullOrEmpty(a.Process)).Select(a => a.Process),
+                StringComparer.OrdinalIgnoreCase);
+            foreach (var a in imported ?? new List<AppConfig>())
+                if (!string.IsNullOrEmpty(a?.Process) && seen.Add(a.Process)) all.Add(a);
+            return all;
+        }
 
         /// <summary>Testable core: classifies the built-in apps merged with the
         /// user's custom apps (see MergeCustomApps).</summary>

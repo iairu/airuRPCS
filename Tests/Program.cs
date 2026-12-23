@@ -278,7 +278,25 @@ namespace Tests
                 }, new List<AppConfig> { new AppConfig { Process = "somegame", AppName = "My Game" } });
                 Check("a custom app replacing a game starts on", !AppConfigManager.IsOffByDefault("somegame"));
             }
+            {
+                var combined = AppConfigManager.CombineDatabases(
+                    new List<AppConfig> { new AppConfig { Process = "Steam", AppName = "Steam" } },
+                    new List<AppConfig>
+                    {
+                        new AppConfig { Process = "steam", AppName = "Steam (Discord)", Category = "game" },
+                        new AppConfig { Process = "somegame", AppName = "Some Game", Category = "game" }
+                    });
+                Check("hand-picked entry wins over the Discord import",
+                    combined.Count == 2 && combined[0].AppName == "Steam" && !combined[0].OffByDefault);
+                Check("imported entries are appended", combined[1].Process == "somegame");
+                Check("missing import is fine", AppConfigManager.CombineDatabases(null, null).Count == 0);
+            }
             AppConfigManager.Reload(); // restore real state for anything later
+
+            Console.WriteLine("Presence Studio card columns:");
+            Check("default window fits 2 cards per row", PresenceStudioWindow.ColumnsFor(752) == 2);
+            Check("a full HD window fits 4", PresenceStudioWindow.ColumnsFor(1920 - 288) == 4);
+            Check("a narrow window still shows 1", PresenceStudioWindow.ColumnsFor(300) == 1 && PresenceStudioWindow.ColumnsFor(0) == 1);
 
             Console.WriteLine("Tray submenu placement:");
             {
@@ -565,8 +583,22 @@ namespace Tests
             if (appsPath != null)
             {
                 var apps = AppConfig.Load(appsPath);
-                var realApps = apps?.Where(a => !string.IsNullOrEmpty(a.Process)).ToList() ?? new System.Collections.Generic.List<AppConfig>();
-                Check($"apps.json loads ({realApps.Count} app entries)", realApps.Count > 0);
+                var curatedApps = apps?.Where(a => !string.IsNullOrEmpty(a.Process)).ToList() ?? new System.Collections.Generic.List<AppConfig>();
+                Check($"apps.json loads ({curatedApps.Count} app entries)", curatedApps.Count > 0);
+                // apps.json stays small and hand-picked: Richcord before 1.7.0
+                // updates it on its own and doesn't know that games start off.
+                Check("apps.json holds only the hand-picked apps (< 1000)", curatedApps.Count < 1000);
+                string discordPath = Path.Combine(Path.GetDirectoryName(appsPath), "apps-discord.json");
+                Check("apps-discord.json found", File.Exists(discordPath));
+                var imported = File.Exists(discordPath) ? AppConfig.Load(discordPath) : null;
+                var importedApps = imported?.Where(a => !string.IsNullOrEmpty(a.Process)).ToList() ?? new System.Collections.Generic.List<AppConfig>();
+                Check($"apps-discord.json loads ({importedApps.Count} app entries)", importedApps.Count > 1000);
+                Check("apps-discord.json has a db_version header",
+                    imported != null && imported.Count > 0 && string.IsNullOrEmpty(imported[0].Process));
+                Check("every imported entry is a game (off by default)", importedApps.All(x => x.OffByDefault));
+                // Validate both files as one database; the duplicate check below
+                // also catches an import overlapping a hand-picked entry.
+                var realApps = curatedApps.Concat(importedApps).ToList();
 
                 int invalid = 0;
                 foreach (var app in realApps)
@@ -590,10 +622,10 @@ namespace Tests
                 int games = realApps.Count(x => x.OffByDefault);
                 Check($"games are marked off by default ({games} entries)", games > 1000);
                 var loadSw = System.Diagnostics.Stopwatch.StartNew();
-                AppConfig.Load(appsPath);
+                AppConfigManager.CombineDatabases(AppConfig.Load(appsPath), AppConfig.Load(discordPath));
                 loadSw.Stop();
-                Console.WriteLine($"      [apps.json load] {loadSw.ElapsedMilliseconds} ms for {realApps.Count} entries");
-                Check("apps.json loads in under 1.5s", loadSw.ElapsedMilliseconds < 1500);
+                Console.WriteLine($"      [app database load] {loadSw.ElapsedMilliseconds} ms for {realApps.Count} entries");
+                Check("app database loads in under 1.5s", loadSw.ElapsedMilliseconds < 1500);
 
                 var noKey = realApps.Where(a => string.IsNullOrEmpty(a.LargeKey)).Select(a => a.Process).ToList();
                 foreach (var p in noKey)
