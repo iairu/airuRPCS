@@ -1,0 +1,163 @@
+<!--
+    Richcord - Brand styles (brand/README.md).
+    Shared by every window: the type scale, buttons, cards and surfaces.
+    Colours are the theme keys from BrandTheme.cs (DynamicResource, so a
+    theme switch is live). Spacing follows the 4px grid: space-2 (8) inside a
+    text stack, space-4 (16) card padding, space-6 (24) window padding and
+    between cards, space-8 (32) between sections.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.modernwpf.com/2019">
+
+    <!-- ===== Spacing and shape tokens ===== -->
+    <Thickness x:Key="WindowPadding">24</Thickness>
+    <Thickness x:Key="CardPadding">16</Thickness>
+    <CornerRadius x:Key="RadiusSm">4</CornerRadius>
+    <CornerRadius x:Key="RadiusMd">8</CornerRadius>
+    <CornerRadius x:Key="RadiusLg">16</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+
+    <!-- ===== Type scale ===== -->
+    <!-- display-lg: window hero titles (Unbounded) -->
+    <Style x:Key="DisplayText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource BrandDisplayFontFamily}" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="LineHeight" Value="36" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- heading: dialog titles, section headings -->
+    <Style x:Key="HeadingText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="LineHeight" Value="26" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- title: card titles, row names -->
+    <Style x:Key="TitleText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <!-- body: running text -->
+    <Style x:Key="BodyText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="22" />
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- small: secondary lines, descriptions, menu items -->
+    <Style x:Key="SmallText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="LineHeight" Value="18" />
+        <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- caption: hints under fields, footnotes -->
+    <Style x:Key="CaptionText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- eyebrow: uppercase section labels ("QUICK STYLES") -->
+    <Style x:Key="EyebrowText" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <!-- mono: process names, placeholders, keys -->
+    <Style x:Key="MonoText" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource BrandMonoFontFamily}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+    </Style>
+
+    <!-- ===== Surfaces ===== -->
+    <!-- A card: surface on the surface-raised page, radius-lg, space-4 padding. -->
+    <Style x:Key="CardBorder" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+    <!-- A quieter grouped block (settings rows, info boxes): radius-md. -->
+    <Style x:Key="PanelBorder" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="16,12" />
+    </Style>
+    <!-- Footer bar of a dialog: floor-tinted strip holding the buttons. -->
+    <Style x:Key="FooterBorder" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="Padding" Value="24,16" />
+    </Style>
+    <!-- 1px divider. -->
+    <Style x:Key="Divider" TargetType="Rectangle">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Fill" Value="{DynamicResource LineBrush}" />
+    </Style>
+
+    <!-- ===== Buttons (Discord's: radius-md, medium weight) ===== -->
+    <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="Background" Value="{DynamicResource SuccessFillBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnBrandBrush}" />
+        <Style.Resources>
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#248046" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#1A6334" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#15572D" />
+        </Style.Resources>
+    </Style>
+    <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="Background" Value="{DynamicResource DangerFillBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnBrandBrush}" />
+        <Style.Resources>
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#DA373C" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#A12828" />
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#8F2022" />
+        </Style.Resources>
+    </Style>
+    <!-- Transparent button for toolbars and icon actions. -->
+    <Style x:Key="SubtleButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+        <Style.Resources>
+            <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
+        </Style.Resources>
+    </Style>
+    <!-- Text link in brand-ink. -->
+    <Style x:Key="BrandLinkButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource BrandInkBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter x:Name="Content" RecognizesAccessKey="True" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Content" Property="TextBlock.TextDecorations" Value="Underline" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

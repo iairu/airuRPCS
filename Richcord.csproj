@@ -44,6 +44,13 @@
     <InternalsVisibleTo Include="Tests" />
   </ItemGroup>
 
+  <!-- Brand fonts (brand/fonts, SIL OFL), embedded as WPF resources at
+       pack://application:,,,/Fonts/ for BrandTheme. -->
+  <ItemGroup>
+    <Resource Include="brand\fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" />
+    <None Remove="brand\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <!-- Shipped next to the exe (tray/window icon, installer icon), never
          folded into the single-file bundle. -->

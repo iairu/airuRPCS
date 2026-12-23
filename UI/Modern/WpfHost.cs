@@ -51,6 +51,7 @@ namespace Richcord.UI.Modern
             resources.MergedDictionaries.Add(theme);
             app.Resources = resources;
 
+            theme.AccentColor = BrandTheme.Parse("#5865F2"); // brand indigo, not the Windows accent
             theme.BeginInit();
             theme.EndInit(); // Requires Application.Current (set above) or the theme never applies.
 
@@ -59,6 +60,33 @@ namespace Richcord.UI.Modern
             ApplyThemeMode(SettingsService.Instance.ThemeMode);
 
             resources.MergedDictionaries.Add(new FluentControlsResources { UseCompactResources = false });
+
+            // Richcord brand book (BrandTheme): fonts, shapes and the palette for
+            // the current theme, merged last so they win over ModernWpf's own.
+            BrandTheme.ApplyDefaultFont();
+            resources.MergedDictionaries.Add(BrandTheme.Shared());
+            resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/UI/Modern/BrandStyles.xaml") });
+            _brandReady = true;
+            ApplyBrandPalette();
+            ThemeManager.Current.ActualApplicationThemeChanged += (s, e) => ApplyBrandPalette();
+        }
+
+        private static ResourceDictionary _brandPalette;
+        private static bool? _brandPaletteDark;
+        private static bool _brandReady;
+
+        /// <summary>Swaps in the brand palette for the theme in effect (dark unless light is active).</summary>
+        private static void ApplyBrandPalette()
+        {
+            if (_application == null || !_brandReady) return;
+            bool dark = ThemeManager.Current.ActualApplicationTheme != ApplicationTheme.Light;
+            if (_brandPaletteDark == dark && _brandPalette != null) return;
+            var next = BrandTheme.Build(dark);
+            var merged = _application.Resources.MergedDictionaries;
+            if (_brandPalette != null) merged.Remove(_brandPalette);
+            merged.Add(next);
+            _brandPalette = next;
+            _brandPaletteDark = dark;
         }
 
         /// <summary>
@@ -142,6 +170,7 @@ namespace Richcord.UI.Modern
                 "Light" => ApplicationTheme.Light,
                 _ => null // System
             };
+            ApplyBrandPalette();
         }
     }
 }

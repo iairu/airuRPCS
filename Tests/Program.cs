@@ -332,6 +332,38 @@ namespace Tests
                     !HotkeyCatalog.Resolve(new Dictionary<string, string> { ["pause"] = "Shift+P" })["pause"].HasValue);
             }
 
+            Console.WriteLine("Brand theme matches brand/tokens.json:");
+            {
+                string dir = AppContext.BaseDirectory, tokens = null;
+                while (dir != null && tokens == null)
+                {
+                    string candidate = Path.Combine(dir, "brand", "tokens.json");
+                    if (File.Exists(candidate)) tokens = candidate;
+                    dir = Path.GetDirectoryName(dir);
+                }
+                Check("brand/tokens.json found", tokens != null);
+                if (tokens != null)
+                {
+                    using var doc = JsonDocument.Parse(File.ReadAllText(tokens));
+                    var mismatches = new List<string>();
+                    int count = 0;
+                    foreach (var t in doc.RootElement.GetProperty("color").GetProperty("tokens").EnumerateArray())
+                    {
+                        count++;
+                        string name = t.GetProperty("name").GetString();
+                        string dark = t.GetProperty("value").GetProperty("dark").GetString();
+                        string light = t.GetProperty("value").GetProperty("light").GetString();
+                        if (!Richcord.UI.Modern.BrandTheme.Colors.TryGetValue(name, out var v)
+                            || !string.Equals(v.Dark, dark, StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(v.Light, light, StringComparison.OrdinalIgnoreCase))
+                            mismatches.Add(name);
+                    }
+                    foreach (var m in mismatches) Console.WriteLine($"      differs: {m}");
+                    Check("every colour token is in BrandTheme with the same values", mismatches.Count == 0);
+                    Check("BrandTheme has no colours the brand book lacks", Richcord.UI.Modern.BrandTheme.Colors.Count == count);
+                }
+            }
+
             Console.WriteLine("Legacy migration (geetRPCS -> Richcord):");
             {
                 string oldDir = @"C:\Users\u\AppData\Local\geetRPCS", newDir = @"C:\Users\u\AppData\Local\Richcord";

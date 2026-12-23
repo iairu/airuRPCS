@@ -33,7 +33,7 @@ namespace Richcord.UI.Modern
 {
     public partial class UpdateDialog : Window
     {
-        private const string PowerShellCommand = "irm https://bit.ly/richcord | iex";
+        private const string PowerShellCommand = "irm https://raw.githubusercontent.com/iairu/richcord/main/install.ps1 | iex";
 
         private UpdateChecker.GitHubRelease? _release;
         private string _downloadUrl = "";
