@@ -87,7 +87,7 @@ namespace Richcord.UI.Modern
 
         private static FontFamily Embedded(string family, string fallback)
         {
-            try { return new FontFamily(new Uri("pack://application:,,,/"), $"./Fonts/#{family}, {fallback}"); }
+            try { return new FontFamily(new Uri("pack://application:,,,/Richcord;component/"), $"./Fonts/#{family}, {fallback}"); }
             catch { return new FontFamily(fallback); }
         }
 
@@ -300,6 +300,11 @@ namespace Richcord.UI.Modern
             Brushes(raised, "ContentDialogBackground");
             Brushes(ink, "ContentDialogForeground");
             Brushes(transparent, "ContentDialogBorderBrush");
+
+            // Inside a presence card: the Discord profile preview.
+            Brush("PresencePreviewBrush", dark ? floor : raised);
+            Brush("PresencePreviewButtonBrush", C("neutral"));
+            Brush("PresencePreviewButtonTextBrush", dark ? Parse("#FFFFFF") : ink);
 
             // Text selection in any TextBox.
             Brushes(Color.FromArgb(0x66, brand.R, brand.G, brand.B), "SystemControlHighlightAccentBrush");

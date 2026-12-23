@@ -65,7 +65,7 @@ namespace Richcord.UI.Modern
             // the current theme, merged last so they win over ModernWpf's own.
             BrandTheme.ApplyDefaultFont();
             resources.MergedDictionaries.Add(BrandTheme.Shared());
-            resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/UI/Modern/BrandStyles.xaml") });
+            resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Richcord;component/UI/Modern/BrandStyles.xaml") });
             _brandReady = true;
             ApplyBrandPalette();
             ThemeManager.Current.ActualApplicationThemeChanged += (s, e) => ApplyBrandPalette();

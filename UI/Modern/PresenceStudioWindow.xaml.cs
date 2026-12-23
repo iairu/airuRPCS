@@ -444,7 +444,7 @@ namespace Richcord.UI.Modern
             EditorFields.Content = vm.Editor;
             EditorLayer.Visibility = Visibility.Visible;
             EditorShift.BeginAnimation(TranslateTransform.XProperty,
-                new DoubleAnimation(400, 0, TimeSpan.FromMilliseconds(240))
+                new DoubleAnimation(420, 0, TimeSpan.FromMilliseconds(240))
                 { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
         }
 
@@ -452,7 +452,7 @@ namespace Richcord.UI.Modern
         {
             if (EditorLayer.Visibility != Visibility.Visible) return;
             _editing = null;
-            var anim = new DoubleAnimation(400, TimeSpan.FromMilliseconds(180))
+            var anim = new DoubleAnimation(420, TimeSpan.FromMilliseconds(180))
             { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn } };
             anim.Completed += (s, e) =>
             {

@@ -73,6 +73,15 @@
         <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
         <Setter Property="Margin" Value="0,0,0,8" />
     </Style>
+    <!-- field label above an input -->
+    <Style x:Key="FieldLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+        <Setter Property="Margin" Value="0,16,0,8" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
     <!-- mono: process names, placeholders, keys -->
     <Style x:Key="MonoText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource BrandMonoFontFamily}" />
@@ -138,6 +147,13 @@
         <Style.Resources>
             <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
         </Style.Resources>
+    </Style>
+    <!-- Small neutral button for in-card actions. -->
+    <Style x:Key="CompactButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="MinHeight" Value="0" />
     </Style>
     <!-- Text link in brand-ink. -->
     <Style x:Key="BrandLinkButton" TargetType="Button">

@@ -1,5 +1,8 @@
 <!--
     Richcord - Presence Studio (ModernWpf / Fluent).
+    Layout (brand/README.md, Product surfaces): a surface sidebar of Quick
+    Styles and fallback icons, a two-column grid of presence cards on
+    surface-raised, one primary button.
     The main "manage apps" experience: scans the PC, shows every program it
     found as a live Discord rich-presence preview in a two-column grid, and
     toggles a program on/off with a single click on its card. A chip row of
@@ -12,8 +15,8 @@
         xmlns:ui="http://schemas.modernwpf.com/2019"
         xmlns:local="clr-namespace:Richcord.UI.Modern"
         Title="Richcord"
-        Width="860" Height="780"
-        MinWidth="640" MinHeight="520"
+        Width="1040" Height="800"
+        MinWidth="880" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         ui:ThemeManager.IsThemeAware="True"
         UseLayoutRounding="True"
@@ -23,19 +26,10 @@
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
         <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
 
-        <!-- Discord dark palette: the preview inside each card looks like the
-             real profile popout regardless of the app theme. -->
-        <SolidColorBrush x:Key="DiscordCardBrush" Color="#232428" />
-        <SolidColorBrush x:Key="DiscordTextBrush" Color="#F2F3F5" />
-        <SolidColorBrush x:Key="DiscordMutedBrush" Color="#B5BAC1" />
-        <SolidColorBrush x:Key="DiscordButtonBrush" Color="#4E5058" />
-        <SolidColorBrush x:Key="BlurpleBrush" Color="#5865F2" />
-        <SolidColorBrush x:Key="OnlineBrush" Color="#23A55A" />
-
-        <!-- Fallback icon chip: a round image tile, blurple ring when selected. -->
+        <!-- Fallback icon chip: a rounded image tile, brand ring when selected. -->
         <Style x:Key="IconChipButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Margin" Value="0,0,8,4" />
+            <Setter Property="Margin" Value="0,0,8,8" />
             <Setter Property="ToolTip" Value="{Binding Name}" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -43,11 +37,12 @@
                         <Border x:Name="Ring" Width="44" Height="44" CornerRadius="12" BorderThickness="2"
                                 BorderBrush="Transparent" Padding="2">
                             <Grid>
-                                <Border CornerRadius="9" Background="#313338">
-                                    <TextBlock Text="{Binding Glyph}" FontSize="13" FontWeight="Bold" Foreground="#DBDEE1"
+                                <Border CornerRadius="8" Background="{DynamicResource SurfaceHoverBrush}">
+                                    <TextBlock Text="{Binding Glyph}" FontSize="12" FontWeight="Bold"
+                                               Foreground="{DynamicResource InkBrush}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <Border CornerRadius="9"
+                                <Border CornerRadius="8"
                                         Visibility="{Binding HasImage, Converter={StaticResource BoolToVisibility}}">
                                     <Border.Background>
                                         <ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill" />
@@ -57,10 +52,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource LineBrush}" />
                             </Trigger>
                             <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                <Setter TargetName="Ring" Property="BorderBrush" Value="{StaticResource BlurpleBrush}" />
+                                <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource BrandBrush}" />
                             </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -68,26 +63,25 @@
             </Setter>
         </Style>
 
-        <!-- Preset chip: a pill-shaped radio-like toggle. -->
+        <!-- Quick style chip: a pill; brand fill when selected. -->
         <Style x:Key="ChipButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Margin" Value="0,0,8,8" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Pill" CornerRadius="16" Padding="14,6" BorderThickness="1"
-                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
-                                BorderBrush="{DynamicResource TextFillColorTertiaryBrush}">
-                            <TextBlock x:Name="Txt" Text="{Binding Label}" FontSize="13" FontWeight="SemiBold" />
+                        <Border x:Name="Pill" CornerRadius="999" Padding="12,6"
+                                Background="{DynamicResource SurfaceRaisedBrush}">
+                            <TextBlock x:Name="Txt" Text="{Binding Label}" FontSize="14" FontWeight="Medium"
+                                       Foreground="{DynamicResource InkBrush}" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource BlurpleBrush}" />
+                                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
                             </Trigger>
                             <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                <Setter TargetName="Pill" Property="Background" Value="{StaticResource BlurpleBrush}" />
-                                <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource BlurpleBrush}" />
-                                <Setter TargetName="Txt" Property="Foreground" Value="White" />
+                                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource BrandBrush}" />
+                                <Setter TargetName="Txt" Property="Foreground" Value="{DynamicResource OnBrandBrush}" />
                             </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -98,7 +92,7 @@
         <!-- Whole card is one button: click / Space / Enter toggles it. -->
         <Style x:Key="CardButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Margin" Value="6" />
+            <Setter Property="Margin" Value="8" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -109,29 +103,11 @@
             </Setter>
         </Style>
 
-        <Style x:Key="LinkButton" TargetType="Button">
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <TextBlock x:Name="T" Text="{TemplateBinding Content}" FontSize="12" FontWeight="SemiBold"
-                                   Foreground="{TemplateBinding Foreground}" />
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="T" Property="TextDecorations" Value="Underline" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- ===== Presence card ===== -->
+        <!-- ===== Presence card (brand book: PresenceCard) ===== -->
         <DataTemplate x:Key="CardTemplate">
             <Button Style="{StaticResource CardButton}" Click="OnCardClick" ToolTip="{Binding Title}">
-                <Border x:Name="Card" CornerRadius="10" Padding="12" BorderThickness="2"
-                        Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                <Border x:Name="Card" CornerRadius="16" Padding="16" BorderThickness="2"
+                        Background="{DynamicResource SurfaceBrush}"
                         BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5">
                     <Border.RenderTransform>
                         <ScaleTransform />
@@ -144,34 +120,35 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Grid Width="22" Height="22" VerticalAlignment="Center">
-                                <Border CornerRadius="5" Background="{StaticResource BlurpleBrush}"
+                            <Grid Width="24" Height="24" VerticalAlignment="Center">
+                                <Border CornerRadius="6" Background="{DynamicResource BrandBrush}"
                                         Visibility="{Binding HasExeIcon, Converter={StaticResource InverseBoolToVisibility}}">
-                                    <TextBlock Text="{Binding Monogram}" FontSize="11" FontWeight="Bold" Foreground="White"
+                                    <TextBlock Text="{Binding Monogram}" FontSize="12" FontWeight="Bold"
+                                               Foreground="{DynamicResource OnBrandBrush}"
                                                HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <Image Source="{Binding ExeIcon}" Width="22" Height="22"
+                                <Image Source="{Binding ExeIcon}" Width="24" Height="24"
                                        RenderOptions.BitmapScalingMode="HighQuality" />
                             </Grid>
-                            <StackPanel Grid.Column="1" Margin="8,0,8,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
-                                           TextTrimming="CharacterEllipsis" />
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="6" Height="6" Fill="{StaticResource OnlineBrush}" Margin="0,0,5,0"
+                            <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <Ellipse Width="8" Height="8" Fill="{DynamicResource PresenceOnlineBrush}" Margin="0,0,6,0"
                                              VerticalAlignment="Center"
                                              Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
-                                    <TextBlock Text="{Binding SourceText}" FontSize="11"
-                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                                    <TextBlock Text="{Binding SourceText}" FontSize="12"
+                                               Foreground="{DynamicResource InkMutedBrush}" />
                                 </StackPanel>
                             </StackPanel>
                             <!-- Switch (visual only; the whole card is the click target) -->
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding StateLabel}" FontSize="10" FontWeight="Bold" Margin="0,0,6,0"
+                                <TextBlock Text="{Binding StateLabel}" FontSize="12" FontWeight="Bold" Margin="0,0,8,0"
                                            VerticalAlignment="Center"
-                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                <Border x:Name="Track" Width="38" Height="20" CornerRadius="10"
-                                        Background="{DynamicResource TextFillColorTertiaryBrush}">
-                                    <Ellipse x:Name="Knob" Width="14" Height="14" Fill="White"
+                                           Foreground="{DynamicResource InkMutedBrush}" />
+                                <Border x:Name="Track" Width="40" Height="24" CornerRadius="12"
+                                        Background="{DynamicResource PresenceOfflineBrush}">
+                                    <Ellipse x:Name="Knob" Width="18" Height="18" Fill="White"
                                              HorizontalAlignment="Left" Margin="3,0,0,0">
                                         <Ellipse.RenderTransform>
                                             <TranslateTransform />
@@ -181,22 +158,22 @@
                             </StackPanel>
                         </Grid>
 
-                        <!-- Discord preview -->
-                        <Border x:Name="Preview" Margin="0,10,0,0" CornerRadius="8" Padding="12"
-                                Background="{StaticResource DiscordCardBrush}">
+                        <!-- Discord profile preview -->
+                        <Border x:Name="Preview" Margin="0,12,0,0" CornerRadius="8" Padding="12"
+                                Background="{DynamicResource PresencePreviewBrush}">
                             <StackPanel>
                                 <TextBlock Text="{Binding DataContext.PlayingLabel, RelativeSource={RelativeSource AncestorType=Window}}"
-                                           FontSize="10" FontWeight="Bold" Foreground="{StaticResource DiscordMutedBrush}"
+                                           FontSize="12" FontWeight="Bold" Foreground="{DynamicResource InkMutedBrush}"
                                            Margin="0,0,0,8" />
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="60" />
+                                        <ColumnDefinition Width="64" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Grid Width="60" Height="60" VerticalAlignment="Top">
-                                        <Border CornerRadius="8" Background="#313338">
+                                    <Grid Width="64" Height="64" VerticalAlignment="Top">
+                                        <Border CornerRadius="8" Background="{DynamicResource SurfaceHoverBrush}">
                                             <TextBlock Text="{Binding Monogram}" FontSize="24" FontWeight="Bold"
-                                                       Foreground="{StaticResource DiscordMutedBrush}"
+                                                       Foreground="{DynamicResource InkMutedBrush}"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
                                         <Border CornerRadius="8"
@@ -205,50 +182,53 @@
                                                 <ImageBrush ImageSource="{Binding LargeImage}" Stretch="UniformToFill" />
                                             </Border.Background>
                                         </Border>
-                                        <!-- Richcord small badge -->
-                                        <Border Width="22" Height="22" CornerRadius="11" Background="{StaticResource DiscordCardBrush}"
-                                                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-5,-5">
-                                            <Border Width="16" Height="16" CornerRadius="8" Background="{StaticResource BlurpleBrush}">
-                                                <TextBlock Text="✓" FontSize="9" FontWeight="Bold" Foreground="White"
+                                        <!-- Richcord small badge, ringed in the preview colour -->
+                                        <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource PresencePreviewBrush}"
+                                                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-6,-6">
+                                            <Border Width="18" Height="18" CornerRadius="9" Background="{DynamicResource BrandBrush}">
+                                                <TextBlock Text="✓" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource OnBrandBrush}"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             </Border>
                                         </Border>
                                     </Grid>
                                     <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding PreviewName}" FontSize="13" FontWeight="SemiBold"
-                                                   Foreground="{StaticResource DiscordTextBrush}" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding PreviewDetails}" FontSize="12" Margin="0,2,0,0"
-                                                   Foreground="{StaticResource DiscordMutedBrush}" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding PreviewState}" FontSize="12" Margin="0,1,0,0"
-                                                   Foreground="{StaticResource DiscordMutedBrush}" TextTrimming="CharacterEllipsis"
+                                        <TextBlock Text="{Binding PreviewName}" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding PreviewDetails}" FontSize="13" Margin="0,2,0,0"
+                                                   Foreground="{DynamicResource InkMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding PreviewState}" FontSize="13" Margin="0,2,0,0"
+                                                   Foreground="{DynamicResource InkMutedBrush}" TextTrimming="CharacterEllipsis"
                                                    Visibility="{Binding HasState, Converter={StaticResource BoolToVisibility}}" />
-                                        <TextBlock Text="{Binding Elapsed}" FontSize="11" Margin="0,2,0,0"
-                                                   Foreground="{StaticResource DiscordMutedBrush}"
+                                        <TextBlock Text="{Binding Elapsed}" FontSize="12" Margin="0,2,0,0"
+                                                   Foreground="{DynamicResource InkMutedBrush}"
                                                    Visibility="{Binding HasElapsed, Converter={StaticResource BoolToVisibility}}" />
                                     </StackPanel>
                                 </Grid>
-                                <UniformGrid Columns="2" Margin="0,8,0,0"
+                                <UniformGrid Columns="2" Margin="0,12,0,0"
                                              Visibility="{Binding HasButton1, Converter={StaticResource BoolToVisibility}}">
-                                    <Border CornerRadius="4" Padding="6,4" Margin="0,0,3,0" Background="{StaticResource DiscordButtonBrush}">
-                                        <TextBlock Text="{Binding Button1}" FontSize="11" Foreground="White"
+                                    <Border CornerRadius="4" Padding="8,6" Margin="0,0,4,0" Background="{DynamicResource PresencePreviewButtonBrush}">
+                                        <TextBlock Text="{Binding Button1}" FontSize="12" FontWeight="Medium"
+                                                   Foreground="{DynamicResource PresencePreviewButtonTextBrush}"
                                                    HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                     </Border>
-                                    <Border CornerRadius="4" Padding="6,4" Margin="3,0,0,0" Background="{StaticResource DiscordButtonBrush}"
+                                    <Border CornerRadius="4" Padding="8,6" Margin="4,0,0,0" Background="{DynamicResource PresencePreviewButtonBrush}"
                                             Visibility="{Binding HasButton2, Converter={StaticResource BoolToVisibility}}">
-                                        <TextBlock Text="{Binding Button2}" FontSize="11" Foreground="White"
+                                        <TextBlock Text="{Binding Button2}" FontSize="12" FontWeight="Medium"
+                                                   Foreground="{DynamicResource PresencePreviewButtonTextBrush}"
                                                    HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                     </Border>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
 
-                        <!-- Footer: optional customize -->
+                        <!-- Footer: "Customized" note and a compact Customize link -->
                         <Grid Margin="0,8,0,0">
-                            <TextBlock FontSize="11" VerticalAlignment="Center"
-                                       Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+                            <TextBlock FontSize="12" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource BrandInkBrush}"
                                        Text="{Binding DataContext.CustomizedLabel, RelativeSource={RelativeSource AncestorType=Window}}"
                                        Visibility="{Binding HasOverride, Converter={StaticResource BoolToVisibility}}" />
-                            <Button HorizontalAlignment="Right" Padding="10,3" FontSize="12" Click="OnEditClick"
+                            <Button HorizontalAlignment="Right" Style="{StaticResource BrandLinkButton}" FontSize="13"
+                                    Click="OnEditClick"
                                     Content="{Binding DataContext.CustomizeLabel, RelativeSource={RelativeSource AncestorType=Window}}" />
                         </Grid>
                     </StackPanel>
@@ -256,13 +236,13 @@
             </Button>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding IsOn}" Value="True">
-                    <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource BlurpleBrush}" />
-                    <Setter TargetName="Track" Property="Background" Value="{StaticResource BlurpleBrush}" />
+                    <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource BrandBrush}" />
+                    <Setter TargetName="Track" Property="Background" Value="{DynamicResource PresenceOnlineBrush}" />
                     <DataTrigger.EnterActions>
                         <BeginStoryboard>
                             <Storyboard>
                                 <DoubleAnimation Storyboard.TargetName="Knob" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
-                                                 To="18" Duration="0:0:0.15" />
+                                                 To="16" Duration="0:0:0.15" />
                                 <DoubleAnimation Storyboard.TargetName="Preview" Storyboard.TargetProperty="Opacity"
                                                  To="1" Duration="0:0:0.15" />
                             </Storyboard>
@@ -274,16 +254,16 @@
                                 <DoubleAnimation Storyboard.TargetName="Knob" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
                                                  To="0" Duration="0:0:0.15" />
                                 <DoubleAnimation Storyboard.TargetName="Preview" Storyboard.TargetProperty="Opacity"
-                                                 To="0.35" Duration="0:0:0.15" />
+                                                 To="0.4" Duration="0:0:0.15" />
                             </Storyboard>
                         </BeginStoryboard>
                     </DataTrigger.ExitActions>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding IsOn}" Value="False">
-                    <Setter TargetName="Preview" Property="Opacity" Value="0.35" />
+                    <Setter TargetName="Preview" Property="Opacity" Value="0.4" />
                 </DataTrigger>
                 <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                    <Setter TargetName="Card" Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
                 </Trigger>
             </DataTemplate.Triggers>
         </DataTemplate>
@@ -294,146 +274,147 @@
     </Window.Resources>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="288" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-        <!-- Header -->
-        <Grid Grid.Row="0" Margin="22,18,22,6">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-                <TextBlock x:Name="HeaderTitle" FontSize="22" FontWeight="SemiBold" />
-                <TextBlock x:Name="HeaderSubtitle" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
-                <Button x:Name="RescanButton" Padding="12,5" Click="OnRescanClick" />
-                <Button x:Name="LibraryButton" Padding="12,5" Margin="8,0,0,0" Click="OnLibraryClick" />
-            </StackPanel>
-        </Grid>
+        <!-- ===== Sidebar: Quick Styles and fallback icons (surface) ===== -->
+        <Border Background="{DynamicResource SurfaceBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+                <StackPanel>
+                    <TextBlock x:Name="PresetsLabel" Style="{StaticResource EyebrowText}" />
+                    <ItemsControl x:Name="PresetList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource ChipButton}" Click="OnPresetClick" ToolTip="{Binding Description}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="PresetDescription" Style="{StaticResource CaptionText}" Margin="0,0,0,0" />
 
-        <!-- Quick presets -->
-        <StackPanel Grid.Row="1" Margin="22,8,22,0">
-            <TextBlock x:Name="PresetsLabel" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,8"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <ItemsControl x:Name="PresetList">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Style="{StaticResource ChipButton}" Click="OnPresetClick" ToolTip="{Binding Description}" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <TextBlock x:Name="PresetDescription" FontSize="12" Margin="2,0,0,0" TextWrapping="Wrap"
-                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+                    <!-- Fallback icon for apps without their own Discord artwork -->
+                    <TextBlock x:Name="IconsLabel" Style="{StaticResource EyebrowText}" Margin="0,32,0,8" />
+                    <ItemsControl x:Name="IconList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource IconChipButton}" Click="OnIconClick" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Grid x:Name="CustomIconPanel" Margin="0,0,0,8" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="CustomIconBox" Height="36" VerticalContentAlignment="Center" KeyDown="OnCustomIconKeyDown" />
+                        <Button x:Name="CustomIconApply" Grid.Column="1" Margin="8,0,0,0" Click="OnCustomIconApply" />
+                    </Grid>
+                    <TextBlock x:Name="IconDescription" Style="{StaticResource CaptionText}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
 
-            <!-- Fallback icon for apps without their own Discord artwork -->
-            <TextBlock x:Name="IconsLabel" FontSize="12" FontWeight="SemiBold" Margin="0,14,0,8"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <ItemsControl x:Name="IconList">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Style="{StaticResource IconChipButton}" Click="OnIconClick" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <Grid x:Name="CustomIconPanel" Margin="0,6,0,0" Visibility="Collapsed" MaxWidth="560" HorizontalAlignment="Left">
+        <!-- ===== Main column (surface-raised) ===== -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="24,24,24,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBox x:Name="CustomIconBox" KeyDown="OnCustomIconKeyDown" />
-                <Button x:Name="CustomIconApply" Grid.Column="1" Margin="8,0,0,0" Padding="12,5" Click="OnCustomIconApply" />
+                <StackPanel>
+                    <TextBlock x:Name="HeaderTitle" Style="{StaticResource DisplayText}" />
+                    <TextBlock x:Name="HeaderSubtitle" Style="{StaticResource SmallText}" Margin="0,8,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="16,0,0,0">
+                    <Button x:Name="RescanButton" Click="OnRescanClick" />
+                    <Button x:Name="LibraryButton" Margin="8,0,0,0" Click="OnLibraryClick" />
+                </StackPanel>
             </Grid>
-            <TextBlock x:Name="IconDescription" FontSize="12" Margin="2,4,0,0" TextWrapping="Wrap"
-                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-        </StackPanel>
 
-        <!-- Toolbar -->
-        <Grid Grid.Row="2" Margin="22,12,22,4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Grid>
-                <TextBox x:Name="SearchBox" Height="32" VerticalContentAlignment="Center"
-                         TextChanged="OnSearchChanged" />
-                <TextBlock x:Name="SearchPlaceholder" Margin="12,0,0,0" VerticalAlignment="Center"
-                           IsHitTestVisible="False" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-            </Grid>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
-                <Button x:Name="AllOnButton" Style="{StaticResource LinkButton}" Click="OnAllOnClick" />
-                <Button x:Name="AllOffButton" Style="{StaticResource LinkButton}" Margin="14,0,0,0" Click="OnAllOffClick" />
-            </StackPanel>
-        </Grid>
-
-        <!-- Cards -->
-        <ScrollViewer x:Name="CardsScroll" Grid.Row="3" VerticalScrollBarVisibility="Auto" Padding="16,4,16,12">
-            <StackPanel>
-                <TextBlock x:Name="SupportedHeader" FontSize="14" FontWeight="SemiBold" Margin="6,8,6,2" />
-                <TextBlock x:Name="SupportedHint" FontSize="12" Margin="6,0,6,4" TextWrapping="Wrap"
-                           Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                <ItemsControl x:Name="SupportedList" ItemTemplate="{StaticResource CardTemplate}"
-                              ItemsPanel="{StaticResource TwoColumns}" />
-                <TextBlock x:Name="SuggestionsHeader" FontSize="14" FontWeight="SemiBold" Margin="6,18,6,2" />
-                <TextBlock x:Name="SuggestionsHint" FontSize="12" Margin="6,0,6,4" TextWrapping="Wrap"
-                           Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                <ItemsControl x:Name="SuggestionsList" ItemTemplate="{StaticResource CardTemplate}"
-                              ItemsPanel="{StaticResource TwoColumns}" />
-            </StackPanel>
-        </ScrollViewer>
-
-        <!-- Scanning overlay -->
-        <Border x:Name="ScanOverlay" Grid.Row="2" Grid.RowSpan="2"
-                Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <ui:ProgressRing x:Name="ScanRing" Width="48" Height="48" IsActive="True" />
-                <TextBlock x:Name="ScanTitle" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,0"
-                           HorizontalAlignment="Center" />
-                <TextBlock x:Name="ScanStep" FontSize="13" Margin="0,6,0,0" HorizontalAlignment="Center"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            </StackPanel>
-        </Border>
-
-        <!-- Footer -->
-        <Border Grid.Row="4" Padding="22,12" BorderThickness="0,1,0,0"
-                BorderBrush="{DynamicResource SubtleFillColorSecondaryBrush}">
-            <Grid>
+            <!-- Toolbar -->
+            <Grid Grid.Row="1" Margin="24,24,24,8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="SummaryText" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <Button x:Name="DoneButton" Grid.Column="1" Padding="22,7" Click="OnDoneClick" IsDefault="False"
-                        Style="{StaticResource AccentButtonStyle}" />
+                <Grid>
+                    <TextBox x:Name="SearchBox" Height="36" VerticalContentAlignment="Center"
+                             TextChanged="OnSearchChanged" />
+                    <TextBlock x:Name="SearchPlaceholder" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="14"
+                               IsHitTestVisible="False" Foreground="{DynamicResource InkMutedBrush}" />
+                </Grid>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <Button x:Name="AllOnButton" Style="{StaticResource BrandLinkButton}" FontSize="13" Click="OnAllOnClick" />
+                    <Button x:Name="AllOffButton" Style="{StaticResource BrandLinkButton}" FontSize="13" Margin="16,0,0,0" Click="OnAllOffClick" />
+                </StackPanel>
             </Grid>
-        </Border>
 
-        <!-- Editor (optional, slides in from the right) -->
-        <Grid x:Name="EditorLayer" Grid.RowSpan="5" Visibility="Collapsed">
-            <Rectangle Fill="#66000000" MouseLeftButtonDown="OnEditorBackdropClick" />
-            <Border x:Name="EditorPanel" Width="400" HorizontalAlignment="Right"
-                    Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
-                    BorderBrush="{DynamicResource SubtleFillColorSecondaryBrush}" BorderThickness="1,0,0,0">
+            <!-- Cards (8px card margins + 16px padding = 24px from the edges) -->
+            <ScrollViewer x:Name="CardsScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="16,0,16,16">
+                <StackPanel>
+                    <TextBlock x:Name="SupportedHeader" Style="{StaticResource TitleText}" Margin="8,16,8,0" />
+                    <TextBlock x:Name="SupportedHint" Style="{StaticResource CaptionText}" Margin="8,4,8,0" />
+                    <ItemsControl x:Name="SupportedList" ItemTemplate="{StaticResource CardTemplate}"
+                                  ItemsPanel="{StaticResource TwoColumns}" />
+                    <TextBlock x:Name="SuggestionsHeader" Style="{StaticResource TitleText}" Margin="8,24,8,0" />
+                    <TextBlock x:Name="SuggestionsHint" Style="{StaticResource CaptionText}" Margin="8,4,8,0" />
+                    <ItemsControl x:Name="SuggestionsList" ItemTemplate="{StaticResource CardTemplate}"
+                                  ItemsPanel="{StaticResource TwoColumns}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Scanning overlay -->
+            <Border x:Name="ScanOverlay" Grid.Row="1" Grid.RowSpan="2"
+                    Background="{DynamicResource SurfaceRaisedBrush}">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ui:ProgressRing x:Name="ScanRing" Width="48" Height="48" IsActive="True" />
+                    <TextBlock x:Name="ScanTitle" Style="{StaticResource TitleText}" Margin="0,16,0,0"
+                               HorizontalAlignment="Center" />
+                    <TextBlock x:Name="ScanStep" Style="{StaticResource SmallText}" Margin="0,8,0,0" HorizontalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Footer -->
+            <Border Grid.Row="3" Padding="24,16" BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource LineBrush}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="SummaryText" Style="{StaticResource SmallText}" VerticalAlignment="Center" />
+                    <Button x:Name="DoneButton" Grid.Column="1" Padding="24,8" Margin="16,0,0,0" Click="OnDoneClick" IsDefault="False"
+                            Style="{StaticResource PrimaryButton}" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ===== Editor (optional, slides in from the right) ===== -->
+        <Grid x:Name="EditorLayer" Grid.ColumnSpan="2" Visibility="Collapsed">
+            <Rectangle Fill="#99000000" MouseLeftButtonDown="OnEditorBackdropClick" />
+            <Border x:Name="EditorPanel" Width="420" HorizontalAlignment="Right"
+                    Background="{DynamicResource SurfaceRaisedBrush}">
                 <Border.RenderTransform>
-                    <TranslateTransform x:Name="EditorShift" X="400" />
+                    <TranslateTransform x:Name="EditorShift" X="420" />
                 </Border.RenderTransform>
                 <Grid>
                     <Grid.RowDefinitions>
@@ -442,79 +423,71 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <!-- Live preview of the card being edited -->
-                    <StackPanel Margin="18,18,18,6">
-                        <TextBlock x:Name="EditorTitle" FontSize="18" FontWeight="SemiBold" />
-                        <ContentControl x:Name="EditorPreview" Margin="-6,6,-6,0" IsHitTestVisible="False"
+                    <StackPanel Margin="24,24,24,8">
+                        <TextBlock x:Name="EditorTitle" Style="{StaticResource HeadingText}" />
+                        <ContentControl x:Name="EditorPreview" Margin="-8,8,-8,0" IsHitTestVisible="False"
                                         ContentTemplate="{StaticResource CardTemplate}" />
                     </StackPanel>
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="18,0,18,0">
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,0,24,0">
                         <ContentControl x:Name="EditorFields">
                             <ContentControl.ContentTemplate>
                                 <DataTemplate>
-                                    <StackPanel Margin="0,4,0,12">
-                                        <TextBlock Text="{Binding HintLabel}" FontSize="11" TextWrapping="Wrap"
-                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                                        <TextBlock Text="{Binding DetailsLabel}" Margin="0,10,0,0" FontSize="12" FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                        <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                    <StackPanel Margin="0,0,0,24">
+                                        <TextBlock Text="{Binding HintLabel}" Style="{StaticResource CaptionText}" />
+                                        <TextBlock Text="{Binding DetailsLabel}" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Height="36" VerticalContentAlignment="Center"
                                                  Text="{Binding Details, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                        <TextBlock Text="{Binding StateLabel}" Margin="0,10,0,0" FontSize="12" FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                        <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                        <TextBlock Text="{Binding StateLabel}" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Height="36" VerticalContentAlignment="Center"
                                                  Text="{Binding State, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                        <TextBlock Margin="0,4,0,0" FontSize="11" TextWrapping="Wrap"
-                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                        <TextBlock Margin="0,8,0,0" Style="{StaticResource CaptionText}"
                                                    Text="{Binding DataContext.PlaceholderHint, RelativeSource={RelativeSource AncestorType=Window}}" />
-                                        <Grid Margin="0,10,0,0">
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="10" />
+                                                <ColumnDefinition Width="12" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
-                                                <TextBlock Text="{Binding LargeKeyLabel}" FontSize="12" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                                <TextBlock Text="{Binding LargeKeyLabel}" Style="{StaticResource FieldLabel}" />
+                                                <TextBox Height="36" VerticalContentAlignment="Center"
                                                          Text="{Binding LargeKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="2">
-                                                <TextBlock Text="{Binding LargeTextLabel}" FontSize="12" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                                <TextBlock Text="{Binding LargeTextLabel}" Style="{StaticResource FieldLabel}" />
+                                                <TextBox Height="36" VerticalContentAlignment="Center"
                                                          Text="{Binding LargeText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </StackPanel>
                                         </Grid>
-                                        <TextBlock Text="{Binding ClientIdLabel}" Margin="0,10,0,0" FontSize="12" FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                        <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                        <TextBlock Text="{Binding ClientIdLabel}" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Height="36" VerticalContentAlignment="Center"
                                                  Text="{Binding ClientId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                        <TextBlock Text="{Binding ClientIdError}" FontSize="11" Margin="0,2,0,0"
-                                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                        <TextBlock Text="{Binding ClientIdError}" Style="{StaticResource CaptionText}" Margin="0,4,0,0"
+                                                   Foreground="{DynamicResource PresenceDndBrush}"
                                                    Visibility="{Binding HasClientIdError, Converter={StaticResource BoolToVisibility}}" />
-                                        <CheckBox Margin="0,10,0,0" IsThreeState="True" Content="{Binding TimestampsLabel}"
+                                        <CheckBox Margin="0,16,0,0" IsThreeState="True" Content="{Binding TimestampsLabel}"
                                                   IsChecked="{Binding ShowTimestamps, Mode=TwoWay}" />
-                                        <TextBlock Text="{Binding ButtonsLabel}" Margin="0,10,0,0" FontSize="12" FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                        <Grid Margin="0,4,0,0">
+                                        <TextBlock Text="{Binding ButtonsLabel}" Style="{StaticResource FieldLabel}" />
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="8" />
                                                 <ColumnDefinition Width="1.6*" />
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Height="30" MaxLength="32" VerticalContentAlignment="Center"
+                                            <TextBox Height="36" MaxLength="32" VerticalContentAlignment="Center"
                                                      Text="{Binding Button1Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                            <TextBox Grid.Column="2" Height="30" VerticalContentAlignment="Center"
+                                            <TextBox Grid.Column="2" Height="36" VerticalContentAlignment="Center"
                                                      Text="{Binding Button1Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                         </Grid>
-                                        <Grid Margin="0,6,0,0">
+                                        <Grid Margin="0,8,0,0">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="8" />
                                                 <ColumnDefinition Width="1.6*" />
                                             </Grid.ColumnDefinitions>
-                                            <TextBox Height="30" MaxLength="32" VerticalContentAlignment="Center"
+                                            <TextBox Height="36" MaxLength="32" VerticalContentAlignment="Center"
                                                      Text="{Binding Button2Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                            <TextBox Grid.Column="2" Height="30" VerticalContentAlignment="Center"
+                                            <TextBox Grid.Column="2" Height="36" VerticalContentAlignment="Center"
                                                      Text="{Binding Button2Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                         </Grid>
                                     </StackPanel>
@@ -522,11 +495,13 @@
                             </ContentControl.ContentTemplate>
                         </ContentControl>
                     </ScrollViewer>
-                    <Grid Grid.Row="2" Margin="18,10,18,16">
-                        <Button x:Name="EditorResetButton" HorizontalAlignment="Left" Padding="12,5" Click="OnEditorResetClick" />
-                        <Button x:Name="EditorDoneButton" HorizontalAlignment="Right" Padding="18,5" Click="OnEditorDoneClick"
-                                Style="{StaticResource AccentButtonStyle}" />
-                    </Grid>
+                    <Border Grid.Row="2" Padding="24,16" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource LineBrush}">
+                        <Grid>
+                            <Button x:Name="EditorResetButton" HorizontalAlignment="Left" Click="OnEditorResetClick" />
+                            <Button x:Name="EditorDoneButton" HorizontalAlignment="Right" Padding="24,8" Click="OnEditorDoneClick"
+                                    Style="{StaticResource PrimaryButton}" />
+                        </Grid>
+                    </Border>
                 </Grid>
             </Border>
         </Grid>
