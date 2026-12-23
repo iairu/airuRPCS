@@ -98,6 +98,12 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             // WPF host for the ModernWpf windows (UI/Modern). Must run before any WPF window opens.
             WpfHost.EnsureInitialized();
             LogService.Initialize();
+            if (args.Length > 1 && args[0] == "--snapshot")
+            {
+                // CI: render every window to PNG and exit (see WindowSnapshots).
+                Environment.ExitCode = WindowSnapshots.Run(args[1]);
+                return;
+            }
             LegacyMigration.MigrateStartupEntry(StartupTask.AppName, Application.ExecutablePath);
             foreach (string note in LegacyMigration.Notes) Log(note, "INFO", "Migration");
             // Leave a trace for every unhandled exception. The runtime log showed

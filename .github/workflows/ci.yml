@@ -26,6 +26,26 @@ jobs:
       - name: Run Tests
         run: dotnet run --project Tests -c Release
 
+      # Opens every window with sample data in the dark and light themes and
+      # saves PNGs (Richcord.exe --snapshot, see UI/Modern/WindowSnapshots.cs),
+      # uploaded as the "window-snapshots" artifact for visual review.
+      - name: Window snapshots
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Recurse -Filter Richcord.exe bin\Release | Select-Object -First 1
+          $out = Join-Path $env:GITHUB_WORKSPACE 'snapshots'
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList @('--snapshot', "`"$out`"") -Wait -PassThru
+          if (Test-Path "$out\report.txt") { Get-Content "$out\report.txt" }
+          if ($p.ExitCode -ne 0) { Write-Output "::warning::$($p.ExitCode) window snapshot(s) failed" }
+
+      - name: Upload window snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: window-snapshots
+          path: snapshots/
+          if-no-files-found: warn
+
       # Verifies that every relative link in the tracked Markdown docs points to a
       # file that exists in the repo. Links to gitignored local-only files (e.g.
       # RELEASE/releasenotes.md, the author's personal notes) are allowed with a

@@ -23,7 +23,7 @@ namespace Richcord.UI.Modern
     {
         private bool _yesClicked;
 
-        private MessageDialog(string message, string title, bool confirm)
+        internal MessageDialog(string message, string title, bool confirm)
         {
             InitializeComponent();
 

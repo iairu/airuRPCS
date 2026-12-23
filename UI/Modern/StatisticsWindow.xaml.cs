@@ -71,7 +71,7 @@ namespace Richcord.UI.Modern
             _instance.Activate();
         }
 
-        private void LoadView(StatisticsViewModel view)
+        internal void LoadView(StatisticsViewModel view)
         {
             TitleText.Text = view.Title ?? "";
             SubtitleText.Text = view.Subtitle ?? "";
