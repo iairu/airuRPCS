@@ -5,8 +5,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/richcord-wordmark-dark.svg">
-    <img src="assets/brand/richcord-wordmark-light.svg" width="380" alt="Richcord">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logos/richcord-wordmark-dark.svg">
+    <img src="brand/logos/richcord-wordmark-light.svg" width="380" alt="Richcord">
   </picture>
 </p>
 
@@ -65,7 +65,7 @@ dotnet publish Richcord.csproj -c Release -r win-x64 -p:PublishSingleFile=true -
 dotnet run --project Tests
 ```
 
-**Releasing:** bump `<Version>` in `Richcord.csproj` and push to `main`. Once CI passes, `.github/workflows/release.yml` builds the installer (`installer/build_msi.py`, needs the `msitools` and `wixl` packages), a portable zip and checksums, and publishes the GitHub release `v<version>`. Pushes that keep the version publish nothing. Optional hand-written notes go in `.github/release-notes/v<version>.md`; otherwise the version's CHANGELOG section is used.
+**Releasing:** bump `<Version>` in `Richcord.csproj` and push to `main`. Once CI passes, `.github/workflows/release.yml` builds the installer (`installer/build_msi.py`, needs the `msitools` and `wixl` packages), a portable zip and checksums, and publishes the GitHub release `v<version>`. Pushes that keep the version publish nothing. Optional hand-written notes go in `.github/release-notes/v<version>.md`; otherwise the version's CHANGELOG section is used. To change a published release, edit its CHANGELOG heading or `.github/release-notes/v<version>.md` on `main`: `.github/workflows/sync-releases.yml` updates the release title and notes to match.
 
 </details>
 
@@ -300,7 +300,9 @@ Verify the binary on [VirusTotal](https://www.virustotal.com) or against the rel
 
 ## 🎨 Brand
 
-Logo files, colours and usage rules are in [`assets/brand/`](assets/brand/README.md). Richcord's look borrows the feel of Discord's own apps (dark surfaces, one bright indigo, round shapes, presence-dot colours) with its own name and mark.
+The **[Richcord brand book](brand/README.md)** lives in [`brand/`](brand/): name and voice, logo files, the colour palette for dark and light, type (Figtree and Unbounded, bundled), spacing, radius and the reference components, with design tokens as [`tokens.json`](brand/tokens.json) and [`tokens.css`](brand/tokens.css). Richcord's look borrows the feel of Discord's own apps (dark surfaces, one bright indigo, round shapes, presence-dot colours) with its own name and mark.
+
+<p><img src="brand/previews/cover-dark.png" alt="Richcord: rich presence for Discord." width="100%"></p>
 
 ---
 
@@ -316,7 +318,7 @@ Logo files, colours and usage rules are in [`assets/brand/`](assets/brand/README
 ---
 
 <p align="center">
-  <img src="assets/brand/richcord-mark.svg" width="40" alt=""/><br/>
+  <img src="brand/logos/richcord-mark.svg" width="40" alt=""/><br/>
   <sub><b>Richcord</b> · Rich presence for Discord · Apache 2.0</sub><br/>
   <sub>Based on <a href="https://github.com/geetcr4ck/geetRPCS">geetRPCS</a> by <a href="https://github.com/geetcr4ck">geetcr4ck</a>. Not affiliated with or endorsed by Discord Inc.</sub>
 </p>

@@ -5,8 +5,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/richcord-wordmark-dark.svg">
-    <img src="assets/brand/richcord-wordmark-light.svg" width="380" alt="Richcord">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logos/richcord-wordmark-dark.svg">
+    <img src="brand/logos/richcord-wordmark-light.svg" width="380" alt="Richcord">
   </picture>
 </p>
 

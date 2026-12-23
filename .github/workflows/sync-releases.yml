@@ -1,0 +1,68 @@
+name: Sync releases
+
+# Keeps published releases in step with the repository: each release's title
+# comes from its CHANGELOG.md heading ("Richcord v1.5.1 — Richcord everywhere"),
+# its notes from .github/release-notes/<tag>.md when that file exists, and
+# downloads still carrying an old product name (airuRPCS-*, geetRPCS-*) are
+# renamed to Richcord-*, with the checksums file rewritten to match (the
+# hashes do not change: the files are the same). Edit those files on main to
+# change a published release.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - CHANGELOG.md
+      - .github/release-notes/**
+      - .github/workflows/sync-releases.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync titles, notes and download names
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          R="$GITHUB_REPOSITORY"
+          for TAG in $(gh release list --repo "$R" --limit 100 --json tagName --jq '.[].tagName'); do
+            VER="${TAG#v}"
+            HEAD=$(grep -m1 "^## v$VER\b" CHANGELOG.md || true)
+            TITLE=$(printf '%s' "$HEAD" | sed -E "s/^## v$VER *(— *)?//")
+            args=(--title "Richcord $TAG${TITLE:+ — $TITLE}")
+            [ -f ".github/release-notes/$TAG.md" ] && args+=(--notes-file ".github/release-notes/$TAG.md")
+            gh release edit "$TAG" --repo "$R" "${args[@]}" > /dev/null
+            echo "$TAG: ${args[1]}"
+
+            gh api "repos/$R/releases/tags/$TAG" --jq '.assets[] | [.id, .name] | @tsv' |
+            while IFS=$'\t' read -r ID NAME; do
+              case "$NAME" in
+                airuRPCS-*|geetRPCS-*)
+                  NEW="Richcord-${NAME#*-}"
+                  gh api -X PATCH "repos/$R/releases/assets/$ID" -f name="$NEW" > /dev/null
+                  echo "  renamed $NAME -> $NEW" ;;
+              esac
+            done
+
+            SUMS=$(gh api "repos/$R/releases/tags/$TAG" --jq '.assets[] | select(.name | startswith("checksums-")) | .name' | head -1)
+            if [ -n "$SUMS" ]; then
+              D=$(mktemp -d)
+              gh release download "$TAG" --repo "$R" --pattern "$SUMS" --dir "$D"
+              if grep -qE '(airuRPCS|geetRPCS)-' "$D/$SUMS"; then
+                sed -i -E 's/(airuRPCS|geetRPCS)-/Richcord-/g' "$D/$SUMS"
+                gh release upload "$TAG" --repo "$R" "$D/$SUMS" --clobber
+                echo "  rewrote $SUMS"
+              fi
+            fi
+          done

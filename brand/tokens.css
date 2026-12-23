@@ -1,0 +1,75 @@
+/* Richcord design tokens: generated from tokens.json. Dark is the default theme;
+   set data-theme="light" on <html> for light. */
+@font-face{font-family:"Figtree";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/Figtree-Regular.ttf") format("truetype");}
+@font-face{font-family:"Figtree";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/Figtree-Medium.ttf") format("truetype");}
+@font-face{font-family:"Figtree";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/Figtree-SemiBold.ttf") format("truetype");}
+@font-face{font-family:"Figtree";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Figtree-Bold.ttf") format("truetype");}
+@font-face{font-family:"Unbounded";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/Unbounded-SemiBold.ttf") format("truetype");}
+@font-face{font-family:"Unbounded";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/Unbounded-Bold.ttf") format("truetype");}
+
+:root, [data-theme="dark"]{
+  --brand:#5865F2;
+  --brand-strong:#4752C4;
+  --brand-ink:#949CF7;
+  --brand-soft:#3B3F7A;
+  --on-brand:#FFFFFF;
+  --floor:#1E1F22;
+  --surface:#2B2D31;
+  --surface-raised:#313338;
+  --surface-hover:#3F4147;
+  --line:#3F4147;
+  --ink:#F2F3F5;
+  --ink-muted:#B5BAC1;
+  --presence-online:#23A55A;
+  --presence-idle:#F0B232;
+  --presence-dnd:#F23F43;
+  --presence-offline:#80848E;
+  --success-fill:#248046;
+  --success-fill-strong:#1A6334;
+  --danger-fill:#DA373C;
+  --danger-fill-strong:#A12828;
+  --focus-ring:#00A8FC;
+  --shadow-flyout:0 8px 16px rgba(0,0,0,0.24);
+  --shadow-card:0 1px 0 rgba(4,4,5,0.2), 0 2px 10px rgba(0,0,0,0.12);
+}
+[data-theme="light"]{
+  --brand:#5865F2;
+  --brand-strong:#4752C4;
+  --brand-ink:#4752C4;
+  --brand-soft:#E0E3FF;
+  --on-brand:#FFFFFF;
+  --floor:#E3E5E8;
+  --surface:#F2F3F5;
+  --surface-raised:#FFFFFF;
+  --surface-hover:#E8E9EC;
+  --line:#D4D7DC;
+  --ink:#060607;
+  --ink-muted:#4E5058;
+  --presence-online:#23A55A;
+  --presence-idle:#F0B232;
+  --presence-dnd:#D83A42;
+  --presence-offline:#80848E;
+  --success-fill:#248046;
+  --success-fill-strong:#1A6334;
+  --danger-fill:#DA373C;
+  --danger-fill-strong:#A12828;
+  --focus-ring:#00A8FC;
+  --shadow-flyout:0 8px 16px rgba(0,0,0,0.24);
+  --shadow-card:0 1px 0 rgba(4,4,5,0.2), 0 2px 10px rgba(0,0,0,0.12);
+}
+:root{
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-6:24px;
+  --space-8:32px;
+  --radius-sm:4px;
+  --radius-md:8px;
+  --radius-lg:16px;
+  --radius-xl:24px;
+  --radius-pill:999px;
+  --font-display:"Unbounded", "Segoe UI Variable Display", system-ui, sans-serif;
+  --font-sans:"Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"Cascadia Mono", Consolas, ui-monospace, monospace;
+}

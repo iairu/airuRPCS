@@ -1,0 +1,24 @@
+<!-- @dsCard group="Inputs" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css">
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || 'dark';</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="../bundle.js"></script><title>Toggle — preview</title></head>
+<body>
+<div id="root" style="padding:16px;display:grid;gap:2px;max-width:360px"></div>
+<script>
+  var R = window.Richcord, h = React.createElement;
+  function Demo() {
+    var a = React.useState(true), b = React.useState(false);
+    return h(React.Fragment, null,
+      h(R.Toggle, { label: 'Run on Windows startup', checked: a[0], onChange: a[1] }),
+      h(R.Toggle, { label: 'Private mode', checked: b[0], onChange: b[1] }),
+      h(R.Toggle, { label: 'Send usage data', checked: false, disabled: true }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

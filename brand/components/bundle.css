@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Unbounded:wght@700&display=swap');
+body { margin: 0; font-family: var(--font-sans); background: var(--surface-raised); color: var(--ink); }
+.rc-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4); }
+.rc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: var(--space-6); padding: var(--space-4); }
+
+/* Button */
+.rc-btn { font: inherit; font-weight: 600; border: 0; border-radius: var(--radius-md); cursor: pointer; transition: background-color .12s ease; }
+.rc-btn-md { height: 38px; padding: 0 var(--space-4); font-size: 14px; }
+.rc-btn-sm { height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+.rc-btn-primary { background: var(--brand); color: var(--on-brand); }
+.rc-btn-primary:hover { background: var(--brand-strong); }
+.rc-btn-secondary { background: var(--surface-hover); color: var(--ink); }
+.rc-btn-secondary:hover { background: var(--line); }
+.rc-btn-success { background: var(--success-fill); color: var(--on-brand); }
+.rc-btn-success:hover { background: var(--success-fill-strong); }
+.rc-btn-danger { background: var(--danger-fill); color: var(--on-brand); }
+.rc-btn-danger:hover { background: var(--danger-fill-strong); }
+.rc-btn-link { background: transparent; color: var(--brand-ink); padding: 0 var(--space-1); }
+.rc-btn-link:hover { text-decoration: underline; }
+.rc-btn:disabled { opacity: .5; cursor: not-allowed; }
+.rc-btn:focus-visible, .rc-toggle input:focus-visible + .rc-toggle-track { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* StatusDot: always inside a ring of the ground it sits on */
+.rc-dot { display: inline-block; box-sizing: content-box; border-radius: 50%; border-style: solid; border-color: var(--rc-ring, var(--surface-raised)); vertical-align: middle; }
+.rc-dot-online { background: var(--presence-online); }
+.rc-dot-idle { background: var(--presence-idle); }
+.rc-dot-dnd { background: var(--presence-dnd); }
+.rc-dot-offline { background: var(--presence-offline); }
+
+/* PresenceCard */
+.rc-pc { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-4); border: 2px solid transparent; transition: box-shadow .12s ease; }
+.rc-pc:hover { box-shadow: var(--shadow-card); }
+.rc-pc-selected { border-color: var(--brand); background: var(--brand-soft); }
+.rc-pc-muted { opacity: .55; }
+.rc-pc-head { color: var(--ink); margin-bottom: var(--space-3); }
+.eyebrow { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.rc-pc-body { display: flex; gap: var(--space-3); align-items: center; }
+.rc-pc-art { position: relative; flex: none; width: 80px; height: 80px; }
+.rc-pc-large { width: 80px; height: 80px; border-radius: var(--radius-md); object-fit: cover; display: block; }
+.rc-pc-large-empty { display: grid; place-items: center; background: var(--brand); color: var(--on-brand); font: 700 32px/1 var(--font-display); }
+.rc-pc-small { position: absolute; right: -4px; bottom: -4px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--surface); background: var(--surface); }
+.rc-pc-selected .rc-pc-small { border-color: var(--brand-soft); background: var(--brand-soft); }
+.rc-pc-text { min-width: 0; display: grid; gap: 2px; }
+.rc-pc-title { font-size: 16px; line-height: 20px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-pc-line, .rc-pc-time { font-size: 14px; line-height: 18px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Toggle */
+.rc-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-width: 300px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: 14px; line-height: 18px; color: var(--ink); cursor: pointer; }
+.rc-toggle:hover { background: var(--surface-hover); }
+.rc-toggle-state { color: var(--ink-muted); }
+.rc-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rc-toggle-track { position: relative; flex: none; width: 40px; height: 24px; border-radius: var(--radius-pill); background: var(--presence-offline); transition: background-color .15s ease; }
+.rc-toggle-thumb { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--on-brand); transition: transform .15s ease; }
+.rc-toggle-on .rc-toggle-track { background: var(--presence-online); }
+.rc-toggle-on .rc-toggle-thumb { transform: translateX(16px); }
+.rc-toggle-disabled { opacity: .5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .rc-btn, .rc-pc, .rc-toggle-track, .rc-toggle-thumb { transition: none; } }

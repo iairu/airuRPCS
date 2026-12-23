@@ -30,7 +30,7 @@ airuRPCS is now **Richcord: rich presence for Discord.** New name, logo and look
 ### Changed 🔄
 
 - `[BRAND]` **Renamed to Richcord** – Every user-visible name (windows, tray, dialogs, all 23 language files, the Discord idle presence "Powered by Richcord", shortcuts, the installer and its Start-menu entry, Task Manager's description via `AssemblyTitle`/`Product`, statistics exports) now says Richcord, with the tagline "Rich presence for Discord." on the About page and installer. Update checks, app-database sync and links point at `iairu/richcord`.
-- `[BRAND]` **New logo and app icon** – A Discord-style indigo tile holding a mini presence card: an avatar with a green status dot and two text lines. `rpicon.ico` (exe, tray, windows) is rebuilt from it at 16–256px; SVG marks and wordmarks are in `assets/brand/`.
+- `[BRAND]` **New logo and app icon** – A Discord-style indigo tile holding a mini presence card: an avatar with a green status dot and two text lines. `rpicon.ico` (exe, tray, windows) is rebuilt from it at 16–256px; SVG marks and wordmarks are in `brand/logos/`.
 - `[DOCS]` **README rewritten** – New header with the wordmark (dark/light), badges for build, release, platform, .NET, stars and license, a download button, installer-based Quick Start, and an attribution footer. The Indonesian README gets the same header and install steps.
 - `[COMPAT]` **Nothing to migrate** – The program file stays `geetRPCS.exe` and data stays in `%LOCALAPPDATA%\geetRPCS`, so settings, statistics, startup entries and upgrades keep working. Desktop and Start-menu shortcuts made under the old name are still found and replaced by `Richcord` ones.
 
