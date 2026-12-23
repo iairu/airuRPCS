@@ -257,8 +257,8 @@ namespace Tests
             Console.WriteLine("Tray submenu placement:");
             {
                 var work = new System.Drawing.Rectangle(0, 0, 1920, 1040);
-                var parent = new System.Drawing.Rectangle(1500, 500, 260, 400);
-                var item = new System.Drawing.Rectangle(1501, 620, 258, 24);
+                var parent = new System.Drawing.Rectangle(1200, 500, 260, 400);   // room on the right
+                var item = new System.Drawing.Rectangle(1201, 620, 258, 24);
                 var size = new System.Drawing.Size(200, 150);
                 var p1 = geetRPCS.UI.SubmenuPlacement.Compute(parent, item, size, 4, work);
                 Check("submenu opens flush right of the menu (shared border, no gap)",
@@ -268,7 +268,7 @@ namespace Tests
                 var p2 = geetRPCS.UI.SubmenuPlacement.Compute(nearEdge, item, size, 4, work);
                 Check("submenu flips left, flush, when the right side is off-screen",
                     p2.X == nearEdge.Left - size.Width + geetRPCS.UI.SubmenuPlacement.BorderOverlap);
-                var low = new System.Drawing.Rectangle(1501, 1010, 258, 24);
+                var low = new System.Drawing.Rectangle(1201, 1010, 258, 24);
                 var p3 = geetRPCS.UI.SubmenuPlacement.Compute(parent, low, size, 4, work);
                 Check("submenu is kept above the taskbar", p3.Y + size.Height == work.Bottom);
             }
