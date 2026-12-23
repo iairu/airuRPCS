@@ -4,6 +4,24 @@ All notable changes to **Richcord**, newest first. Entries before v1.3.4 are con
 
 ---
 
+## v1.6.0 — The Richcord look
+
+Every window now follows the [brand book](brand/README.md): Discord-style dark and light surfaces, the Figtree typeface, roomier spacing and one clear main button per window.
+
+### Changed
+
+- `[UI]` **Presence Studio** – Quick Styles and fallback icons move to a sidebar; app cards sit in two columns with readable names and chip labels in both themes (they were dark text on dark grey). Customize is a small link in the card corner, and chips are rounded buttons instead of stretched ovals.
+- `[UI]` **All other windows** – Add custom app, Custom presence, Keyboard shortcuts, Manage apps, Presence preview, Statistics, Help & guide, the update dialogs and message boxes use the same colours, type scale and 24px padding. Inputs are taller, footers hold the actions, status is shown with coloured dots, and emoji are gone from labels.
+- `[UI]` **Tray menu** – Darker flyout with an indigo highlight, like Discord's context menus.
+- `[DOCS]` **Shorter README** – Install steps and a summary; the full documentation (features, usage, configuration, FAQ, building, architecture, localization) is in [docs/](docs/README.md). The brand book, logos, fonts and tokens are in [brand/](brand/README.md).
+
+### Fixed
+
+- `[FIX]` **PowerShell install command** – The update dialog showed an unset short link; it now shows the real `install.ps1` command.
+- `[FIX]` **Release notes logo** – Release pages show the Richcord wordmark again, in light and dark.
+
+---
+
 ## v1.5.1 — Richcord everywhere
 
 The last traces of the old names are gone: the program, its data folder, the Discord images and the release downloads are all Richcord now. Your settings move over on their own.

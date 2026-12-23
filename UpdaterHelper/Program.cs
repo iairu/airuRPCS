@@ -281,7 +281,7 @@ namespace Richcord.Updater
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine();
-            Console.WriteLine("  Richcord Maintenance Tool v1.5.1");
+            Console.WriteLine("  Richcord Maintenance Tool v1.6.0");
             Console.WriteLine("  --------------------------------");
             Console.ResetColor();
             Console.WriteLine();
