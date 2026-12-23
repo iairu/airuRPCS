@@ -4,7 +4,7 @@ All notable changes to **geetRPCS**, newest first. Entries before v1.3.4 are con
 
 ---
 
-## Unreleased — Presence Studio
+## v1.4.8 — airuRPCS: Presence Studio
 
 Getting good rich presence no longer means scrolling the whole app database and filling in forms. **Manage Apps** now opens the **Presence Studio**: geetRPCS scans the PC, shows each program it found as a live Discord rich-presence preview in a two-column grid, and a click on a card switches that app on or off. A row of quick styles (including a Linus Torvalds meme preset) restyles every preview at once. Editing stays available but is optional. On first launch the studio opens by itself, so setup is: launch → pick a style → Start sharing.
 
@@ -27,6 +27,7 @@ Getting good rich presence no longer means scrolling the whole app database and 
 
 ### Changed 🔄
 
+- `[CHORE]` **First airuRPCS release** – Version 1.4.8. Update checks, the in-app release link and the guide's repository link now point at `iairu/airuRPCS`, and the app database (`apps.json`, `witty.json`) is synced from the fork, so an update never swaps the fork for upstream geetRPCS and upstream's smaller app list never overwrites this one.
 - `[FIX]` An empty state line (Minimal style) with Mouse Energy on now shows just the energy label instead of ` | Focused`.
 
 ---

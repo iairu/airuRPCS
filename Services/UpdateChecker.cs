@@ -29,9 +29,12 @@ namespace geetRPCS.Services
     internal static class UpdateChecker
     {
         // --- Configuration ---
-        private const string GITHUB_API_URL = "https://api.github.com/repos/geetcr4ck/geetRPCS/releases/latest";
-        private const string APPS_RAW_URL = "https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/apps.json";
-        private const string WITTY_RAW_URL = "https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/witty.json";
+        // airuRPCS fork: releases and the app database come from the fork, so an
+        // update never replaces it with upstream geetRPCS and an upstream
+        // apps.json (which lacks the fork's apps) never overwrites the local one.
+        private const string GITHUB_API_URL = "https://api.github.com/repos/iairu/airuRPCS/releases/latest";
+        private const string APPS_RAW_URL = "https://raw.githubusercontent.com/iairu/airuRPCS/main/apps.json";
+        private const string WITTY_RAW_URL = "https://raw.githubusercontent.com/iairu/airuRPCS/main/witty.json";
         private static string CURRENT_VERSION => Utils.AppVersion.VersionText;
         private static readonly string AppFolder = Utils.AppPaths.InstallDir;
         private static readonly string AppsPath = Utils.AppPaths.AppsPath;
