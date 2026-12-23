@@ -24,7 +24,8 @@ This guide will help you create a Discord Application to use with **Richcord**.
 
 5.  **Use it in Richcord**
     *   Open **Richcord**.
-    *   Right-click the tray icon -> **Manage Apps** -> **Change Application ID...**
-    *   Paste your **Application ID**.
+    *   Right-click the tray icon -> **Custom Rich Presence...**
+    *   Open the **Discord Application ID (advanced)** section and paste your **Application ID**.
+    *   To use it for a single app only, open that app in **Manage Apps** and set its Application ID in the editor, or add a `"clientId"` to its entry (see [configuration](configuration.md#appsjson)).
 
 You're all set! Your custom presence should now be active.

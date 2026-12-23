@@ -1,5 +1,5 @@
 /**
- * Richcord - Custom Rich Presence editor (ModernWpf / Fluent)
+ * Richcord - Custom Rich Presence editor (brand/README.md)
  * The one-stop GUI for building your own Rich Presence without opening an
  * editor: idle/active texts, elapsed-time toggle, buttons and (advanced,
  * collapsed by default) your own Discord Application ID with the tutorial
@@ -65,7 +65,8 @@ namespace Richcord.UI.Modern
             _current = current ?? AppCoordinator.GetDefaultConfig();
             _lastFocusedTemplate = ActiveDetailsBox;
 
-            Title = LanguageManager.Current.WindowPresenceTitle ?? "Custom Rich Presence";
+            Title = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.WindowPresenceTitle ?? "Custom Rich Presence");
+            HeaderTitle.Text = Title;
             IdleSectionText.Text = LanguageManager.Current.PresenceIdleSection ?? "Idle (no app active)";
             ActiveSectionText.Text = LanguageManager.Current.PresenceActiveSection ?? "Active (app detected)";
             IdleDetailsLabel.Text = ActiveDetailsLabel.Text = LanguageManager.Current.LabelDetails ?? "Details";
@@ -80,8 +81,9 @@ namespace Richcord.UI.Modern
             AppIdSectionText.Text = LanguageManager.Current.PresenceAppidSection ?? "Discord Application ID (advanced)";
             AppIdErrorText.Text = LanguageManager.Current.ErrorInvalidAppId
                 ?? "Application ID must be 17-20 digits (numbers only).";
-            TutorialRun.Text = LanguageManager.Current.LinkTutorial ?? "Read Tutorial";
-            AssetsRun.Text = LanguageManager.Current.LinkDownloadAssets ?? "Download Asset Pack (Required)";
+            // Brand voice: no emoji in UI labels (the localized links start with one).
+            TutorialRun.Text = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LinkTutorial ?? "Read Tutorial");
+            AssetsRun.Text = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LinkDownloadAssets ?? "Download Asset Pack (Required)");
             CancelButton.Content = LanguageManager.Current.BtnCancel ?? "Cancel";
             ResetButton.Content = LanguageManager.Current.BtnResetDefault ?? "Reset Default";
             SaveButton.Content = LanguageManager.Current.BtnSave ?? "Save";

@@ -72,6 +72,7 @@
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
         <Setter Property="Margin" Value="0,0,0,8" />
+        <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
     <!-- field label above an input -->
     <Style x:Key="FieldLabel" TargetType="TextBlock">

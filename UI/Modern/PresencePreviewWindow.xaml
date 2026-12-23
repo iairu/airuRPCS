@@ -1,9 +1,11 @@
 <!--
-    Richcord - Discord Presence Preview window (ModernWpf / Fluent).
-    ModernWpf-styled card: rounded large image + small status badge,
-    app name / details / state / elapsed, up to two action buttons,
-    asset info with CDN status, and footer actions (refresh / clear
-    cache / always-on-top). Double-click anywhere hides the window.
+    Richcord - Discord Presence Preview window (brand/README.md).
+    Mirrors the presence card of Presence Studio: a Discord profile preview on
+    presence-preview (large art 80px radius-md, the small image as a 28px
+    circle ringed in the preview colour, then name, details, state and
+    elapsed time, up to two Discord-style buttons), an asset info panel and a
+    footer with the CDN status and refresh / clear cache / always-on-top.
+    Double-click anywhere hides the window.
 -->
 <Window x:Class="Richcord.UI.Modern.PresencePreviewWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -11,7 +13,7 @@
         xmlns:ui="http://schemas.modernwpf.com/2019"
         xmlns:local="clr-namespace:Richcord.UI.Modern"
         Title="Discord Presence Preview"
-        Width="360"
+        Width="380"
         SizeToContent="Height"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
@@ -19,147 +21,183 @@
         WindowStartupLocation="Manual"
         ui:ThemeManager.IsThemeAware="True"
         UseLayoutRounding="True"
-        Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
-        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        Background="{DynamicResource SurfaceRaisedBrush}"
+        Foreground="{DynamicResource InkBrush}"
         MouseDoubleClick="OnWindowDoubleClick">
-    <Grid Margin="16,14,16,16">
+    <Window.Resources>
+        <!-- Discord's activity button: neutral fill, radius-sm, centred label. -->
+        <Style x:Key="PresenceActionButton" TargetType="Button">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="{DynamicResource PresencePreviewButtonBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PresencePreviewButtonTextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" CornerRadius="4" Padding="8,0" Background="{TemplateBinding Background}">
+                            <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" FontSize="14" FontWeight="Medium"
+                                       Foreground="{DynamicResource PresencePreviewButtonTextBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.85" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.7" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Footer icon button: transparent, 32x32, glyph in ink-muted. -->
+        <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource SubtleButton}">
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontFamily" Value="{x:Static local:FluentGlyphs.FontFamily}" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Header: window title + live status -->
-        <Grid Grid.Row="0" Margin="2,0,2,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock x:Name="HeaderLabel" FontSize="12" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <TextBlock x:Name="StatusText" Grid.Column="1" FontSize="12" FontWeight="SemiBold" />
-        </Grid>
-
-        <!-- Presence card -->
-        <Border Grid.Row="1" Background="{DynamicResource SubtleFillColorSecondaryBrush}"
-                CornerRadius="8" Padding="14">
+        <StackPanel Grid.Row="0" Margin="24,24,24,24">
+            <!-- Header: activity eyebrow + live status dot -->
             <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="HeaderLabel" Style="{StaticResource EyebrowText}" Margin="0"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" VerticalAlignment="Center"
+                             Fill="{DynamicResource PresenceOnlineBrush}" />
+                    <TextBlock x:Name="StatusText" Margin="8,0,0,0" FontSize="12" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Foreground="{DynamicResource InkMutedBrush}" />
+                </StackPanel>
+            </Grid>
 
-                <!-- Presence row: images + text -->
-                <Grid Grid.Row="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="64" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
+            <!-- Discord profile preview -->
+            <Border Margin="0,16,0,0" CornerRadius="8" Padding="16"
+                    Background="{DynamicResource PresencePreviewBrush}">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
 
-                    <Grid Grid.Column="0" Width="64" Height="64" VerticalAlignment="Top">
-                        <Border CornerRadius="8">
-                            <Border.Background>
-                                <ImageBrush x:Name="LargeImageBrush" Stretch="UniformToFill" />
-                            </Border.Background>
-                        </Border>
-                        <TextBlock x:Name="LargePlaceholder" FontSize="26"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <TextBlock x:Name="LargeLoading" Text="⏳" FontSize="20"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Visibility="Collapsed" />
-                        <Border x:Name="SmallRing" Width="26" Height="26" CornerRadius="13"
-                                Background="{DynamicResource SubtleFillColorSecondaryBrush}"
-                                HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                Margin="41,41,0,0">
-                            <Border CornerRadius="11"
-                                    Background="{DynamicResource AccentFillColorDefaultBrush}">
-                                <Grid>
-                                    <TextBlock x:Name="SmallCheck" Text="✓" FontWeight="Bold" FontSize="11"
-                                               Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
-                                               HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" />
-                                    <Border>
-                                        <Border.Background>
-                                            <ImageBrush x:Name="SmallImageBrush" Stretch="UniformToFill" />
-                                        </Border.Background>
-                                    </Border>
-                                </Grid>
+                        <Grid Grid.Column="0" Width="80" Height="80" VerticalAlignment="Top">
+                            <!-- Monogram placeholder until the art loads -->
+                            <Border CornerRadius="8" Background="{DynamicResource SurfaceHoverBrush}">
+                                <TextBlock x:Name="LargePlaceholder" FontSize="28" FontWeight="Bold"
+                                           Foreground="{DynamicResource InkMutedBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
-                        </Border>
+                            <Border CornerRadius="8">
+                                <Border.Background>
+                                    <ImageBrush x:Name="LargeImageBrush" Stretch="UniformToFill" />
+                                </Border.Background>
+                            </Border>
+                            <ui:ProgressRing x:Name="LargeLoading" Width="24" Height="24" IsActive="True"
+                                             HorizontalAlignment="Center" VerticalAlignment="Center"
+                                             Visibility="Collapsed" />
+                            <!-- Small image: 28px circle ringed in the preview colour -->
+                            <Border x:Name="SmallRing" Width="28" Height="28" CornerRadius="14"
+                                    Background="{DynamicResource PresencePreviewBrush}"
+                                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                    Margin="0,0,-6,-6">
+                                <Border Width="22" Height="22" CornerRadius="11"
+                                        Background="{DynamicResource BrandBrush}">
+                                    <Grid>
+                                        <TextBlock x:Name="SmallCheck" Text="{x:Static local:FluentGlyphs.CheckMark}"
+                                                   FontFamily="{x:Static local:FluentGlyphs.FontFamily}" FontSize="12"
+                                                   Foreground="{DynamicResource OnBrandBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Border CornerRadius="11">
+                                            <Border.Background>
+                                                <ImageBrush x:Name="SmallImageBrush" Stretch="UniformToFill" />
+                                            </Border.Background>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </Border>
+                        </Grid>
+
+                        <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="AppNameText" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource InkBrush}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="DetailsText" FontSize="13" Margin="0,2,0,0"
+                                       Foreground="{DynamicResource InkMutedBrush}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="StateText" FontSize="13" Margin="0,2,0,0"
+                                       Foreground="{DynamicResource InkMutedBrush}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="ElapsedText" FontSize="12" Margin="0,2,0,0"
+                                       Foreground="{DynamicResource InkMutedBrush}" />
+                        </StackPanel>
                     </Grid>
 
-                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
-                        <TextBlock x:Name="AppNameText" FontSize="15" FontWeight="SemiBold"
-                                   TextTrimming="CharacterEllipsis" />
-                        <TextBlock x:Name="DetailsText" FontSize="13"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                   TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
-                        <TextBlock x:Name="StateText" FontSize="13"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                   TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
-                        <TextBlock x:Name="ElapsedText" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                   Margin="0,4,0,0" />
-                    </StackPanel>
-                </Grid>
-
-                <!-- Action buttons -->
-                <StackPanel Grid.Row="1" Margin="0,12,0,0">
-                    <Button x:Name="Button1" Height="34" Click="OnButtonClick" Visibility="Collapsed" />
-                    <Button x:Name="Button2" Height="34" Margin="0,8,0,0"
+                    <!-- Action buttons (Discord's activity buttons) -->
+                    <Button x:Name="Button1" Margin="0,16,0,0" Style="{StaticResource PresenceActionButton}"
+                            Click="OnButtonClick" Visibility="Collapsed" />
+                    <Button x:Name="Button2" Margin="0,8,0,0" Style="{StaticResource PresenceActionButton}"
                             Click="OnButtonClick" Visibility="Collapsed" />
                 </StackPanel>
+            </Border>
 
-                <!-- Asset info -->
-                <Border Grid.Row="2" Margin="0,12,0,0" CornerRadius="6" Padding="10"
-                        BorderBrush="{DynamicResource TextFillColorTertiaryBrush}"
-                        BorderThickness="0,1,0,0">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
-                            <TextBlock Text="{x:Static local:FluentGlyphs.Info}" FontSize="12"
-                                       VerticalAlignment="Center"
-                                       FontFamily="{x:Static local:FluentGlyphs.FontFamily}"
-                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                            <TextBlock x:Name="AssetInfoHeader" Margin="6,0,0,0" FontSize="11"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                        </StackPanel>
-                        <TextBlock x:Name="LargeImageInfo" Grid.Row="1" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                   TextTrimming="CharacterEllipsis" />
-                        <TextBlock x:Name="SmallImageInfo" Grid.Row="2" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                   TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
-                        <TextBlock x:Name="CdnStatus" Grid.Row="3" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                   TextWrapping="Wrap" Margin="0,6,0,0" />
-                    </Grid>
-                </Border>
+            <!-- Asset info -->
+            <Border Margin="0,16,0,0" Style="{StaticResource PanelBorder}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{x:Static local:FluentGlyphs.Info}" FontSize="12"
+                                   VerticalAlignment="Center"
+                                   FontFamily="{x:Static local:FluentGlyphs.FontFamily}"
+                                   Foreground="{DynamicResource InkMutedBrush}" />
+                        <TextBlock x:Name="AssetInfoHeader" Margin="8,0,0,0" FontSize="12" FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource InkMutedBrush}" />
+                    </StackPanel>
+                    <TextBlock x:Name="LargeImageInfo" Margin="0,8,0,0" Style="{StaticResource CaptionText}"
+                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="SmallImageInfo" Margin="0,4,0,0" Style="{StaticResource CaptionText}"
+                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
 
-                <!-- Footer actions -->
-                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right"
-                            Margin="0,12,0,0">
-                    <!-- Icon-only buttons: Padding=0 gives the glyph the full
-                         34x34 cell (the default ModernWpf button padding
-                         shrinks it to ~18px and clips the icon ink). -->
-                    <Button x:Name="RefreshButton" Width="34" Height="34" Padding="0"
-                            FontSize="16" FontFamily="{x:Static local:FluentGlyphs.FontFamily}"
-                            Click="OnRefreshClick" />
-                    <Button x:Name="ClearCacheButton" Width="34" Height="34" Padding="0"
-                            FontSize="16" FontFamily="{x:Static local:FluentGlyphs.FontFamily}"
-                            Margin="8,0,0,0" Click="OnClearCacheClick" />
-                    <Button x:Name="PinButton" Width="34" Height="34" Padding="0"
-                            FontSize="16" FontFamily="{x:Static local:FluentGlyphs.FontFamily}"
-                            Margin="8,0,0,0" Click="OnPinClick" />
+        <!-- Footer: CDN status + actions -->
+        <Border Grid.Row="1" Padding="24,16" BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource LineBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="CdnDot" Width="8" Height="8" VerticalAlignment="Center"
+                             Fill="{DynamicResource PresenceOfflineBrush}" />
+                    <TextBlock x:Name="CdnStatus" Margin="8,0,0,0" Style="{StaticResource CaptionText}"
+                               VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                               MaxWidth="200" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="16,0,0,0">
+                    <Button x:Name="RefreshButton" Style="{StaticResource IconButton}" Click="OnRefreshClick" />
+                    <Button x:Name="ClearCacheButton" Style="{StaticResource IconButton}" Margin="8,0,0,0"
+                            Click="OnClearCacheClick" />
+                    <Button x:Name="PinButton" Style="{StaticResource IconButton}" Margin="8,0,0,0"
+                            Click="OnPinClick" />
                 </StackPanel>
             </Grid>
         </Border>

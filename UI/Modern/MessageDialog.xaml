@@ -2,8 +2,10 @@
     Richcord - Message dialog (ModernWpf / Fluent).
     Replaces the last WinForms dialog surfaces: the custom InfoDialog /
     ConfirmDialog Forms and the native MessageBox calls. Three flavors:
-    info (OK), error (OK + critical accent bar) and confirm (Yes/No with
-    caution accent bar). Enter picks the affirmative button, Esc cancels.
+    info (OK), error (OK + presence-dnd accent bar) and confirm (Yes/No with
+    presence-idle accent bar). Enter picks the affirmative button, Esc cancels.
+    Layout (brand/README.md): a compact Discord-style modal, heading + body
+    on surface-raised, footer strip with the buttons right-aligned.
 -->
 <Window x:Class="Richcord.UI.Modern.MessageDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -17,31 +19,38 @@
         ShowInTaskbar="False"
         ui:ThemeManager.IsThemeAware="True"
         UseLayoutRounding="True"
-        Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
-        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
-    <Grid Margin="24,20,24,16">
+        Background="{DynamicResource SurfaceRaisedBrush}"
+        Foreground="{DynamicResource InkBrush}">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Message with an optional severity accent bar (same pattern as the
-             CustomRichPresenceWindow warning callout, minus the tinted background). -->
-        <Grid Grid.Row="0">
+        <!-- Heading and message, with an optional severity accent bar. -->
+        <Grid Grid.Row="0" Margin="24">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border x:Name="SeverityBar" Width="4" CornerRadius="2" Margin="0,2,12,2" Visibility="Collapsed" />
-            <TextBlock x:Name="MessageText" Grid.Column="1" FontSize="13" TextWrapping="Wrap"
-                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Border x:Name="SeverityBar" Width="4" CornerRadius="2" Margin="0,0,16,0" Visibility="Collapsed" />
+            <StackPanel Grid.Column="1">
+                <TextBlock x:Name="HeadingText" Style="{StaticResource HeadingText}" Margin="0,0,0,8" />
+                <TextBlock x:Name="MessageText" Style="{StaticResource BodyText}"
+                           Foreground="{DynamicResource InkBrush}" />
+            </StackPanel>
         </Grid>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-            <Button x:Name="NoButton" Width="96" Height="32" Margin="0,0,8,0" IsCancel="True" Click="OnNoClick" />
-            <Button x:Name="YesButton" Width="96" Height="32"
-                    Style="{StaticResource AccentButtonStyle}"
-                    IsDefault="True" Click="OnYesClick" />
-        </StackPanel>
+        <!-- Footer -->
+        <Border Grid.Row="1" Padding="24,16" BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource LineBrush}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="NoButton" MinWidth="96" Padding="16,6" Margin="0,0,8,0"
+                        IsCancel="True" Click="OnNoClick" />
+                <Button x:Name="YesButton" MinWidth="96" Padding="16,6"
+                        Style="{StaticResource PrimaryButton}"
+                        IsDefault="True" Click="OnYesClick" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>

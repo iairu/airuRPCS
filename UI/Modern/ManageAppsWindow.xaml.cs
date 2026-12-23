@@ -90,8 +90,8 @@ namespace Richcord.UI.Modern
             InitializeComponent();
 
             Title = LanguageManager.Current.WindowManageAppsTitle ?? "Manage Applications";
-            TitleText.Text = LanguageManager.Current.ManageAppsTitle ?? "MANAGE APPS";
-            SearchPlaceholder.Text = LanguageManager.Current.ManageAppsSearch ?? "Search apps...";
+            TitleText.Text = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.ManageAppsTitle ?? "MANAGE APPS");
+            SearchPlaceholder.Text = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.ManageAppsSearch ?? "Search apps...");
             AddAppButton.Content = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.ManageAddApp ?? "➕ Add Custom App");
             _onAppToggled = onAppToggled;
             _onOverrideChanged = onOverrideChanged;
@@ -521,18 +521,18 @@ namespace Richcord.UI.Modern
             _onOverrideChanged = onOverrideChanged;
             _searchKey = (app.AppName + " " + app.Process).ToLowerInvariant();
 
-            DetailsLabel = LanguageManager.Current.LabelDetails ?? "Details";
-            StateLabel = LanguageManager.Current.LabelState ?? "State";
-            LargeKeyLabel = LanguageManager.Current.LabelLargeKey ?? "Large Image Key";
-            LargeTextLabel = LanguageManager.Current.LabelLargeText ?? "Large Image Text";
-            ClientIdLabel = LanguageManager.Current.LabelClientId ?? "Application ID (optional)";
-            TimestampsLabel = LanguageManager.Current.PresenceShowTimestamps ?? "Show elapsed time";
-            ButtonsLabel = LanguageManager.Current.PresenceButtonsSection ?? "Buttons (max 2)";
-            HintLabel = LanguageManager.Current.LabelOverrideHint ?? "Empty fields inherit the app database defaults.";
-            ResetLabel = LanguageManager.Current.ManageResetOverride ?? "Reset to default";
-            DeleteLabel = LanguageManager.Current.ManageDeleteApp ?? "Delete";
-            CustomBadge = LanguageManager.Current.ManageCustomBadge ?? "CUSTOM";
-            CustomizeHeader = LanguageManager.Current.ManageCustomize ?? "Customize presence";
+            DetailsLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LabelDetails ?? "Details");
+            StateLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LabelState ?? "State");
+            LargeKeyLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LabelLargeKey ?? "Large Image Key");
+            LargeTextLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LabelLargeText ?? "Large Image Text");
+            ClientIdLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LabelClientId ?? "Application ID (optional)");
+            TimestampsLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PresenceShowTimestamps ?? "Show elapsed time");
+            ButtonsLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PresenceButtonsSection ?? "Buttons (max 2)");
+            HintLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.LabelOverrideHint ?? "Empty fields inherit the app database defaults.");
+            ResetLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.ManageResetOverride ?? "Reset to default");
+            DeleteLabel = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.ManageDeleteApp ?? "Delete");
+            CustomBadge = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.ManageCustomBadge ?? "CUSTOM");
+            CustomizeHeader = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.ManageCustomize ?? "Customize presence");
             ClientIdError = LanguageManager.Current.ErrorInvalidAppId
                 ?? "Application ID must be 17-20 digits (numbers only).";
 

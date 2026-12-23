@@ -2,7 +2,7 @@
  * Richcord - Discord Presence Preview window (ModernWpf / Fluent)
  * WPF replacement for the WinForms PresencePreviewForm. Same features:
  * Discord asset mapping + CDN image loading with disk/memory cache,
- * placeholder emoji by asset key, 1s elapsed timer, up to two action
+ * monogram placeholder, 1s elapsed timer, up to two action
  * buttons, asset info + CDN status, refresh / clear-cache / always-on-top
  * footer buttons, double-click to hide, bottom-right placement.
  */
@@ -67,14 +67,14 @@ namespace Richcord.UI.Modern
 
             Title = LanguageManager.Current.WindowPreviewTitle ?? "Discord Presence Preview";
             HeaderLabel.Text = LanguageManager.Current.PreviewPlayingGame ?? "PLAYING A GAME";
-            StatusText.Text = LanguageManager.Current.PreviewLive ?? "● Live";
-            StatusText.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorSuccessBrush");
+            SetLiveStatus();
             DetailsText.Text = LanguageManager.Current.PreviewIdling;
             StateText.Text = LanguageManager.Current.PreviewReadyToWork;
             LargeImageInfo.Text = LanguageManager.Current.PreviewLargeEmpty;
             SmallImageInfo.Text = LanguageManager.Current.PreviewSmallEmpty;
-            CdnStatus.Text = LanguageManager.Current.PreviewInitializing;
+            CdnStatus.Text = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewInitializing);
             AssetInfoHeader.Text = LanguageManager.Current.PreviewHeaderAssetInfo ?? "Asset Info";
+            UpdatePlaceholderMonogram();
             RefreshButton.Content = FluentGlyphs.Refresh;
             ClearCacheButton.Content = FluentGlyphs.Delete;
             PinButton.Content = FluentGlyphs.Pin; // Topmost starts OFF — pin only on user request
@@ -83,7 +83,7 @@ namespace Richcord.UI.Modern
             RefreshButton.ToolTip = LanguageManager.Current.PreviewRefreshAssets ?? "Refresh Assets";
             ClearCacheButton.ToolTip = LanguageManager.Current.PreviewClearCache ?? "Clear Cache";
             PinButton.ToolTip = LanguageManager.Current.PreviewAlwaysOnTop ?? "Always on Top";
-            ToolTip = LanguageManager.Current.PreviewDoubleClickHide ?? "💡 Double-click to hide";
+            ToolTip = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewDoubleClickHide ?? "Double-click to hide");
             Button1.Content = string.Format(LanguageManager.Current.PreviewButtonPlaceholder ?? "{0}", 1);
             Button2.Content = string.Format(LanguageManager.Current.PreviewButtonPlaceholder ?? "{0}", 2);
 
@@ -177,7 +177,7 @@ namespace Richcord.UI.Modern
         {
             if (string.IsNullOrEmpty(_applicationId))
             {
-                UpdateCdnStatus(LanguageManager.Current.PreviewStatusNoAppId ?? "❌ No Application ID", "SystemFillColorCautionBrush");
+                UpdateCdnStatus(LanguageManager.Current.PreviewStatusNoAppId ?? "No Application ID", "PresenceIdleBrush");
                 return;
             }
             if (_isFetchingAssets) return;
@@ -196,7 +196,7 @@ namespace Richcord.UI.Modern
                         {
                             _assetIdCache = cachedData;
                             _assetsLoaded = true;
-                            UpdateCdnStatus(string.Format(LanguageManager.Current.PreviewStatusAssetsCached ?? "✅ {0} assets (cached)", _assetIdCache.Count), "SystemFillColorSuccessBrush");
+                            UpdateCdnStatus(string.Format(LanguageManager.Current.PreviewStatusAssetsCached ?? "{0} assets (cached)", _assetIdCache.Count), "PresenceOnlineBrush");
                             _isFetchingAssets = false;
                             if (_currentPresence != null) await LoadImagesAsync(_currentPresence.Assets);
                             return;
@@ -205,7 +205,7 @@ namespace Richcord.UI.Modern
                 }
                 catch { }
             }
-            UpdateCdnStatus(LanguageManager.Current.PreviewStatusFetching ?? "📡 Fetching from Discord...", "SystemFillColorCautionBrush");
+            UpdateCdnStatus(LanguageManager.Current.PreviewStatusFetching ?? "Fetching from Discord...", "PresenceOfflineBrush");
             try
             {
                 string apiUrl = $"https://discord.com/api/v10/oauth2/applications/{_applicationId}/assets";
@@ -216,7 +216,7 @@ namespace Richcord.UI.Modern
                     var assets = JsonSerializer.Deserialize(json, Utils.JsonContext.Default.ListDiscordAsset);
                     if (assets == null || assets.Count == 0)
                     {
-                        UpdateCdnStatus(LanguageManager.Current.PreviewStatusNoAssets ?? "⚠️ No assets found", "SystemFillColorCautionBrush");
+                        UpdateCdnStatus(LanguageManager.Current.PreviewStatusNoAssets ?? "No assets found", "PresenceIdleBrush");
                         _assetsLoaded = true;
                     }
                     else
@@ -238,16 +238,16 @@ namespace Richcord.UI.Modern
                             await File.WriteAllTextAsync(cacheFile, cacheJson);
                         }
                         catch { }
-                        UpdateCdnStatus(string.Format(LanguageManager.Current.PreviewStatusAssetsLoaded ?? "✅ {0} assets loaded", validCount), "SystemFillColorSuccessBrush");
+                        UpdateCdnStatus(string.Format(LanguageManager.Current.PreviewStatusAssetsLoaded ?? "{0} assets loaded", validCount), "PresenceOnlineBrush");
                     }
                     if (_currentPresence != null) await LoadImagesAsync(_currentPresence.Assets);
                 }
-                else UpdateCdnStatus(string.Format(LanguageManager.Current.PreviewStatusApiError ?? "⚠️ API Error: {0}", response.StatusCode), "SystemFillColorCautionBrush");
+                else UpdateCdnStatus(string.Format(LanguageManager.Current.PreviewStatusApiError ?? "API Error: {0}", response.StatusCode), "PresenceDndBrush");
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error mapping assets: {ex}");
-                UpdateCdnStatus(LanguageManager.Current.PreviewStatusError ?? "❌ Error", "SystemFillColorCautionBrush");
+                UpdateCdnStatus(LanguageManager.Current.PreviewStatusError ?? "Error", "PresenceDndBrush");
             }
             finally
             {
@@ -255,7 +255,8 @@ namespace Richcord.UI.Modern
             }
         }
 
-        /// <summary>Sets the CDN status line using a theme resource key (DynamicResource, theme-aware).</summary>
+        /// <summary>Sets the CDN status line; <paramref name="colorKey"/> is the presence brush
+        /// of its status dot (DynamicResource, theme-aware). The text stays ink-muted.</summary>
         private void UpdateCdnStatus(string text, string colorKey)
         {
             if (!Dispatcher.CheckAccess())
@@ -263,8 +264,8 @@ namespace Richcord.UI.Modern
                 Dispatcher.BeginInvoke(new Action(() => UpdateCdnStatus(text, colorKey)));
                 return;
             }
-            CdnStatus.Text = text;
-            CdnStatus.SetResourceReference(TextBlock.ForegroundProperty, colorKey);
+            CdnStatus.Text = FluentGlyphs.StripLeadingEmoji(text);
+            CdnDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, colorKey);
         }
         #endregion
 
@@ -279,7 +280,7 @@ namespace Richcord.UI.Modern
                 if (!string.IsNullOrEmpty(assets.LargeImageKey))
                 {
                     large = await GetImageAsync(assets.LargeImageKey);
-                    UpdatePlaceholderEmoji(assets.LargeImageKey);
+                    UpdatePlaceholderMonogram();
                 }
                 if (!string.IsNullOrEmpty(assets.SmallImageKey))
                     small = await GetImageAsync(assets.SmallImageKey);
@@ -379,7 +380,7 @@ namespace Richcord.UI.Modern
         private void ClearImages()
         {
             ApplyImages(null, null);
-            LargePlaceholder.Text = "🎵";
+            UpdatePlaceholderMonogram();
         }
 
         private void ClearImageMemoryCache()
@@ -406,30 +407,16 @@ namespace Richcord.UI.Modern
             catch { }
         }
 
-        private void UpdatePlaceholderEmoji(string key)
+        /// <summary>Large-art placeholder: the first letter of the shown name, as on the
+        /// Presence Studio cards (no emoji in UI, brand/README.md).</summary>
+        private void UpdatePlaceholderMonogram()
         {
-            string emoji = "🎵";
-            string keyLower = key?.ToLower() ?? "";
-            if (keyLower.Contains("fl") || keyLower.Contains("ableton") || keyLower.Contains("cubase") ||
-                keyLower.Contains("reaper") || keyLower.Contains("protools") || keyLower.Contains("studio") ||
-                keyLower.Contains("audition")) emoji = "🎵";
-            else if (keyLower.Contains("photoshop") || keyLower.Contains("illustrator") ||
-                     keyLower.Contains("figma") || keyLower.Contains("canva") || keyLower.Contains("gimp") ||
-                     keyLower.Contains("affinity") || keyLower.Contains("coreldraw") ||
-                     keyLower.Contains("inkscape")) emoji = "🎨";
-            else if (keyLower.Contains("premiere") || keyLower.Contains("resolve") || keyLower.Contains("vegas") ||
-                     keyLower.Contains("capcut") || keyLower.Contains("filmora") ||
-                     keyLower.Contains("aftereffects")) emoji = "🎬";
-            else if (keyLower.Contains("blender") || keyLower.Contains("maya") || keyLower.Contains("sketchup") ||
-                     keyLower.Contains("autocad")) emoji = "🏗️";
-            else if (keyLower.Contains("chrome") || keyLower.Contains("firefox") || keyLower.Contains("edge") ||
-                     keyLower.Contains("brave") || keyLower.Contains("zen")) emoji = "🌐";
-            else if (keyLower.Contains("obs") || keyLower.Contains("streamlabs")) emoji = "📺";
-            else if (keyLower.Contains("word") || keyLower.Contains("excel") ||
-                     keyLower.Contains("powerpoint")) emoji = "📄";
-            else if (keyLower.Contains("telegram") || keyLower.Contains("discord")) emoji = "💬";
-            else if (keyLower.Contains("vlc") || keyLower.Contains("media")) emoji = "▶️";
-            LargePlaceholder.Text = emoji;
+            if (!Dispatcher.CheckAccess()) { Dispatcher.BeginInvoke(new Action(UpdatePlaceholderMonogram)); return; }
+            string name = AppNameText.Text ?? "";
+            string mono = "R";
+            foreach (char c in name)
+                if (char.IsLetterOrDigit(c)) { mono = char.ToUpperInvariant(c).ToString(); break; }
+            LargePlaceholder.Text = mono;
         }
         #endregion
 
@@ -448,7 +435,7 @@ namespace Richcord.UI.Modern
             string elapsedText = elapsed.TotalHours >= 1
                 ? $"{(int)elapsed.TotalHours:00}:{elapsed.Minutes:00}:{elapsed.Seconds:00}"
                 : $"{elapsed.Minutes:00}:{elapsed.Seconds:00}";
-            ElapsedText.Text = string.Format(LanguageManager.Current.PreviewElapsed, elapsedText);
+            ElapsedText.Text = string.Format(FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewElapsed ?? "{0}"), elapsedText);
         }
         #endregion
 
@@ -529,8 +516,8 @@ namespace Richcord.UI.Modern
         public void SetPausedState()
         {
             if (!Dispatcher.CheckAccess()) { Dispatcher.BeginInvoke(new Action(SetPausedState)); return; }
-            StatusText.Text = LanguageManager.Current.PreviewPaused;
-            StatusText.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorCautionBrush");
+            StatusText.Text = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewPaused ?? "Paused");
+            StatusDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "PresenceIdleBrush");
             DetailsText.Text = LanguageManager.Current.PreviewPresencePaused;
             StateText.Text = LanguageManager.Current.PreviewNotShowing;
             StateText.Visibility = Visibility.Visible;
@@ -541,8 +528,8 @@ namespace Richcord.UI.Modern
         private void SetLiveStatus()
         {
             if (!Dispatcher.CheckAccess()) { Dispatcher.BeginInvoke(new Action(SetLiveStatus)); return; }
-            StatusText.Text = LanguageManager.Current.PreviewLive;
-            StatusText.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorSuccessBrush");
+            StatusText.Text = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewLive ?? "Live");
+            StatusDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "PresenceOnlineBrush");
         }
         #endregion
 
@@ -573,7 +560,7 @@ namespace Richcord.UI.Modern
 
         private async void OnRefreshClick(object sender, RoutedEventArgs e)
         {
-            UpdateCdnStatus(LanguageManager.Current.PreviewStatusRefreshing ?? "🔄 Refreshing...", "SystemFillColorCautionBrush");
+            UpdateCdnStatus(LanguageManager.Current.PreviewStatusRefreshing ?? "Refreshing...", "PresenceOfflineBrush");
             _assetsLoaded = false;
             await LoadAssetsMappingAsync();
             if (_currentPresence != null)
@@ -586,7 +573,7 @@ namespace Richcord.UI.Modern
         private void OnClearCacheClick(object sender, RoutedEventArgs e)
         {
             ClearAllCache();
-            UpdateCdnStatus(LanguageManager.Current.PreviewStatusCacheCleared ?? "🗑️ Cache cleared!", "SystemFillColorSuccessBrush");
+            UpdateCdnStatus(LanguageManager.Current.PreviewStatusCacheCleared ?? "Cache cleared!", "PresenceOnlineBrush");
         }
 
         private void OnPinClick(object sender, RoutedEventArgs e)

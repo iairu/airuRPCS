@@ -105,8 +105,9 @@ $RECYCLE.BIN/
 !RELEASE/
 !RELEASE/*.md
 !CONTRIBUTING.md
-!LOCALIZATION.md
 !CHANGELOG.md
+!docs/
+!docs/**/*.md
 !.github/ISSUE_TEMPLATE/*.md
 
 # Release notes are the author's local-only working notes (see README nav links)

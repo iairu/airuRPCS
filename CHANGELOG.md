@@ -146,7 +146,7 @@ This update is all about **polish and correctness**: custom Discord-style dark-t
 - `[LOC]` **Fallback Warnings** – `LanguageManager` logs a warning naming each key that falls back to English (`Language "xx": N untranslated key(s) fell back to English: ...`), surfacing untranslated strings in `Richcord.log`.
 - `[TEST]` **Automated Test Suite** – New dependency-free `Tests` project validating ID rules, telemetry defaults, `apps.json` integrity (unique processes, valid client ids, non-empty image keys, valid button URLs/labels, max 2 buttons) **and language parity** (every `en.json` key exists in every language file and `template.json`).
 - `[CI]` **GitHub Actions Pipeline** – New `.github/workflows/ci.yml` builds the solution and runs the full test suite on every push to `main` and every pull request; a missing translation key fails the build.
-- `[DOC]` **Localization Guide & Contributing** – [`LOCALIZATION.md`](LOCALIZATION.md) documents the fallback architecture and how to add keys/languages; [`CONTRIBUTING.md`](CONTRIBUTING.md) now points contributors at it and at the `Tests` project.
+- `[DOC]` **Localization Guide & Contributing** – [`LOCALIZATION.md`](docs/LOCALIZATION.md) documents the fallback architecture and how to add keys/languages; [`CONTRIBUTING.md`](CONTRIBUTING.md) now points contributors at it and at the `Tests` project.
 
 ### Changed 🔄
 

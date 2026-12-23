@@ -4,45 +4,103 @@
     GitHub or the install folder to learn how the app works: getting
     started, presence customization, features, updates, troubleshooting
     and About (with links to the full online docs).
+    Layout (brand/README.md): like Discord's settings, a surface sidebar of
+    topics on the left and the topic page on surface-raised, footer below.
 -->
 <Window x:Class="Richcord.UI.Modern.GuideWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"
         Title="Help &amp; Guide"
-        Width="760" Height="560"
-        MinWidth="620" MinHeight="440"
+        Width="800" Height="580"
+        MinWidth="640" MinHeight="440"
         WindowStartupLocation="CenterScreen"
         ShowInTaskbar="False"
         ui:ThemeManager.IsThemeAware="True"
         UseLayoutRounding="True"
-        Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
-        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+        Background="{DynamicResource SurfaceRaisedBrush}"
+        Foreground="{DynamicResource InkBrush}">
+    <Window.Resources>
+        <!-- Sidebar row, as in Discord's settings list: muted text, hover and
+             selected rows get the surface-hover fill and ink text. -->
+        <Style x:Key="NavItem" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,0,2" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Row" Background="{TemplateBinding Background}"
+                                CornerRadius="4" Padding="10,6" MinHeight="32">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}" />
+                                <Setter TargetName="Row" Property="BorderThickness" Value="2" />
+                                <Setter TargetName="Row" Property="Padding" Value="8,4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="232" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <!-- Left navigation -->
-        <Border Grid.Column="0" Margin="16,16,8,16" Padding="0,8" CornerRadius="8"
-                Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-            <ListBox x:Name="NavList" Background="Transparent" BorderThickness="0"
-                     Padding="8" SelectionChanged="OnNavSelectionChanged" />
+        <!-- ===== Sidebar ===== -->
+        <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" Padding="16,24">
+            <DockPanel>
+                <TextBlock x:Name="NavHeader" DockPanel.Dock="Top" Style="{StaticResource EyebrowText}"
+                           Margin="10,0,0,8" Text="HELP" />
+                <ListBox x:Name="NavList" Background="Transparent" BorderThickness="0" Padding="0"
+                         ItemContainerStyle="{StaticResource NavItem}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="OnNavSelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Medium"
+                                       TextTrimming="CharacterEllipsis"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
         </Border>
 
-        <!-- Topic content -->
-        <Grid Grid.Column="1" Margin="8,16,16,16">
+        <!-- ===== Topic page ===== -->
+        <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
-                <StackPanel x:Name="ContentHost" Margin="8,4,8,8" />
+                <StackPanel x:Name="ContentHost" Margin="32,24,32,24" MaxWidth="640"
+                            HorizontalAlignment="Left" />
             </ScrollViewer>
-            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-                <Button x:Name="CloseButton" Width="96" Height="32" IsCancel="True" Click="OnCloseClick" />
-            </StackPanel>
+
+            <!-- Footer -->
+            <Border Grid.Row="1" Padding="24,16" BorderThickness="0,1,0,0"
+                    BorderBrush="{DynamicResource LineBrush}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CloseButton" MinWidth="96" Padding="16,6" IsCancel="True" Click="OnCloseClick" />
+                </StackPanel>
+            </Border>
         </Grid>
     </Grid>
 </Window>

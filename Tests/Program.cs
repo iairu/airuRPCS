@@ -1406,7 +1406,7 @@ namespace Tests
                     {
                         menu.DrawToBitmap(bmp, new System.Drawing.Rectangle(System.Drawing.Point.Empty, menu.Size));
                         var px = bmp.GetPixel(2, 2);
-                        Check("menu background painted from theme", px.ToArgb() == ThemePalette.Background.ToArgb());
+                        Check("menu background painted from theme", px.ToArgb() == FluentMenuRenderer.Floor.ToArgb());
                     }
                 }
             }

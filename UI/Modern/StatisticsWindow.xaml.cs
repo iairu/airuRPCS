@@ -43,7 +43,10 @@ namespace Richcord.UI.Modern
         public StatisticsWindow()
         {
             InitializeComponent();
-            Title = LanguageManager.Current.MenuStatistics ?? "Statistics";
+            // Menu label leads with an emoji ("📊 Statistics"); the brand
+            // voice keeps emoji out of window titles and headings.
+            Title = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.MenuStatistics ?? "Statistics");
+            PageHeading.Text = Title;
             CloseButton.Content = LanguageManager.Current.BtnClose ?? "Close";
             try
             {

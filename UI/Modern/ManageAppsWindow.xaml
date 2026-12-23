@@ -1,24 +1,78 @@
 <!--
-    Richcord - Manage Applications window (ModernWpf / Fluent).
-    Replaces the WinForms ManageAppsForm with a Fluent-styled WPF window.
-    Search filter, enable/disable per app, full per-app presence override
-    editor (Details/State, large image, Application ID, elapsed time,
-    buttons) and an Add Custom App flow — no JSON editing needed.
+    Richcord - Manage Applications window (brand/README.md).
+    Discord settings-list layout: an eyebrow + search header, then one row per
+    app on surface (radius-md, 16,12 padding) with the name, a CUSTOM pill and
+    the on/off checkbox right-aligned. "Customize presence" is a compact
+    inline disclosure (no Expander chrome) that opens the per-app override
+    editor: Details/State, large image, Application ID, elapsed time and
+    buttons. Add Custom App flow included, no JSON editing needed.
 -->
 <Window x:Class="Richcord.UI.Modern.ManageAppsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:local="clr-namespace:Richcord.UI.Modern"
         Title="Manage Applications"
-        Width="450" Height="700"
-        MinWidth="400" MinHeight="500"
+        Width="480" Height="720"
+        MinWidth="400" MinHeight="480"
         WindowStartupLocation="Manual"
         ui:ThemeManager.IsThemeAware="True"
         UseLayoutRounding="True"
-        Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
-        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+        Background="{DynamicResource SurfaceRaisedBrush}"
+        Foreground="{DynamicResource InkBrush}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+        <!-- Inline disclosure: chevron + label, no header bar, min-height or
+             padding (ModernWpf's Expander header is 48px tall with 16px insets). -->
+        <Style x:Key="CompactExpander" TargetType="Expander">
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <StackPanel>
+                            <ToggleButton HorizontalAlignment="Left" Cursor="Hand"
+                                          Content="{TemplateBinding Header}"
+                                          IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                                            <TextBlock x:Name="Chevron" Text="&#xE76C;" FontSize="12"
+                                                       FontFamily="{x:Static local:FluentGlyphs.FontFamily}"
+                                                       Foreground="{DynamicResource InkMutedBrush}"
+                                                       VerticalAlignment="Center" Margin="0,0,8,0" />
+                                            <ContentPresenter VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Chevron" Property="Text" Value="&#xE70D;" />
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Chevron" Property="Foreground" Value="{DynamicResource InkBrush}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="Body" Margin="0,8,0,0" Visibility="Collapsed" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="Body" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Inputs in the editor: 36px, like the Presence Studio editor. -->
+        <Style x:Key="FieldBox" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -26,30 +80,30 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="16,10,16,8">
-            <TextBlock x:Name="TitleText" FontSize="12" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-            <Grid Margin="0,10,0,0">
+        <!-- Header: eyebrow, search + add, count -->
+        <StackPanel Grid.Row="0" Margin="24,24,24,16">
+            <TextBlock x:Name="TitleText" Style="{StaticResource EyebrowText}" />
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Grid>
-                    <TextBox x:Name="SearchBox" Height="32" VerticalContentAlignment="Center"
-                             Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                    <TextBox x:Name="SearchBox" Height="36" VerticalContentAlignment="Center"
+                             Foreground="{DynamicResource InkBrush}"
                              TextChanged="OnSearchTextChanged" />
                     <TextBlock x:Name="SearchPlaceholder" Margin="12,0,0,0" VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                               FontSize="14" Foreground="{DynamicResource InkMutedBrush}"
                                IsHitTestVisible="False" Focusable="False" />
                 </Grid>
-                <Button x:Name="AddAppButton" Grid.Column="1" Margin="8,0,0,0" Height="32" Padding="12,0"
+                <Button x:Name="AddAppButton" Grid.Column="1" Margin="8,0,0,0" Height="36" Padding="16,0"
+                        Style="{StaticResource PrimaryButton}"
                         Click="OnAddAppClick" />
             </Grid>
-            <TextBlock x:Name="CountText" Margin="0,6,0,0" FontSize="12"
-                       Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
+            <TextBlock x:Name="CountText" Margin="0,8,0,0" Style="{StaticResource CaptionText}" />
         </StackPanel>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="12,0,12,16"
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,0,24,24"
                       CanContentScroll="True">
             <!-- Virtualized: with ~100 apps the un-virtualized ItemsControl realized
                  every row's Expander + editor fields at once, hitching the UI for
@@ -60,20 +114,17 @@
                           VirtualizingStackPanel.VirtualizationMode="Recycling">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border x:Name="RowBorder" Margin="0,2" Padding="10,8" CornerRadius="6">
+                        <Border x:Name="RowBorder" Margin="0,0,0,8" Padding="16,12" CornerRadius="8">
                             <Border.Style>
                                 <Style TargetType="Border">
-                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
                                     <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                                        </Trigger>
                                         <DataTrigger Binding="{Binding IsEnabled}" Value="False">
-                                            <Setter Property="Background"
-                                                    Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
                                             <Setter Property="Opacity" Value="0.6" />
                                         </DataTrigger>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Background"
-                                                    Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
-                                        </Trigger>
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
@@ -83,30 +134,34 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
-                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" />
-                                        <!-- CUSTOM badge shown only on user-added apps -->
+                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource InkBrush}"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <!-- CUSTOM pill shown only on user-added apps -->
                                         <Border Visibility="{Binding IsCustomApp, Converter={StaticResource BoolToVisibility}}"
-                                                Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
-                                                Background="{DynamicResource AccentFillColorDefaultBrush}">
-                                            <TextBlock Text="{Binding CustomBadge}" FontSize="10"
-                                                       Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                                                Margin="8,0,0,0" Padding="8,0" CornerRadius="999" VerticalAlignment="Center"
+                                                Background="{DynamicResource BrandBrush}">
+                                            <TextBlock Text="{Binding CustomBadge}" FontSize="12" FontWeight="Bold"
+                                                       Foreground="{DynamicResource OnBrandBrush}" />
                                         </Border>
                                     </StackPanel>
-                                    <Button Grid.Column="1" Margin="12,0,0,0" Padding="10,3" FontSize="12"
+                                    <Button Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center"
+                                            Style="{StaticResource CompactButton}"
                                             Content="{Binding DeleteLabel}"
                                             Visibility="{Binding IsCustomApp, Converter={StaticResource BoolToVisibility}}"
                                             Click="OnDeleteCustomAppClick" />
-                                    <CheckBox Grid.Column="2"
+                                    <CheckBox Grid.Column="2" MinWidth="0" Padding="0"
                                               IsChecked="{Binding IsEnabled, Mode=TwoWay}"
-                                              VerticalAlignment="Center" Margin="12,0,0,0" />
+                                              VerticalAlignment="Center" Margin="16,0,0,0" />
                                 </Grid>
                                 <Expander Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                                          Style="{StaticResource CompactExpander}"
                                           IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
                                     <Expander.Header>
-                                        <TextBlock Text="{Binding CustomizeHeader}" FontSize="12" />
+                                        <TextBlock Text="{Binding CustomizeHeader}" FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource InkMutedBrush}" />
                                     </Expander.Header>
                                     <!-- Lazy editor: the ContentControl's template only
                                          materializes while the row is expanded (Editor =
@@ -117,80 +172,71 @@
                                     <ContentControl Content="{Binding Editor}">
                                         <ContentControl.ContentTemplate>
                                             <DataTemplate>
-                                                <StackPanel Margin="0,10,0,0">
-                                                    <TextBlock Text="{Binding HintLabel}" FontSize="11"
-                                                               TextWrapping="Wrap"
-                                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                                                    <TextBlock Text="{Binding DetailsLabel}" Margin="0,8,0,0" FontSize="12" FontWeight="SemiBold"
-                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                    <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                                <StackPanel Margin="0,0,0,4">
+                                                    <TextBlock Text="{Binding HintLabel}" Style="{StaticResource CaptionText}" />
+                                                    <TextBlock Text="{Binding DetailsLabel}" Style="{StaticResource FieldLabel}" />
+                                                    <TextBox Style="{StaticResource FieldBox}"
                                                              Text="{Binding Details, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                                    <TextBlock Text="{Binding StateLabel}" Margin="0,10,0,0"
-                                                               FontSize="12" FontWeight="SemiBold"
-                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                    <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                                    <TextBlock Text="{Binding StateLabel}" Style="{StaticResource FieldLabel}" />
+                                                    <TextBox Style="{StaticResource FieldBox}"
                                                              Text="{Binding State, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-                                                    <Grid Margin="0,10,0,0">
+                                                    <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="16" />
                                                             <ColumnDefinition Width="*" />
                                                         </Grid.ColumnDefinitions>
                                                         <StackPanel>
-                                                            <TextBlock Text="{Binding LargeKeyLabel}" FontSize="12" FontWeight="SemiBold"
-                                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                            <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                                            <TextBlock Text="{Binding LargeKeyLabel}" Style="{StaticResource FieldLabel}" />
+                                                            <TextBox Style="{StaticResource FieldBox}"
                                                                      Text="{Binding LargeKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="2">
-                                                            <TextBlock Text="{Binding LargeTextLabel}" FontSize="12" FontWeight="SemiBold"
-                                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                            <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                                            <TextBlock Text="{Binding LargeTextLabel}" Style="{StaticResource FieldLabel}" />
+                                                            <TextBox Style="{StaticResource FieldBox}"
                                                                      Text="{Binding LargeText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                         </StackPanel>
                                                     </Grid>
 
-                                                    <TextBlock Text="{Binding ClientIdLabel}" Margin="0,10,0,0"
-                                                               FontSize="12" FontWeight="SemiBold"
-                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                    <TextBox Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
+                                                    <TextBlock Text="{Binding ClientIdLabel}" Style="{StaticResource FieldLabel}" />
+                                                    <TextBox Style="{StaticResource FieldBox}"
                                                              Text="{Binding ClientId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                                    <TextBlock Text="{Binding ClientIdError}" FontSize="11" Margin="0,2,0,0"
-                                                               Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                                    <TextBlock Text="{Binding ClientIdError}" Margin="0,4,0,0"
+                                                               Style="{StaticResource CaptionText}"
+                                                               Foreground="{DynamicResource PresenceDndBrush}"
                                                                Visibility="{Binding HasClientIdError, Converter={StaticResource BoolToVisibility}}" />
 
-                                                    <CheckBox Margin="0,10,0,0" IsThreeState="True"
+                                                    <CheckBox Margin="0,16,0,0" IsThreeState="True"
+                                                              Foreground="{DynamicResource InkBrush}"
                                                               Content="{Binding TimestampsLabel}"
                                                               IsChecked="{Binding ShowTimestamps, Mode=TwoWay}" />
 
-                                                    <TextBlock Text="{Binding ButtonsLabel}" Margin="0,10,0,0"
-                                                               FontSize="12" FontWeight="SemiBold"
-                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                                                    <Grid Margin="0,4,0,0">
+                                                    <TextBlock Text="{Binding ButtonsLabel}" Style="{StaticResource FieldLabel}" />
+                                                    <Grid>
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="8" />
                                                             <ColumnDefinition Width="1.6*" />
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBox Height="30" MaxLength="32" VerticalContentAlignment="Center"
+                                                        <TextBox Style="{StaticResource FieldBox}" MaxLength="32"
                                                                  Text="{Binding Button1Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                                        <TextBox Grid.Column="2" Height="30" VerticalContentAlignment="Center"
+                                                        <TextBox Grid.Column="2" Style="{StaticResource FieldBox}"
                                                                  Text="{Binding Button1Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                     </Grid>
                                                     <Grid Margin="0,8,0,0">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="12" />
+                                                            <ColumnDefinition Width="8" />
                                                             <ColumnDefinition Width="1.6*" />
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBox Height="30" MaxLength="32" VerticalContentAlignment="Center"
+                                                        <TextBox Style="{StaticResource FieldBox}" MaxLength="32"
                                                                  Text="{Binding Button2Label, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                                        <TextBox Grid.Column="2" Height="30" VerticalContentAlignment="Center"
+                                                        <TextBox Grid.Column="2" Style="{StaticResource FieldBox}"
                                                                  Text="{Binding Button2Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                                     </Grid>
 
-                                                    <Button Margin="0,12,0,0" Padding="10,4" HorizontalAlignment="Left"
+                                                    <Button Margin="0,16,0,0" Padding="16,0" Height="32" HorizontalAlignment="Left"
                                                             Content="{Binding ResetLabel}" Click="OnResetOverrideClick" />
                                                 </StackPanel>
                                             </DataTemplate>

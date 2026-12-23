@@ -29,7 +29,7 @@ graph TD
     subgraph Output [Outputs]
         RPC["DiscordRpcClient<br/>(Discord IPC)"]
         Tray["TrayIcon / Animator<br/>(UI Feedback)"]
-        Telemetry["TelemetryService<br/>(Analytics)"]
+        Telemetry["TelemetryService<br/>(optional, off by default)"]
     end
 
     %% Flows
@@ -74,7 +74,7 @@ These services handle specific logic to keep `Program.cs` clean (although curren
 | **`TaskbarWatcher`**       | Monitors active window changes and taskbar events using UI Automation / WinAPI hooks. Notifies `Program.cs` when the application changes. |
 | **`AppConfigManager`**     | Loads and manages the database of supported applications from `apps.json`.                                                                |
 | **`NarrativeService`**     | ("Witty Service") Handles the rotation of funny/unique status texts from `witty.json` so the status doesn't become monotonous.            |
-| **`TelemetryService`**     | Sends anonymous usage data (detected applications, duration) for development analysis.                                                    |
+| **`TelemetryService`**     | Optional and off by default; when enabled, posts launch and shutdown usage messages (see [PRIVACY.md](../PRIVACY.md)). |
 | **`UpdateChecker`**        | Checks for application updates and database updates (`apps.json`/`witty.json`) from GitHub.                                               |
 | **`MouseActivityTracker`** | (Experimental) Calculates mouse movement "energy" for dynamic status features.                                                            |
 
@@ -111,7 +111,7 @@ Since it is System Tray-based, the UI is minimalist:
 - **`ManageAppsForm`**: Interface to disable detection of specific applications.
 - **`InfoDialog` / `ConfirmDialog` / `UpdateDialogs`**: Custom dark-theme dialogs replacing native message boxes.
 
-Every user-visible string is routed through `LanguageManager`; all 24 shipped languages are complete, and a missing key falls back to English with a warning in `Richcord.log` (see [LOCALIZATION.md](LOCALIZATION.md)).
+Every user-visible string is routed through `LanguageManager`; all 23 shipped languages have every key, and a missing key falls back to English with a warning in `Richcord.log` (see [LOCALIZATION.md](LOCALIZATION.md)).
 
 ## Data Flow
 
@@ -134,7 +134,7 @@ A dependency-free console runner — `dotnet run --project Tests` — that valid
 
 - **App-ID rules** – `IsValidApplicationId()` (17–20 digits, digits only).
 - **apps.json integrity** – unique process names, valid client IDs, non-empty image keys, valid button URLs/labels, max 2 buttons.
-- **Telemetry default** – telemetry stays ON for new installs.
+- **Telemetry default** – telemetry is off for new installs, and the old on-by-default value is switched off once.
 - **Language parity** – every key in `en.json` must exist in every language file and `template.json`; a missing key fails the run.
 
 The main project exposes internals to `Tests` via `InternalsVisibleTo`.
@@ -159,7 +159,7 @@ Richcord/
 ├── Languages/           # Localization Files (.json, one per language)
 ├── Tests/               # Dependency-free validation runner (apps.json + language parity)
 ├── UpdaterHelper/       # Maintenance tool (install/update/uninstall)
-├── docs/                # Extra documentation (CUSTOM_APP_ID.md, ...)
+├── docs/                # Documentation (this file, LOCALIZATION.md, CUSTOM_APP_ID.md, ...)
 ├── .github/workflows/   # CI pipeline (build + tests)
 └── assets/              # Icons and Images
 ```

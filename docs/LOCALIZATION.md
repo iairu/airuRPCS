@@ -1,6 +1,6 @@
 # Localization Guide for Richcord
 
-Thank you for your interest in translating Richcord! 🌍
+Thank you for your interest in translating Richcord!
 
 This project uses a JSON-based localization system. Translations live in the `Languages` folder (`Languages\*.json`), one file per language, keyed by ISO 639-1 codes (e.g. `en.json`, `id.json`). The app loads the file matching the language selected in `settings.json` (`"language": "id"`).
 
@@ -14,7 +14,7 @@ This project uses a JSON-based localization system. Translations live in the `La
 
 Missing translations never crash the app — they fall back through three layers:
 
-1. **Per-file merge with English** – `MergeLanguage()` parses the requested file, then fills every key that is missing or `null` with the value from `en.json`. A new key added to `en.json` therefore automatically appears (in English) in all 23 other language files without touching them.
+1. **Per-file merge with English** – `MergeLanguage()` parses the requested file, then fills every key that is missing or `null` with the value from `en.json`. A new key added to `en.json` therefore automatically appears (in English) in all 22 other language files without touching them.
 
    > **Warning**: whenever the merge fills a missing key, `LanguageManager` logs a warning to `Richcord.log` — `Language "xx": N untranslated key(s) fell back to English: key1, key2`. A clean startup should show no such warnings; if you see one, that language file is missing keys (see the automated parity check below).
 2. **Missing language file** – if `Languages/{code}.json` doesn't exist, the app falls back to `en.json` entirely and logs a warning.
@@ -81,7 +81,7 @@ Most keys are self-explanatory, prefixed by where they appear:
 2. **Translate Values**: Open your new JSON file and translate the values (the text on the right side).
 
    - **Do not change the keys** (the text on the left side).
-   - **Preserve emojis** 🚀 unless they don't make sense in your language.
+   - **Preserve emojis** in values unless they don't make sense in your language.
    - **Keep format placeholders** like `{0}` exactly as they are. These are replaced by numbers or text by the app.
    - Missing keys are fine — untranslated keys automatically fall back to English (see the fallback chain above). Start with the strings you care most about.
 
@@ -112,7 +112,7 @@ The runner validates:
 - **Language parity** – every key in `en.json` must exist in every other language file **and** `template.json`.
 - **apps.json integrity** – every app entry has a valid 17–20 digit client ID, unique process names, non-empty large/small keys, and valid button URLs/labels (max 2 buttons, labels ≤ 32 chars).
 - **App-ID rules** – `IsValidApplicationId()` boundaries (17–20 digits, digits only).
-- **Telemetry default** – telemetry stays ON for new installs.
+- **Telemetry default** – telemetry is off for new installs.
 
 After editing any language file or `en.json`, run `dotnet run --project Tests` locally — it should end with `ALL TESTS PASSED`.
 

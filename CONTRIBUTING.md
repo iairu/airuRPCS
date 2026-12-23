@@ -1,6 +1,6 @@
 # Contributing to Richcord
 
-First off, thanks for taking the time to contribute! 🎉
+First off, thanks for taking the time to contribute!
 
 The following is a set of guidelines for contributing to Richcord. These are just guidelines, not rules. Use your best judgment and feel free to propose changes to this document in a pull request.
 
@@ -44,7 +44,7 @@ Enhancement suggestions are welcome! Please create an issue or start a discussio
 
 Want to help translate Richcord into your language? We'd love that!
 
-Please check out our [Localization Guide](LOCALIZATION.md) for detailed instructions on how to add a new language, how the `en.json` fallback works, and how to add a new key.
+Please check out our [Localization Guide](docs/LOCALIZATION.md) for detailed instructions on how to add a new language, how the `en.json` fallback works, and how to add a new key.
 
 **Important:** every user-visible string must go through `LanguageManager` — never hardcode English in the UI. When adding a key, add it to `Models/Language.cs`, `Languages/en.json`, and `Languages/template.json`; the other 22 languages inherit from English until translated. Run the `Tests` project to make sure every language file still parses as JSON.
 
@@ -84,7 +84,7 @@ Please check out our [Localization Guide](LOCALIZATION.md) for detailed instruct
 *   Follow [Microsoft's C# Coding Conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions).
 *   Ensure all new features handle potential errors gracefully (try-catch blocks where appropriate).
 *   Logging: Use the centralized logging system (`Logger.LogError`, `Logger.LogInfo`) instead of `Console.WriteLine`.
-*   Localization: All user-visible strings must be routed through `LanguageManager` (see [LOCALIZATION.md](LOCALIZATION.md)).
+*   Localization: All user-visible strings must be routed through `LanguageManager` (see [LOCALIZATION.md](docs/LOCALIZATION.md)).
 
 ## License
 

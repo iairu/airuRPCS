@@ -25,6 +25,7 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
 using Richcord.Services;
 
 #nullable enable
@@ -42,7 +43,7 @@ namespace Richcord.UI.Modern
         public UpdateDialog()
         {
             InitializeComponent();
-            CloseFooterBtn.Content = LanguageManager.Current.BtnClose ?? "Close";
+            CloseFooterBtn.Content = Clean(LanguageManager.Current.BtnClose ?? "Close");
             try
             {
                 string iconPath = Utils.AppPaths.IconPath;
@@ -76,13 +77,13 @@ namespace Richcord.UI.Modern
         internal static UpdateDialog CreateApps(string remoteVersion)
         {
             var win = new UpdateDialog();
-            win.ConfigureSimple("📦",
+            win.ConfigureSimple(FluentGlyphs.Refresh,
                 LanguageManager.Current.UpdateAppsAvailableTitle,
                 LanguageManager.Current.UpdateAppsAvailableMessage,
                 LanguageManager.Current.UpdateAppsLatestVersion,
                 $"v{remoteVersion}",
                 LanguageManager.Current.UpdateAppsAvailableBody,
-                "SystemFillColorCautionBrush",
+                "PresenceIdleBrush",
                 LanguageManager.Current.BtnUpdateNow);
             return win;
         }
@@ -90,13 +91,13 @@ namespace Richcord.UI.Modern
         internal static UpdateDialog CreateWitty(string remoteVersion)
         {
             var win = new UpdateDialog();
-            win.ConfigureSimple("💬",
+            win.ConfigureSimple(FluentGlyphs.Chat,
                 LanguageManager.Current.UpdateWittyAvailableTitle ?? "Witty Texts Update",
                 LanguageManager.Current.UpdateWittyAvailableMessage ?? "🎉 New Witty Texts Available!",
                 LanguageManager.Current.UpdateWittyLatestVersion ?? "Latest Version:",
                 $"v{remoteVersion}",
                 LanguageManager.Current.UpdateWittyAvailableBody,
-                "AccentFillColorDefaultBrush",
+                "BrandBrush",
                 LanguageManager.Current.BtnUpdateNow);
             return win;
         }
@@ -104,13 +105,13 @@ namespace Richcord.UI.Modern
         internal static UpdateDialog CreateUpToDate()
         {
             var win = new UpdateDialog();
-            win.ConfigureSimple("✅",
+            win.ConfigureSimple(FluentGlyphs.CheckMark,
                 LanguageManager.Current.DialogUpToDateTitle ?? "You're Up to Date!",
                 LanguageManager.Current.DialogUpToDateTitle ?? "You're Up to Date!",
                 LanguageManager.Current.UpdateDialogCurrentVersion ?? "📦 Current Version:",
                 $"v{Utils.AppVersion.VersionText}",
                 LanguageManager.Current.UpdateDialogUpToDateMessage ?? "You have the latest version of Richcord installed.\nEnjoy your productivity! 🚀",
-                "SystemFillColorSuccessBrush",
+                "PresenceOnlineBrush",
                 LanguageManager.Current.UpdateBtnAwesome ?? "👍 Awesome!",
                 showClose: false);
             return win;
@@ -129,11 +130,29 @@ namespace Richcord.UI.Modern
         // ----------------------------------------------------------------
         // Configuration
         // ----------------------------------------------------------------
+        /// <summary>Brand voice: no emoji in UI labels. The localized strings
+        /// lead with one ("🚀 Update Now", "📝 Changelog:") and a few end with
+        /// one ("... productivity! 🚀"): drop both.</summary>
+        internal static string Clean(string? text)
+        {
+            string s = FluentGlyphs.StripLeadingEmoji(text ?? "");
+            int end = s.Length;
+            while (end > 0)
+            {
+                if (char.IsWhiteSpace(s[end - 1]) || s[end - 1] == '\uFE0F') { end--; continue; }
+                if (end >= 2 && char.IsLowSurrogate(s[end - 1]) && char.IsHighSurrogate(s[end - 2])
+                    && char.ConvertToUtf32(s[end - 2], s[end - 1]) >= 0x1F000) { end -= 2; continue; }
+                break;
+            }
+            return s.Substring(0, end);
+        }
+
+        /// <param name="icon">A Segoe Fluent glyph (FluentGlyphs), shown on the header tile.</param>
         private void ConfigureHeader(string icon, string title, string? subtitle)
         {
             HeaderIcon.Text = icon;
             HeaderTitle.Text = FluentGlyphs.StripLeadingEmoji(title ?? "");
-            HeaderSubtitle.Text = subtitle ?? "";
+            HeaderSubtitle.Text = Clean(subtitle);
             HeaderSubtitle.Visibility = string.IsNullOrEmpty(subtitle)
                 ? Visibility.Collapsed : Visibility.Visible;
         }
@@ -145,32 +164,34 @@ namespace Richcord.UI.Modern
             string latestVersion = release.TagName?.TrimStart('v')
                 ?? LanguageManager.Current.UpdateVersionUnknown;
 
-            Title = LanguageManager.Current.UpdateAvailableTitle;
-            ConfigureHeader("🎊",
+            Title = Clean(LanguageManager.Current.UpdateAvailableTitle);
+            ConfigureHeader(FluentGlyphs.UpdateRestore,
                 LanguageManager.Current.UpdateAvailableMessage,
                 LanguageManager.Current.UpdateSubtitle);
 
-            VersionLeftLabel.Text = LanguageManager.Current.UpdateCurrentVersion;
+            // Status shows as a presence dot beside each version (presence
+            // colours are never text colours): idle = outdated, online = latest.
+            VersionLeftLabel.Text = Clean(LanguageManager.Current.UpdateCurrentVersion);
             VersionLeftValue.Text = $"v{Utils.AppVersion.VersionText}";
-            VersionLeftValue.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorCautionBrush");
-            VersionRightLabel.Text = LanguageManager.Current.UpdateLatestVersion;
+            VersionLeftDot.SetResourceReference(Shape.FillProperty, "PresenceIdleBrush");
+            VersionRightLabel.Text = Clean(LanguageManager.Current.UpdateLatestVersion);
             VersionRightValue.Text = $"v{latestVersion}";
-            VersionRightValue.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorSuccessBrush");
+            VersionRightDot.SetResourceReference(Shape.FillProperty, "PresenceOnlineBrush");
 
-            ReleaseDateText.Text = $"📅 {LanguageManager.Current.UpdateReleased} " +
+            ReleaseDateText.Text = $"{Clean(LanguageManager.Current.UpdateReleased)} " +
                 $"{release.PublishedAt:MMMM dd, yyyy 'at' HH:mm} UTC";
-            ChangelogHeader.Text = LanguageManager.Current.UpdateChangelog;
+            ChangelogHeader.Text = Clean(LanguageManager.Current.UpdateChangelog);
             ChangelogBox.Text = FormatReleaseNotes(release.Body);
-            HowToHeader.Text = LanguageManager.Current.UpdateHowTo;
+            HowToHeader.Text = Clean(LanguageManager.Current.UpdateHowTo);
 
-            InAppTitle.Text = LanguageManager.Current.UpdateMethodInApp ?? "★ In-App Update (Recommended)";
-            UpdateNowBtn.Content = LanguageManager.Current.BtnUpdateNow;
-            CancelBtn.Content = LanguageManager.Current.BtnCancel ?? "Cancel";
-            PsTitle.Text = LanguageManager.Current.UpdateMethodPs;
+            InAppTitle.Text = Clean(LanguageManager.Current.UpdateMethodInApp ?? "In-App Update (Recommended)");
+            UpdateNowBtn.Content = Clean(LanguageManager.Current.BtnUpdateNow);
+            CancelBtn.Content = Clean(LanguageManager.Current.BtnCancel ?? "Cancel");
+            PsTitle.Text = Clean(LanguageManager.Current.UpdateMethodPs);
             CmdBox.Text = PowerShellCommand;
-            CopyBtn.Content = LanguageManager.Current.BtnCopy;
-            GithubTitle.Text = LanguageManager.Current.UpdateMethodGithub;
-            OpenLinkBtn.Content = LanguageManager.Current.BtnOpenLink;
+            CopyBtn.Content = Clean(LanguageManager.Current.BtnCopy ?? "Copy");
+            GithubTitle.Text = Clean(LanguageManager.Current.UpdateMethodGithub);
+            OpenLinkBtn.Content = Clean(LanguageManager.Current.BtnOpenLink);
 
             PrimaryFooterBtn.Visibility = Visibility.Collapsed;
         }
@@ -179,26 +200,29 @@ namespace Richcord.UI.Modern
             string versionValue, string body, string valueBrushKey,
             string primaryText, bool showClose = true)
         {
-            Width = 520;
-            Title = FluentGlyphs.StripLeadingEmoji(title);
+            Width = 480;
+            Title = Clean(title);
             ConfigureHeader(icon, headerTitle, null);
 
             RightVersionGrid.Visibility = Visibility.Collapsed;
-            VersionLeftLabel.Text = versionLabel;
+            VersionLeftBox.Margin = new Thickness(0);
+            VersionLeftLabel.Text = Clean(versionLabel);
             VersionLeftValue.Text = versionValue;
-            VersionLeftValue.SetResourceReference(TextBlock.ForegroundProperty, valueBrushKey);
-            InfoText.Text = body;
+            // valueBrushKey is a theme key (BrandTheme), so the dot follows a live theme switch.
+            VersionLeftDot.SetResourceReference(Shape.FillProperty, valueBrushKey);
+            InfoText.Text = Clean(body);
             InfoText.Visibility = Visibility.Visible;
 
             ReleaseDateText.Visibility = Visibility.Collapsed;
             ChangelogHeader.Visibility = Visibility.Collapsed;
             ChangelogBox.Visibility = Visibility.Collapsed;
+            ChangelogPanel.Visibility = Visibility.Collapsed;
             HowToHeader.Visibility = Visibility.Collapsed;
             InAppBox.Visibility = Visibility.Collapsed;
             PsBox.Visibility = Visibility.Collapsed;
             GithubBox.Visibility = Visibility.Collapsed;
 
-            PrimaryFooterBtn.Content = primaryText;
+            PrimaryFooterBtn.Content = Clean(primaryText);
             PrimaryFooterBtn.Visibility = Visibility.Visible;
             CloseFooterBtn.Visibility = showClose ? Visibility.Visible : Visibility.Collapsed;
         }
@@ -227,9 +251,9 @@ namespace Richcord.UI.Modern
         {
             try { System.Windows.Clipboard.SetText(CmdBox.Text); }
             catch (Exception ex) { LogService.Log($"Failed to copy to clipboard: {ex.Message}", "ERROR", "UpdateDialog"); }
-            CopyBtn.Content = LanguageManager.Current.BtnCopied ?? "✅ Copied";
+            CopyBtn.Content = Clean(LanguageManager.Current.BtnCopied ?? "Copied");
             await Task.Delay(2000);
-            CopyBtn.Content = LanguageManager.Current.BtnCopy ?? "📋 Copy";
+            CopyBtn.Content = Clean(LanguageManager.Current.BtnCopy ?? "Copy");
         }
 
         private void OnCancelDownloadClick(object sender, RoutedEventArgs e)
@@ -247,7 +271,7 @@ namespace Richcord.UI.Modern
                 CancelBtn.Visibility = Visibility.Visible;
                 StatusText.Visibility = Visibility.Visible;
                 ProgressBar.Value = 0;
-                StatusText.Text = LanguageManager.Current.UpdatePreparing ?? "Preparing update...";
+                SetStatus(LanguageManager.Current.UpdatePreparing ?? "Preparing update...");
 
                 _cts?.Dispose();
                 _cts = new CancellationTokenSource();
@@ -260,7 +284,7 @@ namespace Richcord.UI.Modern
                 };
                 downloader.OnStatusChanged += (status) =>
                 {
-                    try { Dispatcher.BeginInvoke(new Action(() => { if (IsLoaded) StatusText.Text = status; })); }
+                    try { Dispatcher.BeginInvoke(new Action(() => { if (IsLoaded) SetStatus(status); })); }
                     catch { }
                 };
                 downloader.OnError += (error) =>
@@ -291,20 +315,20 @@ namespace Richcord.UI.Modern
                     else
                     {
                         ResetDownloadUi();
-                        StatusText.Text = LanguageManager.Current.UpdateDownloadFailed ?? "Update failed. Try another method.";
+                        SetStatus(LanguageManager.Current.UpdateDownloadFailed ?? "Update failed. Try another method.", isError: true);
                     }
                 }
                 else if (!_cts.IsCancellationRequested)
                 {
                     ResetDownloadUi();
-                    StatusText.Text = LanguageManager.Current.UpdateDownloadFailed ?? "Download failed. Try another method.";
+                    SetStatus(LanguageManager.Current.UpdateDownloadFailed ?? "Download failed. Try another method.", isError: true);
                 }
             }
             catch (Exception ex)
             {
                 LogService.Log($"In-app update error: {ex.Message}", "ERROR", "UpdateDialog");
                 ResetDownloadUi();
-                StatusText.Text = LanguageManager.Current.ErrorPrefix + ex.Message;
+                SetStatus(LanguageManager.Current.ErrorPrefix + ex.Message, isError: true);
             }
         }
 
@@ -324,7 +348,14 @@ namespace Richcord.UI.Modern
                     ? $" | ETA: {etaSeconds:F0}s"
                     : $" | ETA: {etaSeconds / 60:F0}m {etaSeconds % 60:F0}s";
             }
-            StatusText.Text = $"{currentMB:F1} / {totalMB:F1} MB @ {speedMBps:F2} MB/s{etaStr}";
+            SetStatus($"{currentMB:F1} / {totalMB:F1} MB @ {speedMBps:F2} MB/s{etaStr}");
+        }
+
+        /// <summary>Status line under the in-app update: ink-muted, presence-dnd for errors.</summary>
+        private void SetStatus(string? text, bool isError = false)
+        {
+            StatusText.Text = Clean(text);
+            StatusText.SetResourceReference(TextBlock.ForegroundProperty, isError ? "PresenceDndBrush" : "InkMutedBrush");
         }
 
         private void ResetDownloadUi()
@@ -332,7 +363,7 @@ namespace Richcord.UI.Modern
             UpdateNowBtn.Visibility = Visibility.Visible;
             ProgressBar.Visibility = Visibility.Collapsed;
             CancelBtn.Visibility = Visibility.Collapsed;
-            StatusText.Text = "";
+            SetStatus("");
         }
 
         protected override void OnClosed(EventArgs e)

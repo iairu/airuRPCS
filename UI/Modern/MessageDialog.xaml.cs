@@ -27,23 +27,27 @@ namespace Richcord.UI.Modern
         {
             InitializeComponent();
 
-            Title = string.IsNullOrEmpty(title) ? LanguageManager.Current.AppName : title;
+            Title = FluentGlyphs.StripLeadingEmoji(
+                string.IsNullOrEmpty(title) ? (LanguageManager.Current.AppName ?? "Richcord") : title);
+            HeadingText.Text = Title;
+            // An untitled message needs no heading that just repeats the app name.
+            if (string.IsNullOrEmpty(title)) HeadingText.Visibility = Visibility.Collapsed;
             MessageText.Text = message ?? "";
             if (confirm)
             {
                 NoButton.Content = LanguageManager.Current.BtnNo ?? "No";
                 YesButton.Content = LanguageManager.Current.BtnYes ?? "Yes";
-                YesButton.Width = 96;
-                ShowSeverityBar("SystemFillColorCautionBrush");
+                ShowSeverityBar("PresenceIdleBrush");
             }
             else
             {
                 NoButton.Visibility = Visibility.Collapsed;
                 YesButton.Content = LanguageManager.Current.BtnOk ?? "OK";
-                YesButton.Width = 96;
             }
         }
 
+        /// <summary>Shows the accent bar in a theme brush (a BrandTheme key, so
+        /// it follows a live theme switch).</summary>
         private void ShowSeverityBar(string brushKey)
         {
             SeverityBar.Visibility = Visibility.Visible;
@@ -81,7 +85,7 @@ namespace Richcord.UI.Modern
             => OnUiThread(() =>
             {
                 var dlg = new MessageDialog(message, title, confirm: false);
-                dlg.ShowSeverityBar("SystemFillColorCriticalBrush");
+                dlg.ShowSeverityBar("PresenceDndBrush");
                 dlg.ShowDialog();
             });
 

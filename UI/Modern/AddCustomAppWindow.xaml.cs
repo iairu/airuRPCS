@@ -1,5 +1,5 @@
 /**
- * Richcord - Add Custom App dialog (ModernWpf / Fluent)
+ * Richcord - Add Custom App dialog (brand/README.md)
  * GUI replacement for hand-editing apps.json: builds a full AppConfig entry
  * (process + match modes, optional window-title match, details template,
  * large image, timestamps, buttons, optional per-app Application ID) and
@@ -54,7 +54,8 @@ namespace Richcord.UI.Modern
 
             _existingProcesses = existingProcesses ?? new List<string>();
 
-            Title = LanguageManager.Current.WindowAddAppTitle ?? "Add Custom App";
+            Title = FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.WindowAddAppTitle ?? "Add Custom App");
+            HeaderTitle.Text = Title;
             ProcessLabel.Text = LanguageManager.Current.AddAppProcess ?? "Process name (without .exe)";
             ProcessHint.Text = LanguageManager.Current.AddAppProcessHint ?? "Find it in Task Manager → Details (e.g. notepad).";
             NameLabel.Text = LanguageManager.Current.AddAppName ?? "Display name";

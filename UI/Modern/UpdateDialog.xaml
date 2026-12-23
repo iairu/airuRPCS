@@ -7,22 +7,43 @@
       - Witty texts update (bool result)
       - Up-to-date confirmation
     One window; each static factory configures the visible sections.
+    Layout (brand/README.md): icon tile + heading, version panels with a
+    status dot, the update methods as surface panels, footer strip with the
+    one primary action on the right.
 -->
 <Window x:Class="Richcord.UI.Modern.UpdateDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:local="clr-namespace:Richcord.UI.Modern"
         Title="Update"
-        Width="520"
+        Width="560"
         SizeToContent="Height"
-        MaxHeight="720"
+        MaxHeight="760"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         ui:ThemeManager.IsThemeAware="True"
         UseLayoutRounding="True"
-        Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
-        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+        Background="{DynamicResource SurfaceRaisedBrush}"
+        Foreground="{DynamicResource InkBrush}">
+    <Window.Resources>
+        <!-- Status dot: presence colour inside a ring of the panel's surface. -->
+        <Style x:Key="VersionDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Stroke" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="Fill" Value="{DynamicResource PresenceOfflineBrush}" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <!-- Method panel title ("Via PowerShell"). -->
+        <Style x:Key="MethodTitle" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Window.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -30,159 +51,151 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Header -->
-        <Grid Grid.Row="0" Margin="20,18,20,0">
+        <!-- Header: Fluent glyph on a brand-soft tile, heading and subtitle -->
+        <Grid Grid.Row="0" Margin="24,24,24,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="44" />
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <TextBlock x:Name="HeaderIcon" Grid.Column="0" FontSize="28"
-                       VerticalAlignment="Top" HorizontalAlignment="Center" />
-            <StackPanel Grid.Column="1">
-                <TextBlock x:Name="HeaderTitle" FontSize="18" FontWeight="SemiBold" />
-                <TextBlock x:Name="HeaderSubtitle" FontSize="13" Margin="0,4,0,0"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                           TextWrapping="Wrap" />
+            <Border Grid.Column="0" Width="40" Height="40" CornerRadius="8" VerticalAlignment="Top"
+                    Background="{DynamicResource BrandSoftBrush}">
+                <TextBlock x:Name="HeaderIcon" FontFamily="{x:Static local:FluentGlyphs.FontFamily}"
+                           FontSize="20" Foreground="{DynamicResource InkBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                <TextBlock x:Name="HeaderTitle" Style="{StaticResource HeadingText}" />
+                <TextBlock x:Name="HeaderSubtitle" Style="{StaticResource SmallText}" Margin="0,4,0,0" />
             </StackPanel>
         </Grid>
 
         <!-- Content -->
-        <ScrollViewer Grid.Row="1" Margin="20,16,20,0" VerticalScrollBarVisibility="Auto">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="1" Margin="0,24,0,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,0,24,24">
 
-                <!-- Version row -->
-                <Grid Grid.Row="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel>
-                        <TextBlock x:Name="VersionLeftLabel" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                        <TextBlock x:Name="VersionLeftValue" FontSize="20" FontWeight="SemiBold"
-                                   Margin="0,2,0,0" />
-                    </StackPanel>
-                    <StackPanel x:Name="RightVersionGrid" Grid.Column="1" Margin="16,0,0,0">
-                        <TextBlock x:Name="VersionRightLabel" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                        <TextBlock x:Name="VersionRightValue" FontSize="20" FontWeight="SemiBold"
-                                   Margin="0,2,0,0" />
-                    </StackPanel>
-                </Grid>
+                <!-- Version panels (UniformGrid skips the collapsed right panel,
+                     so the single version of the simple dialogs spans the row). -->
+                <UniformGrid Rows="1">
+                    <Border x:Name="VersionLeftBox" Style="{StaticResource PanelBorder}" Padding="16"
+                            Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock x:Name="VersionLeftLabel" Style="{StaticResource SmallText}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Ellipse x:Name="VersionLeftDot" Style="{StaticResource VersionDot}" />
+                                <TextBlock x:Name="VersionLeftValue" Style="{StaticResource HeadingText}"
+                                           Foreground="{DynamicResource InkBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="RightVersionGrid" Style="{StaticResource PanelBorder}" Padding="16"
+                            Margin="8,0,0,0">
+                        <StackPanel>
+                            <TextBlock x:Name="VersionRightLabel" Style="{StaticResource SmallText}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Ellipse x:Name="VersionRightDot" Style="{StaticResource VersionDot}" />
+                                <TextBlock x:Name="VersionRightValue" Style="{StaticResource HeadingText}"
+                                           Foreground="{DynamicResource InkBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
 
-                <TextBlock x:Name="ReleaseDateText" Grid.Row="1" FontSize="12"
-                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                           Margin="0,12,0,0" />
+                <TextBlock x:Name="ReleaseDateText" Style="{StaticResource CaptionText}" Margin="0,8,0,0" />
 
-                <TextBlock x:Name="ChangelogHeader" Grid.Row="2" FontSize="14" FontWeight="SemiBold"
-                           Margin="0,14,0,0" />
-                <TextBox x:Name="ChangelogBox" Grid.Row="3" Height="100" Margin="0,6,0,0"
-                         FontSize="12" IsReadOnly="True" TextWrapping="Wrap"
-                         VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
-                         Padding="8,6" />
+                <!-- Changelog -->
+                <TextBlock x:Name="ChangelogHeader" Style="{StaticResource TitleText}" Margin="0,24,0,8" />
+                <Border x:Name="ChangelogPanel" Background="{DynamicResource SurfaceBrush}"
+                        CornerRadius="8" Padding="16">
+                    <ScrollViewer MaxHeight="144" VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="ChangelogBox" Style="{StaticResource BodyText}"
+                                   FontSize="14" LineHeight="20"
+                                   Foreground="{DynamicResource InkBrush}" />
+                    </ScrollViewer>
+                </Border>
 
-                <TextBlock x:Name="HowToHeader" Grid.Row="4" FontSize="14" FontWeight="SemiBold"
-                           Margin="0,14,0,0" />
+                <TextBlock x:Name="HowToHeader" Style="{StaticResource TitleText}" Margin="0,24,0,8" />
 
                 <!-- In-app update -->
-                <Border x:Name="InAppBox" Grid.Row="5" Margin="0,8,0,0" CornerRadius="6" Padding="12"
-                        Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <TextBlock x:Name="InAppTitle" Grid.Row="0" FontSize="13" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                <Border x:Name="InAppBox" Style="{StaticResource PanelBorder}" Padding="16">
+                    <StackPanel>
+                        <TextBlock x:Name="InAppTitle" Style="{StaticResource MethodTitle}"
+                                   Foreground="{DynamicResource InkBrush}" />
+                        <Grid Margin="0,8,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="UpdateNowBtn" Grid.Column="0" Width="150" Height="34"
-                                    Style="{StaticResource AccentButtonStyle}" FontSize="13"
+                            <Button x:Name="UpdateNowBtn" Grid.Column="0" MinWidth="140" Padding="16,6"
+                                    Style="{StaticResource PrimaryButton}"
                                     Click="OnUpdateNowClick" />
-                            <ProgressBar x:Name="ProgressBar" Grid.Column="1" Height="24"
-                                         Margin="12,0" VerticalAlignment="Center"
+                            <ProgressBar x:Name="ProgressBar" Grid.Column="1" Height="8"
+                                         Margin="0,0,16,0" VerticalAlignment="Center"
                                          Visibility="Collapsed" />
-                            <Button x:Name="CancelBtn" Grid.Column="2" Width="84" Height="30"
-                                    FontSize="12" Visibility="Collapsed"
+                            <Button x:Name="CancelBtn" Grid.Column="2" MinWidth="96" Padding="16,6"
+                                    Visibility="Collapsed"
                                     Click="OnCancelDownloadClick" />
                         </Grid>
-                        <TextBlock x:Name="StatusText" Grid.Row="2" FontSize="12"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                   Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
-                    </Grid>
+                        <TextBlock x:Name="StatusText" Style="{StaticResource CaptionText}"
+                                   Foreground="{DynamicResource InkMutedBrush}"
+                                   Margin="0,8,0,0" Visibility="Collapsed" />
+                    </StackPanel>
                 </Border>
 
                 <!-- PowerShell method -->
-                <Border x:Name="PsBox" Grid.Row="6" Margin="0,8,0,0" CornerRadius="6" Padding="12"
-                        Background="{DynamicResource SubtleFillColorSecondaryBrush}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <TextBlock x:Name="PsTitle" Grid.Row="0" FontSize="13" FontWeight="SemiBold" />
-                        <Grid Grid.Row="1" Margin="0,8,0,0">
+                <Border x:Name="PsBox" Style="{StaticResource PanelBorder}" Padding="16" Margin="0,8,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="PsTitle" Style="{StaticResource MethodTitle}"
+                                   Foreground="{DynamicResource InkBrush}" />
+                        <Grid Margin="0,8,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox x:Name="CmdBox" Grid.Column="0" Height="30"
-                                     VerticalContentAlignment="Center" FontFamily="Consolas" FontSize="12"
+                            <!-- Read-only TextBox so the command stays selectable;
+                                 TextControlBackground is the floor colour. -->
+                            <TextBox x:Name="CmdBox" Grid.Column="0" MinHeight="32" Padding="12,6"
+                                     VerticalContentAlignment="Center" TextWrapping="Wrap"
+                                     FontFamily="{DynamicResource BrandMonoFontFamily}" FontSize="13"
+                                     Background="{DynamicResource FloorBrush}"
+                                     Foreground="{DynamicResource InkBrush}"
+                                     ui:ControlHelper.CornerRadius="8"
                                      IsReadOnly="True" />
-                            <Button x:Name="CopyBtn" Grid.Column="1" Width="84" Height="30"
-                                    Margin="10,0,0,0" FontSize="12" Click="OnCopyClick" />
+                            <Button x:Name="CopyBtn" Grid.Column="1" MinWidth="80" Padding="16,6"
+                                    Margin="8,0,0,0" VerticalAlignment="Top" Click="OnCopyClick" />
                         </Grid>
-                    </Grid>
+                    </StackPanel>
                 </Border>
 
                 <!-- GitHub method -->
-                <Border x:Name="GithubBox" Grid.Row="7" Margin="0,8,0,0" CornerRadius="6" Padding="12"
-                        Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                <Border x:Name="GithubBox" Style="{StaticResource PanelBorder}" Padding="16" Margin="0,8,0,0">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock x:Name="GithubTitle" Grid.Column="0" FontSize="13" FontWeight="SemiBold"
-                                   VerticalAlignment="Center" />
-                        <Button x:Name="OpenLinkBtn" Grid.Column="1" Width="120" Height="30"
-                                FontSize="12" Click="OnOpenLinkClick" />
+                        <TextBlock x:Name="GithubTitle" Grid.Column="0" Style="{StaticResource MethodTitle}"
+                                   Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                        <Button x:Name="OpenLinkBtn" Grid.Column="1" MinWidth="96" Padding="16,6"
+                                Margin="16,0,0,0" Click="OnOpenLinkClick" />
                     </Grid>
                 </Border>
 
                 <!-- Simple-mode body text -->
-                <TextBlock x:Name="InfoText" Grid.Row="8" FontSize="13"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                           TextWrapping="Wrap" HorizontalAlignment="Center"
-                           Margin="10,20,10,10" Visibility="Collapsed" />
-            </Grid>
+                <TextBlock x:Name="InfoText" Style="{StaticResource BodyText}"
+                           Foreground="{DynamicResource InkBrush}"
+                           Margin="0,16,0,0" Visibility="Collapsed" />
+            </StackPanel>
         </ScrollViewer>
 
         <!-- Footer -->
-        <Border Grid.Row="2" Margin="0,16,0,0" Padding="20,12"
-                BorderBrush="{DynamicResource TextFillColorTertiaryBrush}"
-                BorderThickness="0,1,0,0">
+        <Border Grid.Row="2" Padding="24,16" BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource LineBrush}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button x:Name="CloseFooterBtn" Content="Close" Width="100" Height="34"
-                        FontSize="13" IsCancel="True" Click="OnCloseClick" />
-                <Button x:Name="PrimaryFooterBtn" Width="160" Height="34" Margin="10,0,0,0"
-                        Style="{StaticResource AccentButtonStyle}" FontSize="13"
+                <Button x:Name="CloseFooterBtn" Content="Close" MinWidth="96" Padding="16,6"
+                        IsCancel="True" Click="OnCloseClick" />
+                <Button x:Name="PrimaryFooterBtn" MinWidth="96" Padding="16,6" Margin="8,0,0,0"
+                        Style="{StaticResource PrimaryButton}"
                         Visibility="Collapsed" Click="OnPrimaryClick" />
             </StackPanel>
         </Border>

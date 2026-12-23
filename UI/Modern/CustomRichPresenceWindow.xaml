@@ -1,176 +1,221 @@
 <!--
-    Richcord - Custom Rich Presence editor (ModernWpf / Fluent).
+    Richcord - Custom Rich Presence editor (brand/README.md).
     The one-stop GUI for building your own Rich Presence without opening an
     editor: idle/active texts with click-to-insert placeholders, elapsed-time
     toggle, buttons, and (advanced) your own Discord Application ID with the
     tutorial/asset-pack links. Save writes through ITrayCoordinator.SaveConfig;
     Reset Default restores GetDefaultConfig().
+    Layout: a Discord-style modal on surface-raised. Heading, then an eyebrow
+    label above each card (surface, radius-lg, space-4 padding, space-6
+    apart), FieldLabel above each input, and a footer bar with Reset on the
+    left and the primary action on the right.
 -->
 <Window x:Class="Richcord.UI.Modern.CustomRichPresenceWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"
         Title="Custom Rich Presence"
-        Width="560"
-        MaxHeight="760"
+        Width="600"
+        MaxHeight="820"
         SizeToContent="Height"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         ShowInTaskbar="False"
         ui:ThemeManager.IsThemeAware="True"
         UseLayoutRounding="True"
-        Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
-        Foreground="{DynamicResource TextFillColorPrimaryBrush}">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid Margin="24,20,24,16">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        Background="{DynamicResource SurfaceRaisedBrush}"
+        Foreground="{DynamicResource InkBrush}">
+    <Window.Resources>
+        <!-- Click-to-insert placeholder chip: a pill in mono type. The button's
+             Content stays the placeholder string (OnPlaceholderClick reads it). -->
+        <Style x:Key="PlaceholderChip" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <!-- 2px transparent ring (focus) + 10,2 padding = 12,4 visual padding -->
+                        <Border x:Name="Pill" CornerRadius="999" Padding="10,2" BorderThickness="2"
+                                BorderBrush="Transparent" Background="{DynamicResource SurfaceRaisedBrush}">
+                            <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                                       FontFamily="{DynamicResource BrandMonoFontFamily}" FontSize="12"
+                                       Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="{DynamicResource BrandSoftBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            <TextBlock x:Name="IdleSectionText" Grid.Row="0" FontSize="13" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <!-- Inline error under a field. -->
+        <Style x:Key="ErrorText" TargetType="TextBlock" BasedOn="{StaticResource CaptionText}">
+            <Setter Property="Foreground" Value="{DynamicResource PresenceDndBrush}" />
+            <Setter Property="Margin" Value="0,8,0,0" />
+        </Style>
+    </Window.Resources>
 
-            <StackPanel Grid.Row="1" Margin="0,8,0,0">
-                <TextBlock x:Name="IdleDetailsLabel" FontSize="12"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBox x:Name="IdleDetailsBox" Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
-                         TextChanged="OnFieldChanged" />
-                <TextBlock x:Name="IdleStateLabel" Margin="0,10,0,0" FontSize="12"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBox x:Name="IdleStateBox" Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
-                         TextChanged="OnFieldChanged" />
-            </StackPanel>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-            <TextBlock x:Name="ActiveSectionText" Grid.Row="2" Margin="0,16,0,0" FontSize="13" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        <!-- Heading -->
+        <TextBlock x:Name="HeaderTitle" Grid.Row="0" Margin="24,24,24,16" Style="{StaticResource HeadingText}" />
 
-            <StackPanel Grid.Row="3" Margin="0,8,0,0">
-                <TextBlock x:Name="ActiveDetailsLabel" FontSize="12"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBox x:Name="ActiveDetailsBox" Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
-                         GotKeyboardFocus="OnTemplateFocus" TextChanged="OnFieldChanged" />
-                <TextBlock x:Name="ActiveStateLabel" Margin="0,10,0,0" FontSize="12"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                <TextBox x:Name="ActiveStateBox" Margin="0,4,0,0" Height="30" VerticalContentAlignment="Center"
-                         GotKeyboardFocus="OnTemplateFocus" TextChanged="OnFieldChanged" />
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,0,24,24">
 
-                <!-- Click-to-insert placeholder chips (target = last focused template box) -->
-                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                    <TextBlock x:Name="PlaceholdersHint" VerticalAlignment="Center" FontSize="12"
-                               Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                    <Button x:Name="PhAppName" Content="{}{app_name}" Margin="8,0,0,0" Padding="8,2"
-                            FontSize="12" Click="OnPlaceholderClick" />
-                    <Button x:Name="PhProcessName" Content="{}{process_name}" Margin="4,0,0,0" Padding="8,2"
-                            FontSize="12" Click="OnPlaceholderClick" />
-                    <Button x:Name="PhWindowTitle" Content="{}{window_title}" Margin="4,0,0,0" Padding="8,2"
-                            FontSize="12" Click="OnPlaceholderClick" />
-                    <Button x:Name="PhWittyText" Content="{}{witty_text}" Margin="4,0,0,0" Padding="8,2"
-                            FontSize="12" Click="OnPlaceholderClick" />
-                </StackPanel>
+                <!-- Idle -->
+                <TextBlock x:Name="IdleSectionText" Style="{StaticResource EyebrowText}" />
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock x:Name="IdleDetailsLabel" Style="{StaticResource FieldLabel}" Margin="0,0,0,8" />
+                        <TextBox x:Name="IdleDetailsBox" Height="36" VerticalContentAlignment="Center"
+                                 TextChanged="OnFieldChanged" />
+                        <TextBlock x:Name="IdleStateLabel" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="IdleStateBox" Height="36" VerticalContentAlignment="Center"
+                                 TextChanged="OnFieldChanged" />
+                    </StackPanel>
+                </Border>
 
-                <CheckBox x:Name="TimestampsCheck" Margin="0,12,0,0" Checked="OnFieldChanged" Unchecked="OnFieldChanged" />
-            </StackPanel>
+                <!-- Active -->
+                <TextBlock x:Name="ActiveSectionText" Style="{StaticResource EyebrowText}" Margin="0,24,0,8" />
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock x:Name="ActiveDetailsLabel" Style="{StaticResource FieldLabel}" Margin="0,0,0,8" />
+                        <TextBox x:Name="ActiveDetailsBox" Height="36" VerticalContentAlignment="Center"
+                                 GotKeyboardFocus="OnTemplateFocus" TextChanged="OnFieldChanged" />
+                        <TextBlock x:Name="ActiveStateLabel" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="ActiveStateBox" Height="36" VerticalContentAlignment="Center"
+                                 GotKeyboardFocus="OnTemplateFocus" TextChanged="OnFieldChanged" />
 
-            <TextBlock x:Name="ButtonsSectionText" Grid.Row="4" Margin="0,16,0,0" FontSize="13" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <!-- Click-to-insert placeholder chips (target = last focused template box) -->
+                        <TextBlock x:Name="PlaceholdersHint" Style="{StaticResource CaptionText}" Margin="0,8,0,8" />
+                        <WrapPanel Margin="0,0,0,-8">
+                            <Button x:Name="PhAppName" Content="{}{app_name}" Style="{StaticResource PlaceholderChip}"
+                                    Click="OnPlaceholderClick" />
+                            <Button x:Name="PhProcessName" Content="{}{process_name}" Style="{StaticResource PlaceholderChip}"
+                                    Click="OnPlaceholderClick" />
+                            <Button x:Name="PhWindowTitle" Content="{}{window_title}" Style="{StaticResource PlaceholderChip}"
+                                    Click="OnPlaceholderClick" />
+                            <Button x:Name="PhWittyText" Content="{}{witty_text}" Style="{StaticResource PlaceholderChip}"
+                                    Click="OnPlaceholderClick" />
+                        </WrapPanel>
 
-            <StackPanel Grid.Row="5" Margin="0,8,0,0">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="16" />
-                        <ColumnDefinition Width="2*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="ButtonLabelHeader" Grid.Column="0" FontSize="12"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                    <TextBlock x:Name="ButtonUrlHeader" Grid.Column="2" FontSize="12"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                </Grid>
-                <Grid Margin="0,4,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="16" />
-                        <ColumnDefinition Width="2*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBox x:Name="Button1LabelBox" Grid.Column="0" Height="30" MaxLength="32"
-                             VerticalContentAlignment="Center" TextChanged="OnFieldChanged" />
-                    <TextBox x:Name="Button1UrlBox" Grid.Column="2" Height="30" VerticalContentAlignment="Center"
-                             TextChanged="OnFieldChanged" />
-                </Grid>
-                <Grid Margin="0,8,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="16" />
-                        <ColumnDefinition Width="2*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBox x:Name="Button2LabelBox" Grid.Column="0" Height="30" MaxLength="32"
-                             VerticalContentAlignment="Center" TextChanged="OnFieldChanged" />
-                    <TextBox x:Name="Button2UrlBox" Grid.Column="2" Height="30" VerticalContentAlignment="Center"
-                             TextChanged="OnFieldChanged" />
-                </Grid>
-                <TextBlock x:Name="InvalidButtonsText" Margin="0,6,0,0" FontSize="12"
-                           Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                           TextWrapping="Wrap" Visibility="Collapsed" />
-            </StackPanel>
+                        <CheckBox x:Name="TimestampsCheck" Margin="0,16,0,0" Checked="OnFieldChanged" Unchecked="OnFieldChanged" />
+                    </StackPanel>
+                </Border>
 
-            <!-- Advanced: your own Discord application (was the Change App ID tray dialog) -->
-            <Expander x:Name="AppIdExpander" Grid.Row="6" Margin="0,16,0,0">
-                <Expander.Header>
-                    <TextBlock x:Name="AppIdSectionText" FontSize="12" FontWeight="SemiBold"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                </Expander.Header>
-                <StackPanel Margin="0,8,0,0">
-                    <TextBlock x:Name="AppIdDescriptionText" FontSize="12" TextWrapping="Wrap"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
-                    <!-- Amber warning callout, shown when the localized message has a "\n\nWARNING: ..." part -->
-                    <Border x:Name="AppIdWarningPanel" Margin="0,8,0,0" Visibility="Collapsed"
-                            Background="{DynamicResource SystemFillColorCautionBackgroundBrush}" CornerRadius="6">
+                <!-- Buttons -->
+                <TextBlock x:Name="ButtonsSectionText" Style="{StaticResource EyebrowText}" Margin="0,24,0,8" />
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="4" />
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="2*" />
                             </Grid.ColumnDefinitions>
-                            <Border Background="{DynamicResource SystemFillColorCautionBrush}" CornerRadius="6,0,0,6" />
-                            <TextBlock x:Name="AppIdWarningText" Grid.Column="1" Margin="12,9,12,9"
-                                       Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                                       FontSize="12" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ButtonLabelHeader" Grid.Column="0" Style="{StaticResource FieldLabel}" Margin="0,0,0,8" />
+                            <TextBlock x:Name="ButtonUrlHeader" Grid.Column="2" Style="{StaticResource FieldLabel}" Margin="0,0,0,8" />
                         </Grid>
-                    </Border>
-                    <TextBox x:Name="AppIdBox" Margin="0,8,0,0" Height="32" VerticalContentAlignment="Center"
-                             FontSize="14" TextChanged="OnFieldChanged" />
-                    <TextBlock x:Name="AppIdErrorText" Margin="0,6,0,0" FontSize="12"
-                               Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                               TextWrapping="Wrap" Visibility="Collapsed" />
-                    <TextBlock Margin="0,8,0,0" FontSize="12">
-                        <Hyperlink x:Name="TutorialLink"
-                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
-                                   TextDecorations="None" Click="OnTutorialLinkClick">
-                            <Run x:Name="TutorialRun" />
-                        </Hyperlink>
-                        <Run Text="     " />
-                        <Hyperlink x:Name="AssetsLink"
-                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
-                                   TextDecorations="None" Click="OnAssetsLinkClick">
-                            <Run x:Name="AssetsRun" />
-                        </Hyperlink>
-                    </TextBlock>
-                </StackPanel>
-            </Expander>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="Button1LabelBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center" MaxLength="32"
+                                     TextChanged="OnFieldChanged" />
+                            <TextBox x:Name="Button1UrlBox" Grid.Column="2" Height="36" VerticalContentAlignment="Center"
+                                     TextChanged="OnFieldChanged" />
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="Button2LabelBox" Grid.Column="0" Height="36" VerticalContentAlignment="Center" MaxLength="32"
+                                     TextChanged="OnFieldChanged" />
+                            <TextBox x:Name="Button2UrlBox" Grid.Column="2" Height="36" VerticalContentAlignment="Center"
+                                     TextChanged="OnFieldChanged" />
+                        </Grid>
+                        <TextBlock x:Name="InvalidButtonsText" Style="{StaticResource ErrorText}" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
 
-            <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-                <Button x:Name="CancelButton" Width="96" Height="32" Margin="0,0,8,0" IsCancel="True" />
-                <Button x:Name="ResetButton" Width="128" Height="32" Margin="0,0,8,0" Click="OnResetClick" />
-                <Button x:Name="SaveButton" Width="96" Height="32"
-                        Style="{StaticResource AccentButtonStyle}"
-                        IsDefault="True" Click="OnSaveClick" />
+                <!-- Advanced: your own Discord application (the theme gives the Expander a surface fill) -->
+                <Expander x:Name="AppIdExpander" Margin="0,24,0,0" HorizontalAlignment="Stretch">
+                    <Expander.Header>
+                        <TextBlock x:Name="AppIdSectionText" Style="{StaticResource TitleText}" />
+                    </Expander.Header>
+                    <StackPanel>
+                        <TextBlock x:Name="AppIdDescriptionText" Style="{StaticResource SmallText}" />
+                        <!-- Warning callout, shown when the localized message has a "\n\nWARNING: ..." part.
+                             Ink text on surface-raised with an idle-yellow stripe (yellow text fails on light grounds). -->
+                        <Border x:Name="AppIdWarningPanel" Margin="0,16,0,0" Visibility="Collapsed"
+                                Background="{DynamicResource SurfaceRaisedBrush}" CornerRadius="8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="4" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Background="{DynamicResource PresenceIdleBrush}" CornerRadius="8,0,0,8" />
+                                <TextBlock x:Name="AppIdWarningText" Grid.Column="1" Margin="12"
+                                           Style="{StaticResource SmallText}"
+                                           Foreground="{DynamicResource InkBrush}" />
+                            </Grid>
+                        </Border>
+                        <TextBox x:Name="AppIdBox" Margin="0,16,0,0" Height="36" VerticalContentAlignment="Center"
+                                 FontFamily="{DynamicResource BrandMonoFontFamily}"
+                                 TextChanged="OnFieldChanged" />
+                        <TextBlock x:Name="AppIdErrorText" Style="{StaticResource ErrorText}" Visibility="Collapsed" />
+                        <WrapPanel Margin="0,16,0,0">
+                            <TextBlock Margin="0,0,24,0" Style="{StaticResource SmallText}">
+                                <Hyperlink x:Name="TutorialLink"
+                                           Foreground="{DynamicResource BrandInkBrush}"
+                                           TextDecorations="None" Click="OnTutorialLinkClick">
+                                    <Run x:Name="TutorialRun" />
+                                </Hyperlink>
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource SmallText}">
+                                <Hyperlink x:Name="AssetsLink"
+                                           Foreground="{DynamicResource BrandInkBrush}"
+                                           TextDecorations="None" Click="OnAssetsLinkClick">
+                                    <Run x:Name="AssetsRun" />
+                                </Hyperlink>
+                            </TextBlock>
+                        </WrapPanel>
+                    </StackPanel>
+                </Expander>
             </StackPanel>
-        </Grid>
-    </ScrollViewer>
+        </ScrollViewer>
+
+        <!-- Footer: Reset on the left, Cancel + Save on the right -->
+        <Border Grid.Row="2" Padding="24,16" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource LineBrush}">
+            <Grid>
+                <Button x:Name="ResetButton" HorizontalAlignment="Left" MinWidth="96" Padding="16,8" Click="OnResetClick" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CancelButton" MinWidth="96" Padding="16,8" Margin="0,0,8,0" IsCancel="True" />
+                    <Button x:Name="SaveButton" MinWidth="96" Padding="16,8"
+                            Style="{StaticResource PrimaryButton}"
+                            IsDefault="True" Click="OnSaveClick" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
 </Window>

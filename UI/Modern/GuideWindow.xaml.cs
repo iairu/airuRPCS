@@ -64,11 +64,13 @@ namespace Richcord.UI.Modern
             InitializeComponent();
 
             Title = LanguageManager.Current.WindowGuideTitle ?? "Help & Guide";
+            NavHeader.Text = Title.ToUpper(System.Globalization.CultureInfo.CurrentCulture);
             CloseButton.Content = LanguageManager.Current.BtnClose ?? "Close";
 
             BuildTopics();
+            // Rows render through the XAML ItemTemplate (binds Title), not
+            // DisplayMemberPath: WPF refuses both on one ListBox.
             NavList.ItemsSource = _topics;
-            NavList.DisplayMemberPath = nameof(GuideTopic.Title);
             NavList.SelectedIndex = 0;
 
             try
@@ -167,9 +169,11 @@ namespace Richcord.UI.Modern
             RenderTopic(topic);
         }
 
-        /// <summary>Renders one topic: a header plus each paragraph. Paragraph
+        /// <summary>Renders one topic: a heading plus each paragraph. Paragraph
         /// text keeps its "\n" line breaks (bullet-ish lists) via manual
-        /// LineBreaks — TextBlock does not translate \n on its own.</summary>
+        /// LineBreaks — TextBlock does not translate \n on its own. Styles and
+        /// colours come from BrandStyles.xaml / BrandTheme (resource references,
+        /// so a live theme switch repaints the page).</summary>
         private void RenderTopic(GuideTopic topic)
         {
             ContentHost.Children.Clear();
@@ -177,27 +181,17 @@ namespace Richcord.UI.Modern
             var header = new TextBlock
             {
                 Text = topic.Title,
-                FontSize = 20,
-                FontWeight = FontWeights.SemiBold,
-                Margin = new Thickness(0, 0, 0, 4),
-                TextWrapping = TextWrapping.Wrap
+                Margin = new Thickness(0, 0, 0, 24)
             };
+            header.SetResourceReference(StyleProperty, "HeadingText");
             ContentHost.Children.Add(header);
-
-            var divider = new Separator { Margin = new Thickness(0, 4, 0, 12) };
-            ContentHost.Children.Add(divider);
 
             foreach (var paragraph in topic.Paragraphs)
             {
                 if (string.IsNullOrEmpty(paragraph)) continue;
-                var tb = new TextBlock
-                {
-                    FontSize = 13,
-                    LineHeight = 21,
-                    TextWrapping = TextWrapping.Wrap,
-                    Margin = new Thickness(0, 0, 0, 12),
-                    Foreground = TryFindResource("TextFillColorPrimaryBrush") as Brush ?? Foreground
-                };
+                var tb = new TextBlock { Margin = new Thickness(0, 0, 0, 16) };
+                tb.SetResourceReference(StyleProperty, "BodyText");
+                tb.SetResourceReference(TextBlock.ForegroundProperty, "InkBrush");
                 string[] lines = paragraph.Split('\n');
                 for (int i = 0; i < lines.Length; i++)
                 {
@@ -209,19 +203,27 @@ namespace Richcord.UI.Modern
 
             if (topic.Links != null)
             {
-                var links = new TextBlock { FontSize = 13, Margin = new Thickness(0, 4, 0, 0) };
+                // One link per row, brand-ink, underline on hover (no emoji:
+                // the localized labels lead with one, so it is stripped).
+                var links = new StackPanel { Margin = new Thickness(0, 16, 0, 0) };
                 foreach (var (label, url) in topic.Links)
                 {
-                    if (links.Inlines.Count > 0) links.Inlines.Add(new Run("    "));
+                    var row = new TextBlock { Margin = new Thickness(0, 0, 0, 8) };
+                    row.SetResourceReference(StyleProperty, "BodyText");
                     var hl = new Hyperlink
                     {
                         NavigateUri = new Uri(url),
-                        Foreground = TryFindResource("AccentTextFillColorPrimaryBrush") as Brush ?? Foreground,
-                        TextDecorations = null
+                        TextDecorations = null,
+                        FontWeight = FontWeights.Medium,
+                        Cursor = Cursors.Hand
                     };
-                    hl.Inlines.Add(label);
+                    hl.SetResourceReference(TextElement.ForegroundProperty, "BrandInkBrush");
+                    hl.Inlines.Add(FluentGlyphs.StripLeadingEmoji(label));
+                    hl.MouseEnter += (s, e) => hl.TextDecorations = TextDecorations.Underline;
+                    hl.MouseLeave += (s, e) => hl.TextDecorations = null;
                     hl.RequestNavigate += (s, e) => OpenUrl(e.Uri.ToString());
-                    links.Inlines.Add(hl);
+                    row.Inlines.Add(hl);
+                    links.Children.Add(row);
                 }
                 ContentHost.Children.Add(links);
             }
