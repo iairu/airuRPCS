@@ -70,7 +70,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Pill" CornerRadius="999" Padding="12,6"
+                        <Border x:Name="Pill" CornerRadius="8" Padding="12,6"
                                 Background="{DynamicResource SurfaceRaisedBrush}">
                             <TextBlock x:Name="Txt" Text="{Binding Label}" FontSize="14" FontWeight="Medium"
                                        Foreground="{DynamicResource InkBrush}" />

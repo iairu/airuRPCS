@@ -35,7 +35,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <!-- 2px transparent ring (focus) + 10,2 padding = 12,4 visual padding -->
-                        <Border x:Name="Pill" CornerRadius="999" Padding="10,2" BorderThickness="2"
+                        <Border x:Name="Pill" CornerRadius="8" Padding="10,2" BorderThickness="2"
                                 BorderBrush="Transparent" Background="{DynamicResource SurfaceRaisedBrush}">
                             <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
                                        FontFamily="{DynamicResource BrandMonoFontFamily}" FontSize="12"

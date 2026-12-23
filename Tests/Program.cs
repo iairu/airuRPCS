@@ -1112,15 +1112,15 @@ namespace Tests
                 Check("state updated from presence", preview.StateValue == "Coding");
                 Check("presence button 1 visible", preview.IsButton1Visible);
                 Check("presence button 2 hidden", !preview.IsButton2Visible);
-                Check("live status after presence", preview.StatusValue == LanguageManager.Current.PreviewLive);
+                Check("live status after presence", preview.StatusValue == FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewLive));
 
                 preview.SetPausedState();
-                Check("paused status shown", preview.StatusValue == LanguageManager.Current.PreviewPaused);
+                Check("paused status shown", preview.StatusValue == FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewPaused));
 
                 preview.SetIdleState();
                 Check("idle state resets buttons", !preview.IsButton1Visible);
                 Check("idle state restores app name", preview.AppNameValue == "Richcord");
-                Check("idle state restores live status", preview.StatusValue == LanguageManager.Current.PreviewLive);
+                Check("idle state restores live status", preview.StatusValue == FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.PreviewLive));
 
                 preview.ToggleVisibility();
                 Check("toggle hides preview", !preview.IsVisible);

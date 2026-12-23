@@ -89,7 +89,7 @@ Dark is the primary theme, as in Discord; light is supported everywhere. Colours
 
 ## Shape, space and depth
 
-- Round, never sharp: `radius-md` (8px) for buttons and art, `radius-lg` (16px) for cards and panels, `radius-pill` for toggles and status chips. Circles for avatars and dots.
+- Round, never sharp: `radius-md` (8px) for buttons and art, `radius-lg` (16px) for cards and panels, `radius-pill` only for toggle tracks and dots. Chips and choice buttons are rounded rectangles at `radius-md`, never stretched ellipses. Circles for avatars and dots.
 - A 4px base grid: `space-2` inside a card's text stack, `space-4` card padding, `space-6` between cards, `space-8` between sections.
 - Shadows only for things that float above the window: `shadow-flyout` for the tray menu and submenus, `shadow-card` on a hovered presence card.
 

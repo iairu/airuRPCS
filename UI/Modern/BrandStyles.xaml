@@ -16,7 +16,7 @@
     <CornerRadius x:Key="RadiusSm">4</CornerRadius>
     <CornerRadius x:Key="RadiusMd">8</CornerRadius>
     <CornerRadius x:Key="RadiusLg">16</CornerRadius>
-    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">8</CornerRadius>
 
     <!-- ===== Type scale ===== -->
     <!-- display-lg: window hero titles (Unbounded) -->

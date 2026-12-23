@@ -141,7 +141,7 @@
                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                         <!-- CUSTOM pill shown only on user-added apps -->
                                         <Border Visibility="{Binding IsCustomApp, Converter={StaticResource BoolToVisibility}}"
-                                                Margin="8,0,0,0" Padding="8,0" CornerRadius="999" VerticalAlignment="Center"
+                                                Margin="8,0,0,0" Padding="8,0" CornerRadius="8" VerticalAlignment="Center"
                                                 Background="{DynamicResource BrandBrush}">
                                             <TextBlock Text="{Binding CustomBadge}" FontSize="12" FontWeight="Bold"
                                                        Foreground="{DynamicResource OnBrandBrush}" />
