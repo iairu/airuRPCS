@@ -62,7 +62,7 @@ namespace geetRPCS.Services
             new PresencePreset
             {
                 Id = DefaultId, Emoji = "✨", Name = "Witty",
-                Description = "Rotating jokes tailored to each app (the classic airuRPCS look).",
+                Description = "Rotating jokes tailored to each app (the classic Richcord look).",
             },
             new PresencePreset
             {

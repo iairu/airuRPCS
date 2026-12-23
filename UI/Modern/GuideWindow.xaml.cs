@@ -31,7 +31,7 @@ namespace geetRPCS.UI.Modern
 {
     public partial class GuideWindow : Window
     {
-        private const string RepoUrl = "https://github.com/iairu/airuRPCS";
+        private const string RepoUrl = "https://github.com/iairu/richcord";
 
         private sealed class GuideTopic
         {
@@ -147,7 +147,7 @@ namespace geetRPCS.UI.Modern
                 Title = L.GuideNavAbout ?? "About",
                 Paragraphs = new[]
                 {
-                    string.Format(L.GuideAbout1 ?? "airuRPCS v{0}", Utils.AppVersion.VersionText),
+                    string.Format(L.GuideAbout1 ?? "Richcord v{0}", Utils.AppVersion.VersionText),
                     L.GuideAbout2 ?? ""
                 },
                 Links = new[]

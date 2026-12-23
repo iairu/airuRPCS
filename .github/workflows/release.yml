@@ -67,10 +67,10 @@ jobs:
         run: |
           VER=${{ steps.ver.outputs.version }}
           mkdir -p dist
-          python3 installer/build_msi.py --publish publish-out --out "dist/airuRPCS-$VER-setup.msi" --version "$VER"
-          (cd publish-out && zip -q -r -9 "../dist/airuRPCS-v$VER-portable.zip" .)
+          python3 installer/build_msi.py --publish publish-out --out "dist/Richcord-$VER-setup.msi" --version "$VER"
+          (cd publish-out && zip -q -r -9 "../dist/Richcord-v$VER-portable.zip" .)
           # The in-app updater verifies downloads against checksums-v<version>.txt.
-          (cd dist && sha256sum "airuRPCS-$VER-setup.msi" "airuRPCS-v$VER-portable.zip" > "checksums-v$VER.txt")
+          (cd dist && sha256sum "Richcord-$VER-setup.msi" "Richcord-v$VER-portable.zip" > "checksums-v$VER.txt")
           cat "dist/checksums-v$VER.txt"
 
       - name: Release notes
@@ -83,11 +83,11 @@ jobs:
           else
             awk -v v="## v$VER" 'index($0, v) == 1 {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
             [ -s notes.md ] || echo "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/v$VER/CHANGELOG.md)." > notes.md
-            printf '\n## Install\n- **airuRPCS-%s-setup.msi**: installer for the current user; upgrades an existing install in place.\n- **airuRPCS-v%s-portable.zip**: unzip anywhere and run geetRPCS.exe.\n- **checksums-v%s.txt**: SHA-256 checksums.\n' "$VER" "$VER" "$VER" >> notes.md
+            printf '\n## Install\n- **Richcord-%s-setup.msi**: installer for the current user; upgrades an existing install in place.\n- **Richcord-v%s-portable.zip**: unzip anywhere and run geetRPCS.exe.\n- **checksums-v%s.txt**: SHA-256 checksums.\n' "$VER" "$VER" "$VER" >> notes.md
           fi
           # Title from the CHANGELOG heading ("## v1.4.8 — Presence Studio").
           TITLE=$(grep -m1 "^## v$VER" CHANGELOG.md | sed -E "s/^## v$VER *(— *)?//")
-          echo "TITLE=airuRPCS v$VER${TITLE:+ — $TITLE}" >> "$GITHUB_ENV"
+          echo "TITLE=Richcord v$VER${TITLE:+ — $TITLE}" >> "$GITHUB_ENV"
 
       - name: Publish release
         if: steps.ver.outputs.skip == 'false'

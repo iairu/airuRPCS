@@ -1,42 +1,29 @@
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/Language-English-blue?style=flat" alt="English"/></a>
-  <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-red?style=flat" alt="Indonesia"/></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Language-English-5865F2?style=flat" alt="English"/></a>
+  <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-1E1F22?style=flat" alt="Indonesia"/></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/geetrpcs-banner.webp" width="100%" alt="geetRPCS Banner"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/richcord-wordmark-dark.svg">
+    <img src="assets/brand/richcord-wordmark-light.svg" width="380" alt="Richcord">
+  </picture>
 </p>
 
-<h1 align="center">geetRPCS</h1>
+<p align="center"><b>Rich presence untuk Discord.</b><br/>
+<sub>Richcord memindai PC Anda, menampilkan pratinjau setiap aplikasi sebagai kartu profil Discord, dan menampilkan yang Anda pilih di status Anda.</sub></p>
 
 <p align="center">
-  <b>Automatic Discord Rich Presence untuk aplikasi favorit Anda!</b><br/>
-  <sub>Tampilkan aktivitas Anda di Discord secara real-time, tanpa ribet 🚀</sub>
+  <a href="https://github.com/iairu/richcord/actions/workflows/ci.yml"><img alt="Build" src="https://github.com/iairu/richcord/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/iairu/richcord/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/iairu/richcord?include_prereleases&label=release&color=5865F2"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1E1F22">
+  <img alt="Built with .NET 8" src="https://img.shields.io/badge/built%20with-.NET%208%20%C2%B7%20WPF-1E1F22">
+  <a href="https://github.com/iairu/richcord/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/iairu/richcord?style=flat&logo=github&color=1E1F22"></a>
+  <a href="LICENSE"><img alt="Apache-2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-1E1F22"></a>
 </p>
 
 <p align="center">
-  <a href="https://fmhy.net/social-media-tools#client-customization">
-    <img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/available/fmhy/compact.svg" alt="FMHY"/>
-  </a>
-
-<p align="center">
-  <img src="https://img.shields.io/github/v/release/geetcr4ck/geetRPCS?style=flat&label=Version&color=success" alt="Version"/>
-  <img src="https://img.shields.io/github/downloads/geetcr4ck/geetRPCS/total?style=flat&label=Downloads&color=blue" alt="Downloads"/>
-  <img src="https://komarev.com/ghpvc/?username=geetcr4ck&color=blue&style=flat&label=Views" alt="Visitor Count"/>
-  <a href="https://www.producthunt.com/products/geetrpcs?embed=true&utm_source=embed&utm_medium=post_embed">
-    <img src="https://img.shields.io/badge/Product_Hunt-Check_it_out-flat?logo=product-hunt&color=EA532B" alt="Product Hunt"/>
-  </a>
-  <br/>
-  <img src="https://img.shields.io/badge/Discord_RPC-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord"/>
-  <a href="https://github.com/Lachee/discord-rpc-csharp">
-    <img src="https://img.shields.io/badge/using-C%23-00bb88.svg?style=flat&logo=csharp&logoColor=white" alt="using C#"/>
-  </a>
-  <img src="https://img.shields.io/badge/.NET_8.0-512BD4?style=flat&logo=dotnet&logoColor=white" alt=".NET 8"/>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="Windows"/>
-  <img src="https://img.shields.io/github/actions/workflow/status/geetcr4ck/geetRPCS/ci.yml?style=flat&label=CI&color=success" alt="CI"/>
-  <a href="https://zread.ai/geetcr4ck/geetRPCS">
-    <img src="https://img.shields.io/badge/Ask_Zread-_.svg?style=flat&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjEwMVYyLjI0MDFDNS42MDE1NiAxLjg4NjY0IDUuMzE1MDIgMS42MDAxIDQuOTYxNTYgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNC45NjE1NiAxMC4zOTk5SDIuMjQxNTZDMS44ODgxIDEwLjM5OTkgMS42MDE1NiAxMC42ODY0IDEuNjAxNTYgMTEuMDM5OVYxMy43NTk5QzEuNjAxNTYgMTQuMTEzNCAxLjg4ODEgMTQuMzk5OSAyLjI0MTU2IDE0LjM5OTlINC45NjE1NkM1LjMxNTAyIDE0LjM5OTkgNS42MDE1NiAxNC4xMTM0IDUuNjAxNTYgMTMuNzU5OVYxMS4wMzk5QzUuNjAxNTYgMTAuNjg2NCA1LjMxMzUyIDEwLjM5OTkgNC45NjE1NiAxMC4zOTk5WiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMTMuNzU4NCAxLjYwMDFIMTEuMDM4NEMxMC42ODUgMS42MDAxIDEwLjM5ODQgMS44ODY2NCAxMC4zOTg0IDIuMjQwMVY0Ljk2MDFDMTAuMzk4NCA1LjMxMzU2IDEwLjY4NSA1LjYwMDEgMTEuMDM4NCA1LjYwMDFIMTMuNzU4NEMxNC4xMTE5IDUuNjAwMSAxNC4zOTg0IDUuMzEzNTYgMTQuMzk5OSA0Ljk2MDFWMi4yNDAxQzE0LjM5ODQgMS44ODY2NCAxNC4xMTE5IDEuNjAwMSAxMy43NTg0IDEuNjAwMVoiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTQgMTJMMTIgNEw0IDEyWk0iIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTQgMTJMMTIgNCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==&logoColor=ffffff" alt="zread"/>
-  </a>
+  <a href="https://github.com/iairu/richcord/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/iairu/richcord?label=download%20latest%20release&color=23A55A&style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -50,21 +37,16 @@
 
 ---
 
+> ℹ️ Richcord adalah fork dari geetRPCS. Teks di bawah ini berasal dari dokumentasi geetRPCS; untuk instalasi Richcord, unduh `Richcord-<versi>-setup.msi` dari [rilis terbaru](https://github.com/iairu/richcord/releases/latest) dan lihat [README bahasa Inggris](README.md#-quick-start).
+
 ## 🚀 Mulai Cepat
 
-**Instalasi** (buka **PowerShell**):
+1. Unduh **`Richcord-<versi>-setup.msi`** dari [rilis terbaru](https://github.com/iairu/richcord/releases/latest) lalu jalankan. Terpasang untuk akun Windows Anda saja (tanpa hak admin).
+2. **Presence Studio** terbuka saat pertama kali dijalankan: memindai PC Anda dan menampilkan pratinjau Discord untuk setiap aplikasi; klik kartu yang ingin ditampilkan.
 
-```powershell
-irm https://bit.ly/geetrpcs | iex
-```
+Tanpa installer: unduh **`Richcord-v<versi>-portable.zip`**, ekstrak, lalu jalankan `geetRPCS.exe`.
 
-> Installer interaktif menawarkan **Portable** (mandiri) atau **Minimal** (memerlukan .NET 8 Runtime) dan menanyakan apakah akan membuat shortcut Desktop / Start Menu. Jalankan perintah yang sama di lain waktu untuk **memperbarui** — pengaturan dan preferensi shortcut tetap tersimpan.
-
-**Uninstall:**
-
-```powershell
-irm https://bit.ly/geetrpcs-del | iex
-```
+**Uninstall:** Pengaturan Windows → Aplikasi → Aplikasi terpasang → **Richcord** → Uninstall.
 
 > 💡 Setiap dialog, menu tray, editor per-aplikasi, dan **Help & Guide bawaan** (6 topik terlokalisasi) ada di dalam aplikasi — klik kanan ikon tray → **❓ Help & Guide** untuk tur lengkap tanpa membaca dokumentasi.
 
@@ -263,15 +245,9 @@ Saat startup geetRPCS mengecek apakah [`apps.json`](apps.json) Anda sudah kadalu
 </details>
 
 <details>
-<summary><b>Bagaimana cara memperbarui geetRPCS?</b></summary>
+<summary><b>Bagaimana cara memperbarui Richcord?</b></summary>
 
-Jalankan lagi perintah installer — sekaligus berfungsi sebagai updater dan pengaturan Anda tetap tersimpan:
-
-```powershell
-irm https://bit.ly/geetrpcs | iex
-```
-
-Untuk pembaruan otomatis, aktifkan **Auto-Update** dari menu tray (mati secara default). geetRPCS lalu mengecek rilis baru secara berkala (±tiap 6 jam) dan dapat memberi notifikasi, menampilkan dialog, atau memasang senyap sesuai mode yang dipilih.
+Unduh `Richcord-<versi>-setup.msi` terbaru dari [Releases](https://github.com/iairu/richcord/releases/latest) lalu jalankan. Aplikasi yang sedang berjalan ditutup, diperbarui di tempat, dan pengaturan Anda tetap tersimpan.
 
 </details>
 

@@ -80,7 +80,7 @@ namespace geetRPCS.Services
                 throw; // Re-throw to let caller handle if needed
             }
         }
-        /// <summary>True when Windows will actually start airuRPCS at sign-in: the
+        /// <summary>True when Windows will actually start Richcord at sign-in: the
         /// Run entry exists and Settings / Task Manager haven't disabled it.</summary>
         public static bool IsEnabled()
         {

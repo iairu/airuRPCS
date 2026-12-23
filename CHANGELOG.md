@@ -4,6 +4,19 @@ All notable changes to **geetRPCS**, newest first. Entries before v1.3.4 are con
 
 ---
 
+## v1.5.0 — Richcord
+
+airuRPCS is now **Richcord: rich presence for Discord.** New name, logo and look, inspired by Discord's own apps; same app, settings and data underneath.
+
+### Changed 🔄
+
+- `[BRAND]` **Renamed to Richcord** – Every user-visible name (windows, tray, dialogs, all 23 language files, the Discord idle presence "Powered by Richcord", shortcuts, the installer and its Start-menu entry, Task Manager's description via `AssemblyTitle`/`Product`, statistics exports) now says Richcord, with the tagline "Rich presence for Discord." on the About page and installer. Update checks, app-database sync and links point at `iairu/richcord`.
+- `[BRAND]` **New logo and app icon** – A Discord-style indigo tile holding a mini presence card: an avatar with a green status dot and two text lines. `rpicon.ico` (exe, tray, windows) is rebuilt from it at 16–256px; SVG marks and wordmarks are in `assets/brand/`.
+- `[DOCS]` **README rewritten** – New header with the wordmark (dark/light), badges for build, release, platform, .NET, stars and license, a download button, installer-based Quick Start, and an attribution footer. The Indonesian README gets the same header and install steps.
+- `[COMPAT]` **Nothing to migrate** – The program file stays `geetRPCS.exe` and data stays in `%LOCALAPPDATA%\geetRPCS`, so settings, statistics, startup entries and upgrades keep working. Desktop and Start-menu shortcuts made under the old name are still found and replaced by `Richcord` ones.
+
+---
+
 ## v1.4.8 — Presence Studio
 
 Getting good rich presence no longer means scrolling the whole app database and filling in forms. **Manage Apps** now opens the **Presence Studio**: geetRPCS scans the PC, shows each program it found as a live Discord rich-presence preview in a two-column grid, and a click on a card switches that app on or off. A row of quick styles (including a Linus Torvalds meme preset) restyles every preview at once. Editing stays available but is optional. On first launch the studio opens by itself, so setup is: launch → pick a style → Start sharing.

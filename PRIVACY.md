@@ -1,13 +1,15 @@
-# Privacy Policy for geetRPCS
+# Privacy Policy for Richcord
+
+_Richcord is based on geetRPCS. Your data stays in the `%LOCALAPPDATA%\geetRPCS\` folder it always used._
 
 Last Updated: August 15, 2026
 
-geetRPCS ("we", "our", or "the Application") is designed with privacy as a core principle. This Privacy Policy explains what data we collect, how it is used, and your control over it.
+Richcord ("we", "our", or "the Application") is designed with privacy as a core principle. This Privacy Policy explains what data we collect, how it is used, and your control over it.
 
 ## 1. Data Collection & Usage
 
 ### 1.1. Local Processing
-**geetRPCS is a "Local First" application.**
+**Richcord is a "Local First" application.**
 - All processing of your active windows, mouse activity, and configuration happens entirely on your local machine.
 - We do **not** upload your process list, window titles, or mouse statistics to any external server.
 
@@ -54,4 +56,4 @@ We may update this policy as the application evolves. Significant changes will b
 
 ## 5. Contact
 
-If you have questions about this Privacy Policy, please open an issue on our [GitHub Repository](https://github.com/geetcr4ck/geetRPCS).
+If you have questions about this Privacy Policy, please open an issue on our [GitHub Repository](https://github.com/iairu/richcord).

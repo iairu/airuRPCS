@@ -193,7 +193,7 @@ namespace geetRPCS.UI
                 menu.Items.Add(customPresenceItem);
 
                 // Keyboard Shortcuts: change or remove every global shortcut
-                // airuRPCS registers (same immediate modal-open pattern).
+                // Richcord registers (same immediate modal-open pattern).
                 menu.Items.Add(CreateMenuItem(LanguageManager.Current.MenuKeyboardShortcuts ?? "⌨️ Keyboard Shortcuts…",
                     FluentGlyphs.Keyboard, (_, __) => _shell.OpenHotkeyManager()));
                 menu.Items.Add(new ToolStripSeparator());

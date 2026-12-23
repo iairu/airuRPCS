@@ -8,14 +8,15 @@
     <AssemblyName>geetRPCS</AssemblyName>
     <RootNamespace>geetRPCS</RootNamespace>
     <ApplicationIcon>rpicon.ico</ApplicationIcon>
-    <Version>1.4.8</Version>
-    <AssemblyVersion>1.4.8.0</AssemblyVersion>
-    <FileVersion>1.4.8.0</FileVersion>
-    <InformationalVersion>1.4.8</InformationalVersion>
+    <Version>1.5.0</Version>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
+    <FileVersion>1.5.0.0</FileVersion>
+    <InformationalVersion>1.5.0</InformationalVersion>
     <Copyright>© 2026 geetcr4ck</Copyright>
     <Company>geetcr4ck</Company>
-    <Product>airuRPCS</Product>
-    <Description>Customizable Discord Rich Presence Client for Windows</Description>
+    <Product>Richcord</Product>
+    <Description>Richcord - Rich presence for Discord</Description>
+    <AssemblyTitle>Richcord</AssemblyTitle>
 
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

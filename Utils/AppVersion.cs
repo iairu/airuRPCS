@@ -31,6 +31,6 @@ namespace geetRPCS.Utils
         }
 
         // Full display string, e.g. "geetRPCS v1.4.1"
-        public static string DisplayName => $"airuRPCS v{VersionText}";
+        public static string DisplayName => $"Richcord v{VersionText}";
     }
 }

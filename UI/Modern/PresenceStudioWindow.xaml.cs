@@ -79,14 +79,14 @@ namespace geetRPCS.UI.Modern
             DataContext = this;
 
             var L = LanguageManager.Current;
-            Title = L.StudioWindowTitle ?? "airuRPCS — Your Discord presence";
+            Title = L.StudioWindowTitle ?? "Richcord — Your Discord presence";
             HeaderTitle.Text = firstRun
                 ? (L.StudioWelcomeTitle ?? "Welcome! Let's set up your Discord presence")
                 : (L.StudioTitle ?? "Your Discord presence");
             HeaderSubtitle.Text = L.StudioScanningSubtitle ?? "Looking for your programs…";
             RescanButton.Content = L.StudioRescan ?? "↻ Rescan";
             LibraryButton.Content = L.StudioFullLibrary ?? "Full library…";
-            LibraryButton.ToolTip = L.StudioFullLibraryTip ?? "Every app airuRPCS supports, custom apps and advanced options";
+            LibraryButton.ToolTip = L.StudioFullLibraryTip ?? "Every app Richcord supports, custom apps and advanced options";
             LibraryButton.Visibility = host.OpenFullLibrary != null ? Visibility.Visible : Visibility.Collapsed;
             PresetsLabel.Text = L.StudioPresetsLabel ?? "QUICK STYLE — applies to every app";
             SearchPlaceholder.Text = L.StudioSearch ?? "Filter apps…";
@@ -94,7 +94,7 @@ namespace geetRPCS.UI.Modern
             AllOffButton.Content = L.StudioAllOff ?? "Turn all off";
             SupportedHint.Text = L.StudioSupportedHint ?? "Click a card to switch it on or off. That's it — changes apply instantly.";
             SuggestionsHint.Text = L.StudioSuggestionsHint
-                ?? "airuRPCS has no special artwork for these yet, but it can still show them. Click to add.";
+                ?? "Richcord has no special artwork for these yet, but it can still show them. Click to add.";
             ScanTitle.Text = L.StudioScanTitle ?? "Scanning your PC…";
             DoneButton.Content = firstRun ? (L.StudioStart ?? "Start sharing") : (L.StudioDone ?? "Done");
             EditorResetButton.Content = L.ManageResetOverride ?? "Reset to default";
@@ -191,7 +191,7 @@ namespace geetRPCS.UI.Modern
 
             HeaderSubtitle.Text = string.Format(
                 _firstRun
-                    ? (L.StudioWelcomeSubtitle ?? "We found {0} apps on your PC that airuRPCS can show on Discord — they're already on. Pick a style, click any card to switch it off, and you're done.")
+                    ? (L.StudioWelcomeSubtitle ?? "We found {0} apps on your PC that Richcord can show on Discord — they're already on. Pick a style, click any card to switch it off, and you're done.")
                     : (L.StudioSubtitle ?? "{0} supported apps found on this PC. Click a card to switch it on or off."),
                 _supported.Count);
             ApplyFilter();
@@ -337,8 +337,8 @@ namespace geetRPCS.UI.Modern
             var L = LanguageManager.Current;
             string name = _icons.First(c => c.Id == id).Name;
             IconDescription.Text = id == FallbackIcons.DefaultId
-                ? (L.StudioIconDefaultHint ?? "Apps without their own Discord artwork show the airuRPCS logo.")
-                : string.Format(L.StudioIconChosenHint ?? "Apps without their own Discord artwork show “{0}” instead of the airuRPCS logo.", name);
+                ? (L.StudioIconDefaultHint ?? "Apps without their own Discord artwork show the Richcord logo.")
+                : string.Format(L.StudioIconChosenHint ?? "Apps without their own Discord artwork show “{0}” instead of the Richcord logo.", name);
             if (!apply) return;
             _host.SetFallbackIcon(custom ? setting : id);
             foreach (var c in _supported.Concat(_suggestions)) c.RefreshPreview();

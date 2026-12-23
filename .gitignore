@@ -136,6 +136,7 @@ assets/*
 !assets/discord-assets.png
 # Fallback presence icons, served to Discord by URL (see CREDITS.md there)
 !assets/presence-icons/
+!assets/brand/
 
 # Freebuff local workspace
 .freebuff/

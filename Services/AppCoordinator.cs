@@ -738,9 +738,9 @@ namespace geetRPCS.Services
                 Assets = new AssetConfig
                 {
                     LargeImageKey = "geetrpcs-logo",
-                    LargeImageText = $"airuRPCS v{AppVersion.VersionText}",
+                    LargeImageText = $"Richcord v{AppVersion.VersionText}",
                     SmallImageKey = "geetrpcs-small",
-                    SmallImageText = "Powered by airuRPCS"
+                    SmallImageText = "Powered by Richcord"
                 },
                 Buttons = new[]
                 {

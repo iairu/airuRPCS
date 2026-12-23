@@ -4,7 +4,7 @@
  * recording: the next non-modifier key together with the held modifiers
  * becomes the new shortcut. Esc cancels, Backspace/Delete removes. A
  * combination is refused when it would hijack plain typing, duplicates
- * another airuRPCS action, or Windows reports another program owns it.
+ * another Richcord action, or Windows reports another program owns it.
  */
 /*
  * Copyright (c) 2026 geetcr4ck
@@ -129,10 +129,10 @@ namespace geetRPCS.UI.Modern
             _map = _host.Load() ?? new Dictionary<string, string>();
             var L = LanguageManager.Current;
 
-            Title = L.HkWindowTitle ?? "airuRPCS — Keyboard shortcuts";
+            Title = L.HkWindowTitle ?? "Richcord — Keyboard shortcuts";
             HeaderTitle.Text = L.HkTitle ?? "Keyboard shortcuts";
             HeaderSubtitle.Text = L.HkSubtitle
-                ?? "airuRPCS listens for these everywhere in Windows, so other programs can't use the same keys. Click a shortcut to change it, or remove the ones you don't need to free those keys.";
+                ?? "Richcord listens for these everywhere in Windows, so other programs can't use the same keys. Click a shortcut to change it, or remove the ones you don't need to free those keys.";
             PausedNote.Text = L.HkPausedNote
                 ?? "Your shortcuts are switched off while this window is open, and come back when you close it.";
             SoundCheck.Content = L.HkSound ?? "Beep when a shortcut is used";

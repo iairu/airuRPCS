@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the airuRPCS MSI installer (per-user, %LOCALAPPDATA%\\geetRPCS):
+"""Builds the Richcord MSI installer (per-user, %LOCALAPPDATA%\\geetRPCS):
 requires msitools (wixl, msibuild); runs on Linux. Uses wixl for the base package, then
 msibuild to add a full wizard UI (Welcome, License, Install folder + Browse,
 Ready/Install, Progress, Finish, Cancel, Maintenance/Remove, error screens)."""
@@ -16,7 +16,7 @@ _args = _ap.parse_args()
 S = tempfile.mkdtemp(prefix='airurpcs-msi-')   # scratch: .wxs and .idt files
 P = os.path.abspath(_args.publish)
 MSI = os.path.abspath(_args.out)
-NAME = 'airuRPCS'
+NAME = 'Richcord'
 VERSION = _args.version
 LICENSE = _args.license
 ns = uuid.UUID('5d1c0e3e-7a52-4f6e-9a51-1f0c6b8e2a11')
@@ -44,9 +44,9 @@ nl = '\n'
 wxs = f'''<?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*" Name="{NAME}" Language="1033" Version="{VERSION}"
-           Manufacturer="geetcr4ck" UpgradeCode="8E0C1C9A-3F5B-4C51-9C1E-4A7B2D6E9F10">
+           Manufacturer="Richcord" UpgradeCode="8E0C1C9A-3F5B-4C51-9C1E-4A7B2D6E9F10">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
-             Description="{NAME} - Discord Rich Presence (Presence Studio test build)" Comments="Test build"/>
+             Description="{NAME} - Rich presence for Discord" Comments="Based on geetRPCS by geetcr4ck (Apache-2.0)"/>
     <Property Id="ALLUSERS" Value="2"/>
     <Property Id="MSIINSTALLPERUSER" Value="1"/>
     <Property Id="ARPPRODUCTICON" Value="AppIcon"/>
@@ -66,7 +66,7 @@ wxs = f'''<?xml version="1.0" encoding="utf-8"?>
       </Directory>
       <Directory Id="ProgramMenuFolder">
         <Component Id="cShortcut" Guid="{str(uuid.uuid5(ns, 'shortcut')).upper()}">
-          <Shortcut Id="StartMenuShortcut" Name="{NAME}" Description="Discord Rich Presence"
+          <Shortcut Id="StartMenuShortcut" Name="{NAME}" Description="Rich presence for Discord"
                     Target="[INSTALLDIR]geetRPCS.exe" WorkingDirectory="INSTALLDIR" Icon="AppIcon"/>
           <RegistryValue Root="HKCU" Key="Software\\geetRPCS\\Files" Name="shortcut" Type="integer" Value="1" KeyPath="yes"/>
         </Component>
@@ -79,9 +79,9 @@ wxs = f'''<?xml version="1.0" encoding="utf-8"?>
   </Product>
 </Wix>
 '''
-open(f'{S}/airuRPCS.wxs', 'w').write(wxs)
+open(f'{S}/Richcord.wxs', 'w').write(wxs)
 if os.path.exists(MSI): os.remove(MSI)
-subprocess.run(['wixl', '-a', 'x64', f'{S}/airuRPCS.wxs', '-o', MSI], check=True,
+subprocess.run(['wixl', '-a', 'x64', f'{S}/Richcord.wxs', '-o', MSI], check=True,
                stderr=subprocess.DEVNULL)
 
 # ---------------------------------------------------------------- UI tables
@@ -147,7 +147,7 @@ def chrome(d, heading, sub, back=None, nxt=None, nxt_label='&Next >', cancel=Tru
 d = Dlg('WelcomeDlg', TITLE)
 d.add('Big', 'Text', 20, 30, 330, 40, TXT, '', '{\\DlgBig}Welcome to the [ProductName] Setup Wizard')
 d.add('Desc', 'Text', 20, 80, 330, 120, TXT, '',
-      'This wizard installs [ProductName] [ProductVersion], automatic Discord Rich Presence for your apps.'
+      'This wizard installs [ProductName] [ProductVersion]: rich presence for Discord, shown automatically for the apps you use.'
       '\r\n\r\nNo administrator rights are needed: it installs for your Windows account only.'
       '\r\n\r\nClick Next to continue or Cancel to exit Setup.')
 d.add('BottomLine', 'Line', 0, 234, W, 0, 1)
@@ -319,7 +319,7 @@ sql = [
     "INSERT INTO `Property` (`Property`, `Value`) VALUES ('WIXUI_INSTALLDIR', 'INSTALLDIR')",
     "INSERT INTO `Property` (`Property`, `Value`) VALUES ('LAUNCHAPP', '1')",
     f"INSERT INTO `CustomAction` (`Action`, `Type`, `Source`, `Target`) VALUES ('LaunchApp', 210, '{exe_id}', '')",
-    # Close a running airuRPCS before files are replaced/removed, so an upgrade
+    # Close a running Richcord before files are replaced/removed, so an upgrade
     # over an existing install never hits "files in use" (taskkill; errors such
     # as "not running" are ignored: type 50 + 64).
     "INSERT INTO `CustomAction` (`Action`, `Type`, `Source`, `Target`) VALUES ('SetTaskkillPath', 51, 'TASKKILL_EXE', '[SystemFolder]taskkill.exe')",

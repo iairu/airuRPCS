@@ -73,7 +73,7 @@ namespace geetRPCS.Services
         }
 
         /// <summary>Checks whether a combination is free right now by registering
-        /// and immediately releasing it. Call while airuRPCS's own shortcuts are
+        /// and immediately releasing it. Call while Richcord's own shortcuts are
         /// suspended, or they count as "taken".</summary>
         public static bool IsAvailable(HotkeyGesture gesture)
         {

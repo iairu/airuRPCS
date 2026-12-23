@@ -82,7 +82,7 @@ namespace geetRPCS.Services
         NeedsModifier,
         /// <summary>The key itself is a modifier or not supported.</summary>
         UnsupportedKey,
-        /// <summary>Another airuRPCS action already uses it.</summary>
+        /// <summary>Another Richcord action already uses it.</summary>
         Duplicate,
     }
 

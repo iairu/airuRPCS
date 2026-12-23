@@ -37,7 +37,7 @@ namespace geetRPCS.Utils
                 LargeImageKey = FallbackIcons.ResolveLargeKey(app, ov, fallback.LargeImageKey),
                 LargeImageText = app?.LargeText ?? fallback.LargeImageText,
                 SmallImageKey = "geetrpcs-small", // "Patented" key
-                SmallImageText = "airuRPCS"       // "Patented" text
+                SmallImageText = "Richcord"       // "Patented" text
             };
             return assets;
         }

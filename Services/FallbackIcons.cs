@@ -41,11 +41,11 @@ namespace geetRPCS.Services
         /// <summary>Files live in assets/presence-icons, served by jsDelivr pinned to
         /// the commit that added them, so the URLs never change under Discord.</summary>
         private const string Base =
-            "https://cdn.jsdelivr.net/gh/iairu/airuRPCS@0cd806a942f28f8bb8e030e4cdf26cdb206fed26/assets/presence-icons/";
+            "https://cdn.jsdelivr.net/gh/iairu/richcord@0cd806a942f28f8bb8e030e4cdf26cdb206fed26/assets/presence-icons/";
 
         /// <summary>Icons added in a later commit, pinned to that commit.</summary>
         private const string Base2 =
-            "https://cdn.jsdelivr.net/gh/iairu/airuRPCS@25aa5002f51aea2973473626dc96efaa2523f1cc/assets/presence-icons/";
+            "https://cdn.jsdelivr.net/gh/iairu/richcord@25aa5002f51aea2973473626dc96efaa2523f1cc/assets/presence-icons/";
 
         public static readonly IReadOnlyList<FallbackIcon> All = new List<FallbackIcon>
         {

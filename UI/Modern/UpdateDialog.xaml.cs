@@ -109,7 +109,7 @@ namespace geetRPCS.UI.Modern
                 LanguageManager.Current.DialogUpToDateTitle ?? "You're Up to Date!",
                 LanguageManager.Current.UpdateDialogCurrentVersion ?? "📦 Current Version:",
                 $"v{Utils.AppVersion.VersionText}",
-                LanguageManager.Current.UpdateDialogUpToDateMessage ?? "You have the latest version of airuRPCS installed.\nEnjoy your productivity! 🚀",
+                LanguageManager.Current.UpdateDialogUpToDateMessage ?? "You have the latest version of Richcord installed.\nEnjoy your productivity! 🚀",
                 "SystemFillColorSuccessBrush",
                 LanguageManager.Current.UpdateBtnAwesome ?? "👍 Awesome!",
                 showClose: false);
@@ -141,7 +141,7 @@ namespace geetRPCS.UI.Modern
         private void ConfigureEnhanced(UpdateChecker.GitHubRelease release)
         {
             _release = release;
-            _downloadUrl = release.HtmlUrl ?? "https://github.com/iairu/airuRPCS/releases";
+            _downloadUrl = release.HtmlUrl ?? "https://github.com/iairu/richcord/releases";
             string latestVersion = release.TagName?.TrimStart('v')
                 ?? LanguageManager.Current.UpdateVersionUnknown;
 

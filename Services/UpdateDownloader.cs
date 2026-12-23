@@ -168,7 +168,7 @@ namespace geetRPCS.Services
                 string contentPath = FindContentFolder(extractPath);
                 
                 Log($"Update prepared successfully at: {contentPath}", "INFO");
-                OnStatusChanged?.Invoke(LanguageManager.Current.UpdateReadyRestart ?? "Update ready! airuRPCS will restart.");
+                OnStatusChanged?.Invoke(LanguageManager.Current.UpdateReadyRestart ?? "Update ready! Richcord will restart.");
                 
                 return contentPath;
             }

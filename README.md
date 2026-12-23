@@ -1,42 +1,29 @@
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/Language-English-blue?style=flat" alt="English"/></a>
-  <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-red?style=flat" alt="Indonesia"/></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Language-English-5865F2?style=flat" alt="English"/></a>
+  <a href="README.id.md"><img src="https://img.shields.io/badge/Bahasa-Indonesia-1E1F22?style=flat" alt="Indonesia"/></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/geetrpcs-banner.webp" width="100%" alt="geetRPCS Banner"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/richcord-wordmark-dark.svg">
+    <img src="assets/brand/richcord-wordmark-light.svg" width="380" alt="Richcord">
+  </picture>
 </p>
 
-<h1 align="center">geetRPCS</h1>
+<p align="center"><b>Rich presence for Discord.</b><br/>
+<sub>Richcord scans your PC, previews every app as a Discord profile card and puts the ones you pick on your status, with no setup to speak of.</sub></p>
 
 <p align="center">
-  <b>Automatic Discord Rich Presence for your favorite apps!</b><br/>
-  <sub>Display your activity on Discord in real-time, hassle-free 🚀</sub>
+  <a href="https://github.com/iairu/richcord/actions/workflows/ci.yml"><img alt="Build" src="https://github.com/iairu/richcord/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/iairu/richcord/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/iairu/richcord?include_prereleases&label=release&color=5865F2"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1E1F22">
+  <img alt="Built with .NET 8" src="https://img.shields.io/badge/built%20with-.NET%208%20%C2%B7%20WPF-1E1F22">
+  <a href="https://github.com/iairu/richcord/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/iairu/richcord?style=flat&logo=github&color=1E1F22"></a>
+  <a href="LICENSE"><img alt="Apache-2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-1E1F22"></a>
 </p>
 
 <p align="center">
-  <a href="https://fmhy.net/social-media-tools#client-customization">
-    <img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/available/fmhy/compact.svg" alt="FMHY"/>
-  </a>
-
-<p align="center">
-  <img src="https://img.shields.io/github/v/release/geetcr4ck/geetRPCS?style=flat&label=Version&color=success" alt="Version"/>
-  <img src="https://img.shields.io/github/downloads/geetcr4ck/geetRPCS/total?style=flat&label=Downloads&color=blue" alt="Downloads"/>
-  <img src="https://komarev.com/ghpvc/?username=geetcr4ck&color=blue&style=flat&label=Views" alt="Visitor Count"/>
-  <a href="https://www.producthunt.com/products/geetrpcs?embed=true&utm_source=embed&utm_medium=post_embed">
-    <img src="https://img.shields.io/badge/Product_Hunt-Check_it_out-flat?logo=product-hunt&color=EA532B" alt="Product Hunt"/>
-  </a>
-  <br/>
-  <img src="https://img.shields.io/badge/Discord_RPC-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord"/>
-  <a href="https://github.com/Lachee/discord-rpc-csharp">
-    <img src="https://img.shields.io/badge/using-C%23-00bb88.svg?style=flat&logo=csharp&logoColor=white" alt="using C#"/>
-  </a>
-  <img src="https://img.shields.io/badge/.NET_8.0-512BD4?style=flat&logo=dotnet&logoColor=white" alt=".NET 8"/>
-  <img src="https://img.shields.io/badge/Windows-0078D6?style=flat&logo=windows&logoColor=white" alt="Windows"/>
-  <img src="https://img.shields.io/github/actions/workflow/status/geetcr4ck/geetRPCS/ci.yml?style=flat&label=CI&color=success" alt="CI"/>
-  <a href="https://zread.ai/geetcr4ck/geetRPCS">
-    <img src="https://img.shields.io/badge/Ask_Zread-_.svg?style=flat&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjEwMVYyLjI0MDFDNS42MDE1NiAxLjg4NjY0IDUuMzE1MDIgMS42MDAxIDQuOTYxNTYgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNC45NjE1NiAxMC4zOTk5SDIuMjQxNTZDMS44ODgxIDEwLjM5OTkgMS42MDE1NiAxMC42ODY0IDEuNjAxNTYgMTEuMDM5OVYxMy43NTk5QzEuNjAxNTYgMTQuMTEzNCAxLjg4ODEgMTQuMzk5OSAyLjI0MTU2IDE0LjM5OTlINC45NjE1NkM1LjMxNTAyIDE0LjM5OTkgNS42MDE1NiAxNC4xMTM0IDUuNjAxNTYgMTMuNzU5OVYxMS4wMzk5QzUuNjAxNTYgMTAuNjg2NCA1LjMxMzUyIDEwLjM5OTkgNC45NjE1NiAxMC4zOTk5WiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMTMuNzU4NCAxLjYwMDFIMTEuMDM4NEMxMC42ODUgMS42MDAxIDEwLjM5ODQgMS44ODY2NCAxMC4zOTg0IDIuMjQwMVY0Ljk2MDFDMTAuMzk4NCA1LjMxMzU2IDEwLjY4NSA1LjYwMDEgMTEuMDM4NCA1LjYwMDFIMTMuNzU4NEMxNC4xMTE5IDUuNjAwMSAxNC4zOTg0IDUuMzEzNTYgMTQuMzk5OSA0Ljk2MDFWMi4yNDAxQzE0LjM5ODQgMS44ODY2NCAxNC4xMTE5IDEuNjAwMSAxMy43NTg0IDEuNjAwMVoiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTQgMTJMMTIgNEw0IDEyWk0iIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTQgMTJMMTIgNCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==&logoColor=ffffff" alt="zread"/>
-  </a>
+  <a href="https://github.com/iairu/richcord/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/iairu/richcord?label=download%20latest%20release&color=23A55A&style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -52,42 +39,31 @@
 
 ## 🚀 Quick Start
 
-**Install** (open **PowerShell**):
+1. Download **`Richcord-<version>-setup.msi`** from the [latest release](https://github.com/iairu/richcord/releases/latest) and run it. It installs for your Windows account only (no admin prompt) and can launch Richcord when it finishes.
+2. The **Presence Studio** opens on first launch: it scans your PC, shows a Discord-style preview for each app it finds, and you click the cards you want on your profile.
+3. That's it. Richcord lives in the tray; right-click it for every option, including **❓ Help & Guide**.
 
-```powershell
-irm https://bit.ly/geetrpcs | iex
-```
+Prefer no installer? Grab **`Richcord-v<version>-portable.zip`**, unzip anywhere and run `geetRPCS.exe`. Every release also lists SHA-256 checksums.
 
-> The interactive installer offers **Portable** (standalone) or **Minimal** (requires .NET 8 Runtime) and asks whether to create Desktop / Start Menu shortcuts. Run the same command later to **update** — settings and shortcut preferences are preserved.
+**Uninstall:** Windows Settings → Apps → Installed apps → **Richcord** → Uninstall.
 
-**Uninstall:**
-
-```powershell
-irm https://bit.ly/geetrpcs-del | iex
-```
-
-> 💡 Every dialog, the tray menu, the per-app editor, and the **built-in Help & Guide** (6 localized topics) are inside the app — right-click the tray icon → **❓ Help & Guide** for the full tour without reading docs.
+> 💡 Coming from geetRPCS or an airuRPCS test build? Richcord keeps using `%LOCALAPPDATA%\geetRPCS`, so your settings and statistics carry over. airuRPCS installs are upgraded in place by the new installer.
 
 <details>
 <summary><b>🛠️ For Developers: Build from Source</b></summary>
 
-Requires the **[.NET 8.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)** on Windows.
+Requires the **[.NET 8.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)**. The app runs on Windows; it also builds on Linux with `-p:EnableWindowsTargeting=true`.
 
 ```powershell
-git clone https://github.com/geetcr4ck/geetRPCS.git
-cd geetRPCS
+git clone https://github.com/iairu/richcord.git
+cd richcord
 
-# Portable (recommended): single self-contained EXE
-dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true --output publish/portable
+# Portable: single self-contained EXE
+dotnet publish geetRPCS.csproj -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true --output publish/portable
 
-# Minimal: small build, needs .NET 8 Runtime on the target machine
-dotnet publish -c Release -r win-x64 -p:PublishSingleFile=false -p:SelfContained=false --output publish/minimal
-
-# Run the test suite (apps.json integrity + language parity)
+# Run the test suite (Windows)
 dotnet run --project Tests
 ```
-
-Output lands in `publish/portable/` or `publish/minimal/`.
 
 **Releasing:** bump `<Version>` in `geetRPCS.csproj` and push to `main`. Once CI passes, `.github/workflows/release.yml` builds the installer (`installer/build_msi.py`, needs the `msitools` and `wixl` packages), a portable zip and checksums, and publishes the GitHub release `v<version>`. Pushes that keep the version publish nothing. Optional hand-written notes go in `.github/release-notes/v<version>.md`; otherwise the version's CHANGELOG section is used.
 
@@ -112,7 +88,7 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 - 🪟 **Live Discord previews in a two-column grid** — click any card to switch that app on or off; changes apply instantly
 - 🎛️ **Quick styles** for every app at once: ✨ Witty · 🎯 Focused · 🪶 Minimal · 🔥 Locked in · 🕶️ Incognito · 🐧 **Linus** (rotating Linus Torvalds quotes via `{linus_text}` — *talk is cheap, show me the code*)
 - 🖼️ **Fun icon for apps without artwork** — swap the generic logo for Linus (Torvalds or LTT), Tux, 🗿, 🤓, 🔥, 💀, 🧠, ☕, 🦆, 🐸 or any image URL
-- ✎ Editing a presence is optional — the editor slides in beside the grid; programs geetRPCS doesn't know yet are offered as one-click suggestions
+- ✎ Editing a presence is optional — the editor slides in beside the grid; programs Richcord doesn't know yet are offered as one-click suggestions
 - Opens automatically on first launch; afterwards via tray → **Manage Apps**
 
 **Control**
@@ -131,12 +107,13 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 
 **Internals**
 
-- 🔇 Silent auto-update (configurable cadence, default off) + auto apps-DB sync
+- 🔇 Optional auto-update from Richcord releases (default off) + automatic app-database sync
 - 🔁 Network retry, shared `HttpClient`, true hot reload of `config.json` / `apps.json`
+- 📡 Telemetry is **off by default**; see [PRIVACY.md](PRIVACY.md) for exactly what it would send
 - 🪵 Centralized logging to `%LOCALAPPDATA%\geetRPCS\geetRPCS.log` (tray → **Open Log File**): records why each run ended, crashes with full details, Windows crash entries after an unexpected stop, and a health line (memory, GDI/USER handles) every 30 minutes
 - 🧹 Event-driven memory trims (no scheduled 30-min cycle), FIFO 16-entry preview image cache
 
-> 🆕 **What changed in v1.4.2** — every window and dialog moved to Fluent WPF, browser private/incognito windows are detected automatically, custom Rich Presence is editable from the tray, and idle CPU/RAM dropped (working set 78.4 → 69.3 MB, idle CPU 3.83% → 3.29%).
+> 🆕 **New in Richcord** — the Presence Studio (PC scan + click-to-toggle preview grid), quick styles including 🐧 Linus, fun fallback icons, a keyboard-shortcut manager, tray toggles that show On/Off, crash-proof error handling with exit-reason logging, and telemetry off by default. Full list in the [changelog](CHANGELOG.md).
 
 ---
 
@@ -183,7 +160,7 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 | `Ctrl + Alt + S` | 📊 Show Today's Stats |
 | *(not set)* | 🛠️ Open Presence Studio |
 
-These are the defaults. Tray → **⌨️ Keyboard Shortcuts…** lists every system-wide shortcut airuRPCS takes: click one to record a new combination (Ctrl, Alt or Win required), ✕ to remove it so the keys are free for other programs, ↺ to restore its default. Combinations already owned by another program are refused, and the tray menu shows the current shortcut next to each action. Saved as `hotkeys` in `settings.json`.
+These are the defaults. Tray → **⌨️ Keyboard Shortcuts…** lists every system-wide shortcut Richcord takes: click one to record a new combination (Ctrl, Alt or Win required), ✕ to remove it so the keys are free for other programs, ↺ to restore its default. Combinations already owned by another program are refused, and the tray menu shows the current shortcut next to each action. Saved as `hotkeys` in `settings.json`.
 
 ### 🖱️ System Tray Menu
 
@@ -207,14 +184,14 @@ Right-click the tray icon:
 <p align="center">
   <table>
     <tr>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-1.png" width="100%"/></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-2.png" width="100%"/></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-3.png" width="100%"/></td>
+      <td><img src="assets/screenshot-1.png" width="100%"/></td>
+      <td><img src="assets/screenshot-2.png" width="100%"/></td>
+      <td><img src="assets/screenshot-3.png" width="100%"/></td>
     </tr>
     <tr>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-6.png" width="100%"/></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-4.png" width="100%"/></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-5.png" width="100%"/></td>
+      <td><img src="assets/screenshot-6.png" width="100%"/></td>
+      <td><img src="assets/screenshot-4.png" width="100%"/></td>
+      <td><img src="assets/screenshot-5.png" width="100%"/></td>
     </tr>
   </table>
 </p>
@@ -225,7 +202,7 @@ Right-click the tray icon:
 
 > 💡 **Prefer the GUI** — the **Custom Rich Presence** and **Manage Apps** tray dialogs cover everything below. The JSON files remain fully supported for power users.
 
-Out of the box geetRPCS works without any config file. Edit [`config.json`](config.json) (auto-created via Quick Actions → **Edit config.json**) only if you want your own Discord Application ID, custom presence text, or custom buttons.
+Out of the box Richcord works without any config file. Edit [`config.json`](config.json) (auto-created via Quick Actions → **Edit config.json**) only if you want your own Discord Application ID, custom presence text, or custom buttons.
 
 ```json
 {
@@ -238,12 +215,12 @@ Out of the box geetRPCS works without any config file. Edit [`config.json`](conf
     "showTimestamps": true,
     "Assets": {
       "LargeImageKey": "geetrpcs-logo",
-      "LargeImageText": "geetRPCS v1.4.2",
+      "LargeImageText": "Richcord v1.5.0",
       "SmallImageKey": "verified",
-      "SmallImageText": "Powered by geetRPCS"
+      "SmallImageText": "Powered by Richcord"
     },
     "Buttons": [
-      { "Label": "GitHub", "Url": "https://github.com/geetcr4ck/geetRPCS" }
+      { "Label": "GitHub", "Url": "https://github.com/iairu/richcord" }
     ]
   }
 }
@@ -264,7 +241,7 @@ Out of the box geetRPCS works without any config file. Edit [`config.json`](conf
 
 1. Use **Discord Desktop** (not the web app).
 2. Discord → Settings → Activity Privacy → enable **Display current activity as a status message**.
-3. Restart Discord and geetRPCS.
+3. Restart Discord and Richcord.
 4. Make sure you are not in **Pause** mode.
 
 </details>
@@ -272,20 +249,16 @@ Out of the box geetRPCS works without any config file. Edit [`config.json`](conf
 <details>
 <summary><b>How does the Automatic Apps Database Update work?</b></summary>
 
-On startup geetRPCS checks if your `apps.json` is outdated. If a newer version is published, a one-click prompt offers to update it. Your custom apps are stored in `settings.json`, so app-database updates never remove them.
+On startup Richcord checks if your `apps.json` is outdated. If a newer version is published, a one-click prompt offers to update it. Your custom apps are stored in `settings.json`, so app-database updates never remove them.
 
 </details>
 
 <details>
-<summary><b>How do I update geetRPCS?</b></summary>
+<summary><b>How do I update Richcord?</b></summary>
 
-Run the installer command again — it doubles as the updater and preserves your settings:
+Download the newest `Richcord-<version>-setup.msi` from [Releases](https://github.com/iairu/richcord/releases/latest) and run it. It closes the running app, upgrades it in place and keeps your settings, statistics and startup choice.
 
-```powershell
-irm https://bit.ly/geetrpcs | iex
-```
-
-For automatic updates, enable **Auto-Update** from the tray menu (off by default). geetRPCS then checks for new releases periodically (~every 6 hours) and can notify you, show a dialog, or install silently depending on the selected mode.
+**Auto-Update** in the tray (off by default) checks Richcord's releases every ~6 hours and can notify you or show a dialog. Installing from inside the app needs the portable build's updater; with the installer, just run the new MSI.
 
 </details>
 
@@ -299,7 +272,7 @@ For automatic updates, enable **Auto-Update** from the tray menu (off by default
 ├── statistics.json    # usage statistics
 └── geetRPCS.log       # log file
 
-📁 Install folder (next to geetRPCS.exe)
+📁 Install folder (the same %LOCALAPPDATA%\geetRPCS, next to geetRPCS.exe)
 ├── apps.json          # application database
 ├── witty.json         # witty texts
 └── Languages/         # translation files
@@ -311,32 +284,39 @@ For automatic updates, enable **Auto-Update** from the tray menu (off by default
 
 ## 🛡️ Security
 
-**100% open source (Apache 2.0)** — inspect every line in this repository.
+**100% open source (Apache 2.0)**: inspect every line in this repository.
 
-Some antivirus products may flag the EXE as a false positive because geetRPCS uses low-level Windows APIs by design:
+Some antivirus products may flag the EXE as a false positive because Richcord uses low-level Windows APIs by design:
 
-- **Global hotkey hook** (`RegisterHotKey`) — for the 5 system-wide shortcuts
-- **Mouse hook** (`SetWindowsHookEx`) — for the Mouse Energy Detector (fully uninstalled when the feature is off)
-- **Foreground-window event hook** — for accurate per-app detection
-- **Discord IPC socket** — for Rich Presence updates
-- **Auto-start registry key** — opt-in, managed from the tray menu
-- **GDI+ tray icon rendering** — for the rotation animation
+- **Global hotkeys** (`RegisterHotKey`) for the system-wide shortcuts you keep
+- **Mouse hook** (`SetWindowsHookEx`) for the Mouse Energy Detector (fully uninstalled when the feature is off)
+- **Foreground-window event hook** for accurate per-app detection
+- **Discord IPC socket** for Rich Presence updates
+- **Auto-start registry key**, opt-in from the tray menu
 
-Verify the binary on [VirusTotal](https://www.virustotal.com) or whitelist it in your security software.
+Verify the binary on [VirusTotal](https://www.virustotal.com) or against the release's `checksums-v<version>.txt`.
+
+---
+
+## 🎨 Brand
+
+Logo files, colours and usage rules are in [`assets/brand/`](assets/brand/README.md). Richcord's look borrows the feel of Discord's own apps (dark surfaces, one bright indigo, round shapes, presence-dot colours) with its own name and mark.
 
 ---
 
 ## 📞 Links
 
 <p align="center">
-  <a href="https://github.com/geetcr4ck/geetRPCS/issues">🐛 Report Bug</a> •
-  <a href="https://github.com/geetcr4ck/geetRPCS/discussions">💬 Discussions</a> •
-  <a href="https://github.com/geetcr4ck/geetRPCS/releases">📦 Releases</a>
+  <a href="https://github.com/iairu/richcord/issues">🐛 Report a bug</a> •
+  <a href="https://github.com/iairu/richcord/releases">📦 Releases</a> •
+  <a href="CHANGELOG.md">📝 Changelog</a> •
+  <a href="PRIVACY.md">🔒 Privacy</a>
 </p>
 
 ---
 
 <p align="center">
-  <sub>Made with ❤️ by <a href="https://github.com/geetcr4ck">geetcr4ck</a></sub><br/>
-  <sub>geetRPCS v1.4.2 • Apache 2.0 License • 2026</sub>
+  <img src="assets/brand/richcord-mark.svg" width="40" alt=""/><br/>
+  <sub><b>Richcord</b> · Rich presence for Discord · Apache 2.0</sub><br/>
+  <sub>Based on <a href="https://github.com/geetcr4ck/geetRPCS">geetRPCS</a> by <a href="https://github.com/geetcr4ck">geetcr4ck</a>. Not affiliated with or endorsed by Discord Inc.</sub>
 </p>

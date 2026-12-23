@@ -175,7 +175,7 @@ namespace geetRPCS.Services
         {
             try
             {
-                string fileName = $"geetRPCS_Statistics_{DateTime.Now:yyyyMMdd_HHmmss}.{extension}";
+                string fileName = $"Richcord_Statistics_{DateTime.Now:yyyyMMdd_HHmmss}.{extension}";
                 string filePath = Path.Combine(AppFolder, fileName);
                 await _fileLock.WaitAsync().ConfigureAwait(false);
                 try

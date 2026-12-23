@@ -202,7 +202,7 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             if (!SettingsService.Instance.SetupCompleted && !SelfTestManageApps && !SelfTestIdle)
                 _threadMarshaller.BeginInvoke(new Action(() => OpenPresenceStudio(firstRun: true)));
 
-            Log("geetRPCS initialized successfully!");
+            Log("Richcord initialized successfully!");
             // Off the UI thread: TrimMemory now runs a blocking Gen2 collection
             // (all call sites are background), and the startup path must not
             // pay that on the UI thread.
@@ -879,7 +879,7 @@ class Program : ApplicationContext, IAppHost, ITrayShell
     {
         try
         {
-            Log("geetRPCS shutting down...");
+            Log("Richcord shutting down...");
             if (_openCount > 0)
                 LogService.Log(
                     $"ManageApps open summary: {_openCount} opens, avg {_openTotalMs / _openCount}ms, max {_openMaxMs}ms",
