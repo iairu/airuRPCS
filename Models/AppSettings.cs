@@ -30,8 +30,15 @@ namespace geetRPCS.Models
         public bool TrayAnimationEnabled { get; set; } = true;
         [JsonPropertyName("themeMode")]
         public string ThemeMode { get; set; } = "System"; // System, Dark, Light
+        /// <summary>Usage telemetry (sends the Discord username and user ID).
+        /// Off unless the user turns it on in the tray.</summary>
         [JsonPropertyName("telemetryEnabled")]
-        public bool TelemetryEnabled { get; set; } = true;
+        public bool TelemetryEnabled { get; set; } = false;
+        /// <summary>True once the user toggled telemetry themselves. Older
+        /// versions saved "on" as a default, not a choice; see
+        /// SettingsService.ApplyTelemetryDefault.</summary>
+        [JsonPropertyName("telemetryChoiceMade")]
+        public bool TelemetryChoiceMade { get; set; } = false;
         [JsonPropertyName("updateNotificationMode")]
         public string UpdateNotificationMode { get; set; } = "Notification"; // Notification, Dialog, Silent
         [JsonPropertyName("appOverrides")]

@@ -135,6 +135,19 @@ namespace geetRPCS.Services
             get { lock (_lock) { return _settings.ShortcutPreferences; } }
             set { lock (_lock) { _settings.ShortcutPreferences = value; } }
         }
+        /// <summary>Telemetry is opt-in: a saved "on" that the user never chose
+        /// (the old default) is switched off. An explicit choice is kept.</summary>
+        internal static void ApplyTelemetryDefault(AppSettings settings)
+        {
+            if (settings != null && !settings.TelemetryChoiceMade) settings.TelemetryEnabled = false;
+        }
+
+        public bool TelemetryChoiceMade
+        {
+            get { lock (_lock) { return _settings.TelemetryChoiceMade; } }
+            set { lock (_lock) { _settings.TelemetryChoiceMade = value; } }
+        }
+
         private static void Load()
         {
             try
@@ -143,6 +156,7 @@ namespace geetRPCS.Services
                 {
                     string json = File.ReadAllText(SettingsPath);
                     _settings = JsonSerializer.Deserialize(json, Utils.JsonContext.Default.AppSettings) ?? new AppSettings();
+                    ApplyTelemetryDefault(_settings);
                 }
                 else
                 {

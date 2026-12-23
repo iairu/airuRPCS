@@ -126,9 +126,17 @@ namespace Tests
             Check("whitespace-padded short id still rejected", !AppCoordinator.IsValidApplicationId(" 1234567890123456 "));
 
             Console.WriteLine("Telemetry default:");
-            // First run creates new AppSettings() with no saved file; the property
-            // initializer must keep telemetry ON by default (PRIVACY.md: "default: On").
-            Check("telemetry ON by default (new AppSettings)", new AppSettings().TelemetryEnabled);
+            // Telemetry is opt-in (PRIVACY.md: "off by default"): a new install and
+            // an old install that never chose must both start with it off.
+            Check("telemetry OFF by default (new AppSettings)", !new AppSettings().TelemetryEnabled);
+            {
+                var legacy = new AppSettings { TelemetryEnabled = true }; // old default, never chosen
+                SettingsService.ApplyTelemetryDefault(legacy);
+                Check("old default-on telemetry is switched off", !legacy.TelemetryEnabled);
+                var optedIn = new AppSettings { TelemetryEnabled = true, TelemetryChoiceMade = true };
+                SettingsService.ApplyTelemetryDefault(optedIn);
+                Check("an explicit opt-in is kept", optedIn.TelemetryEnabled);
+            }
             Check("theme mode defaults to System (new AppSettings)", new AppSettings().ThemeMode == "System");
 
             Console.WriteLine("Private browsing detection:");

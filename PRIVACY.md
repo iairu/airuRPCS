@@ -16,16 +16,19 @@ The Application connects to the local Discord client via Discord's RPC (Remote P
 - **Shared Data:** The Application sends the name of the active supported application, its state (e.g., "Editing file.cs"), and timestamps to your local Discord client.
 - **Privacy Control:** This data is only visible on your Discord profile based on your Discord privacy settings ("Activity Privacy").
 
-### 1.3. Telemetry (Optional)
-If enabled (default: On), the Application collects anonymous usage data to help identify popular features and improve stability.
-- **What is collected:**
-  - Application launch count.
-  - Basic error logs (if crashes occur).
-- **What is NOT collected:**
-  - Personally Identifiable Information (PII).
-  - IP addresses.
-  - File paths or window titles.
-- **How to Opt-Out:** You can disable this at any time via the System Tray Menu → **"📡 Telemetry"** (uncheck it).
+### 1.3. Telemetry (Optional, off by default)
+Telemetry is **off** unless you turn it on (System Tray Menu → **"Send Usage Data: Off"**). Installs from older versions, where it was on by default, are switched off once; if you turn it on yourself, that choice is kept.
+
+When it is on, the Application posts a message to the developer's Discord webhook each time it connects to Discord (including when it switches to an app's own Discord application) and when it shuts down.
+- **What is sent:**
+  - Your Discord username and Discord user ID.
+  - Application version and UI language.
+  - Launch count and whether this is the first launch.
+  - At shutdown: session duration and the number of apps tracked.
+- **What is NOT sent:**
+  - Window titles, file paths or the names of the programs you use.
+  - Your IP address is not included in the message (the webhook service, Discord, sees the connection as with any web request).
+- **How to opt out:** Turn it off at any time via the System Tray Menu → **"Send Usage Data: On"** (click to switch it off).
 
 ### 1.4. Mouse Energy Detector
 This feature analyzes mouse movement speed and click frequency locally to determine an "Energy Level" (e.g., 'Focused', 'Relaxing').

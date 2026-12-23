@@ -160,6 +160,7 @@ namespace geetRPCS.Services
         public static async Task SetEnabledAsync(bool enabled)
         {
             SettingsService.Instance.TelemetryEnabled = enabled;
+            SettingsService.Instance.TelemetryChoiceMade = true;
             await SettingsService.SaveAsync().ConfigureAwait(false);
             Log($"Telemetry enabled: {enabled}", "INFO");
         }
