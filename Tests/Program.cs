@@ -1567,6 +1567,18 @@ namespace Tests
                         stats.Called.Contains("today") && stats.Called.Contains("week")
                         && stats.Called.Contains("month") && stats.Called.Contains("alltime"));
 
+                    // Toggle labels carry their state ("Private mode: Off").
+                    string onWord = ": " + (LanguageManager.Current.MenuStateOn ?? "On");
+                    string offWord = ": " + (LanguageManager.Current.MenuStateOff ?? "Off");
+                    Check("private-mode label shows Off before toggling",
+                        controller.PrivateModeItem.Text == TrayMenuController.GetToggleMenuText(LanguageManager.Current.MenuPrivateMode, false));
+                    Check("every settings toggle shows On or Off",
+                        new[] { controller.PrivateModeItem, controller.MouseEnergyItem, controller.TrayAnimationItem }
+                            .Concat(menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>()
+                                .Where(i => (i.Tag as string) == FluentGlyphs.Send || (i.Tag as string) == FluentGlyphs.UpdateRestore
+                                            || (i.Tag as string) == FluentGlyphs.Flag))
+                            .All(i => i.Text.EndsWith(onWord) || i.Text.EndsWith(offWord)));
+
                     // Private Mode: click forwards + ON state swaps to accent.
                     controller.PrivateModeItem.PerformClick();
                     Check("private-mode click forwards to coordinator", coord.Called.Contains("TogglePrivateMode"));
@@ -1579,6 +1591,7 @@ namespace Tests
                         Check("private-mode ON icon is accent after click",
                             Math.Abs(px.R - acc.R) <= 12 && Math.Abs(px.G - acc.G) <= 12 && Math.Abs(px.B - acc.B) <= 12);
                     }
+                    Check("private-mode label switches to On", controller.PrivateModeItem.Text.EndsWith(onWord));
 
                     // Tray Animation toggle forwards the new state.
                     controller.TrayAnimationItem.PerformClick();

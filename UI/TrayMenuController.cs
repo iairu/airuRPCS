@@ -71,12 +71,14 @@ namespace geetRPCS.UI
                 menu.Items.Add(PauseItem);
 
                 PrivateModeItem = CreateMenuItem(LanguageManager.Current.MenuPrivateMode, FluentGlyphs.Lock, isChecked: _coordinator.PrivateMode);
+                ShowStateInLabel(PrivateModeItem, LanguageManager.Current.MenuPrivateMode, _coordinator.PrivateMode);
                 PrivateModeItem.Click += (_, __) => _coordinator.TogglePrivateMode();
                 SetShortcutHint(PrivateModeItem, HotkeyCatalog.Private, hotkeys);
                 menu.Items.Add(PrivateModeItem);
 
                 MouseEnergyItem = CreateMenuItem(LanguageManager.Current.MenuMouseEnergy, FluentGlyphs.Mouse,
                     isChecked: SettingsService.Instance.MouseEnergyEnabled);
+                ShowStateInLabel(MouseEnergyItem, LanguageManager.Current.MenuMouseEnergy, SettingsService.Instance.MouseEnergyEnabled);
                 MouseEnergyItem.Click += async (_, __) =>
                 {
                     bool newState = !SettingsService.Instance.MouseEnergyEnabled;
@@ -87,6 +89,7 @@ namespace geetRPCS.UI
 
                 TrayAnimationItem = CreateMenuItem(LanguageManager.Current.MenuTrayAnimation, FluentGlyphs.Palette,
                     isChecked: SettingsService.Instance.TrayAnimationEnabled);
+                ShowStateInLabel(TrayAnimationItem, LanguageManager.Current.MenuTrayAnimation, SettingsService.Instance.TrayAnimationEnabled);
                 TrayAnimationItem.Click += async (_, __) =>
                 {
                     bool newState = !SettingsService.Instance.TrayAnimationEnabled;
@@ -120,6 +123,7 @@ namespace geetRPCS.UI
 
                 var telemetryItem = CreateMenuItem(LanguageManager.Current.MenuTelemetry, FluentGlyphs.Send,
                     isChecked: TelemetryService.IsEnabled());
+                ShowStateInLabel(telemetryItem, LanguageManager.Current.MenuTelemetry, TelemetryService.IsEnabled());
                 telemetryItem.Click += async (s, args) =>
                 {
                     bool newState = !TelemetryService.IsEnabled();
@@ -131,6 +135,7 @@ namespace geetRPCS.UI
                 // Auto-Update toggle
                 var autoUpdateItem = CreateMenuItem(LanguageManager.Current.MenuAutoUpdate ?? "🔄 Auto-Update", FluentGlyphs.UpdateRestore,
                     isChecked: SettingsService.Instance.AutoUpdateEnabled);
+                ShowStateInLabel(autoUpdateItem, LanguageManager.Current.MenuAutoUpdate ?? "🔄 Auto-Update", SettingsService.Instance.AutoUpdateEnabled);
                 autoUpdateItem.Click += async (s, args) =>
                 {
                     bool newState = !SettingsService.Instance.AutoUpdateEnabled;
@@ -220,7 +225,7 @@ namespace geetRPCS.UI
                 bool startupOn = StartupTask.IsEnabled();
                 var startupItem = CreateMenuItem(LanguageManager.Current.MenuStartup, FluentGlyphs.Flag,
                     isChecked: startupOn);
-                startupItem.Text = GetStartupMenuText(startupOn);
+                ShowStateInLabel(startupItem, LanguageManager.Current.MenuStartup ?? "🚀 Run on Windows startup", startupOn);
                 startupItem.Click += (_, __) =>
                 {
                     try
@@ -283,12 +288,30 @@ namespace geetRPCS.UI
             LogService.Log($"Theme mode set to {mode}", "INFO", "TrayMenu");
         }
 
-        /// <summary>Menu text for the startup item with its state, e.g. "Run on Windows startup: On".</summary>
-        internal static string GetStartupMenuText(bool on)
+        // On/off settings toggles whose label carries the current state
+        // ("Private mode: On"), so it is clear what a click will change.
+        // SetToggleState refreshes the suffix, so every existing update path
+        // (clicks, hotkeys, RefreshToggleStates) keeps the label in sync.
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ToolStripMenuItem, string> _stateLabels =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<ToolStripMenuItem, string>();
+
+        /// <summary>"Label: On" / "Label: Off" for a toggle (leading emoji stripped, "&amp;" escaped).</summary>
+        internal static string GetToggleMenuText(string localizedText, bool on)
         {
             string state = on ? (LanguageManager.Current.MenuStateOn ?? "On")
                               : (LanguageManager.Current.MenuStateOff ?? "Off");
-            return EscapeMnemonics($"{FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.MenuStartup ?? "🚀 Run on Windows startup")}: {state}");
+            return EscapeMnemonics($"{FluentGlyphs.StripLeadingEmoji(localizedText ?? "")}: {state}");
+        }
+
+        /// <summary>Menu text for the startup item with its state, e.g. "Run on Windows startup: On".</summary>
+        internal static string GetStartupMenuText(bool on)
+            => GetToggleMenuText(LanguageManager.Current.MenuStartup ?? "🚀 Run on Windows startup", on);
+
+        private static void ShowStateInLabel(ToolStripMenuItem item, string localizedText, bool on)
+        {
+            if (item == null) return;
+            _stateLabels.AddOrUpdate(item, localizedText ?? "");
+            item.Text = GetToggleMenuText(localizedText, on);
         }
 
         private static void UpdateStartupItem(ToolStripMenuItem item)
@@ -296,7 +319,6 @@ namespace geetRPCS.UI
             if (item == null || item.IsDisposed) return;
             bool on;
             try { on = StartupTask.IsEnabled(); } catch { return; }
-            item.Text = GetStartupMenuText(on);
             SetToggleState(item, on);
         }
 
@@ -361,6 +383,7 @@ namespace geetRPCS.UI
         public static void SetToggleState(ToolStripMenuItem item, bool on)
         {
             if (item == null) return;
+            if (_stateLabels.TryGetValue(item, out var label)) item.Text = GetToggleMenuText(label, on);
             string glyph = item.Tag as string;
             if (string.IsNullOrEmpty(glyph)) return;
             var old = item.Image;
