@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Presence Studio view models
+ * Richcord - Presence Studio view models
  * Card + preset-chip models behind PresenceStudioWindow. Every card renders a
  * live Discord-style preview computed with the SAME template precedence as
  * the real presence (override > preset > apps.json > config.json), so what
@@ -20,10 +20,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Media;
-using geetRPCS.Models;
-using geetRPCS.Services;
+using Richcord.Models;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     /// <summary>Everything the studio needs from the running app. Program
     /// implements it over AppCoordinator; tests can pass a fake.</summary>

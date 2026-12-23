@@ -37,14 +37,14 @@
 
 ---
 
-> ℹ️ Richcord adalah fork dari geetRPCS. Teks di bawah ini berasal dari dokumentasi geetRPCS; untuk instalasi Richcord, unduh `Richcord-<versi>-setup.msi` dari [rilis terbaru](https://github.com/iairu/richcord/releases/latest) dan lihat [README bahasa Inggris](README.md#-quick-start).
+> ℹ️ Richcord adalah fork dari [geetRPCS](https://github.com/geetcr4ck/geetRPCS). Sebagian teks di bawah ini berasal dari dokumentasi geetRPCS; untuk instalasi Richcord, unduh `Richcord-<versi>-setup.msi` dari [rilis terbaru](https://github.com/iairu/richcord/releases/latest) dan lihat [README bahasa Inggris](README.md#-quick-start).
 
 ## 🚀 Mulai Cepat
 
 1. Unduh **`Richcord-<versi>-setup.msi`** dari [rilis terbaru](https://github.com/iairu/richcord/releases/latest) lalu jalankan. Terpasang untuk akun Windows Anda saja (tanpa hak admin).
 2. **Presence Studio** terbuka saat pertama kali dijalankan: memindai PC Anda dan menampilkan pratinjau Discord untuk setiap aplikasi; klik kartu yang ingin ditampilkan.
 
-Tanpa installer: unduh **`Richcord-v<versi>-portable.zip`**, ekstrak, lalu jalankan `geetRPCS.exe`.
+Tanpa installer: unduh **`Richcord-v<versi>-portable.zip`**, ekstrak, lalu jalankan `Richcord.exe`.
 
 **Uninstall:** Pengaturan Windows → Aplikasi → Aplikasi terpasang → **Richcord** → Uninstall.
 
@@ -56,8 +56,8 @@ Tanpa installer: unduh **`Richcord-v<versi>-portable.zip`**, ekstrak, lalu jalan
 Membutuhkan **[.NET 8.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)** di Windows.
 
 ```powershell
-git clone https://github.com/geetcr4ck/geetRPCS.git
-cd geetRPCS
+git clone https://github.com/iairu/richcord.git
+cd richcord
 
 # Portable (direkomendasikan): satu EXE self-contained
 dotnet publish -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true --output publish/portable
@@ -104,7 +104,7 @@ Output ada di `publish/portable/` atau `publish/minimal/`.
 
 - 🔇 Silent auto-update (cadangan configurable, default mati) + auto apps-DB sync
 - 🔁 Network retry, shared `HttpClient`, true hot reload untuk `config.json` / `apps.json`
-- 🪵 Logging terpusat ke `%LOCALAPPDATA%\geetRPCS\geetRPCS.log`
+- 🪵 Logging terpusat ke `%LOCALAPPDATA%\Richcord\Richcord.log`
 - 🧹 Trim memori berbasis event (tanpa siklus 30-menit terjadwal), cache gambar preview FIFO 16-entri
 
 > 🆕 **Yang berubah di v1.4.2** — setiap window dan dialog pindah ke Fluent WPF, jendela private/incognito browser terdeteksi otomatis, Custom Rich Presence bisa diedit dari tray, dan CPU/RAM idle turun (working set 78.4 → 69.3 MB, idle CPU 3.83% → 3.29%).
@@ -175,14 +175,14 @@ Klik kanan ikon tray:
 <p align="center">
   <table>
     <tr>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-1.png" width="100%"/></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-2.png" width="100%"/></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-3.png" width="100%"/></td>
+      <td><img src="https://raw.githubusercontent.com/iairu/richcord/main/assets/screenshot-1.png" width="100%"/></td>
+      <td><img src="https://raw.githubusercontent.com/iairu/richcord/main/assets/screenshot-2.png" width="100%"/></td>
+      <td><img src="https://raw.githubusercontent.com/iairu/richcord/main/assets/screenshot-3.png" width="100%"/></td>
     </tr>
     <tr>
       <td></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-4.png" width="100%"/></td>
-      <td><img src="https://raw.githubusercontent.com/geetcr4ck/geetRPCS/main/assets/screenshot-5.png" width="100%"/></td>
+      <td><img src="https://raw.githubusercontent.com/iairu/richcord/main/assets/screenshot-4.png" width="100%"/></td>
+      <td><img src="https://raw.githubusercontent.com/iairu/richcord/main/assets/screenshot-5.png" width="100%"/></td>
     </tr>
   </table>
 </p>
@@ -193,7 +193,7 @@ Klik kanan ikon tray:
 
 > 💡 **Lebih suka GUI** — dialog tray **Custom Rich Presence** dan **Manage Apps** mencakup semua hal di bawah. File JSON tetap didukung penuh untuk power user.
 
-geetRPCS bekerja langsung tanpa file config apa pun. Edit [`config.json`](config.json) (otomatis dibuat lewat Quick Actions → **Edit config.json**) hanya jika Anda ingin Discord Application ID sendiri, teks presence kustom, atau tombol kustom.
+Richcord bekerja langsung tanpa file config apa pun. Edit [`config.json`](config.json) (otomatis dibuat lewat Quick Actions → **Edit config.json**) hanya jika Anda ingin Discord Application ID sendiri, teks presence kustom, atau tombol kustom.
 
 ```json
 {
@@ -205,13 +205,13 @@ geetRPCS bekerja langsung tanpa file config apa pun. Edit [`config.json`](config
     "ActiveState": "{window_title}",
     "showTimestamps": true,
     "Assets": {
-      "LargeImageKey": "geetrpcs-logo",
-      "LargeImageText": "geetRPCS v1.4.2",
+      "LargeImageKey": "richcord-logo",
+      "LargeImageText": "Richcord v1.4.2",
       "SmallImageKey": "verified",
-      "SmallImageText": "Powered by geetRPCS"
+      "SmallImageText": "Powered by Richcord"
     },
     "Buttons": [
-      { "Label": "GitHub", "Url": "https://github.com/geetcr4ck/geetRPCS" }
+      { "Label": "GitHub", "Url": "https://github.com/iairu/richcord" }
     ]
   }
 }
@@ -232,7 +232,7 @@ geetRPCS bekerja langsung tanpa file config apa pun. Edit [`config.json`](config
 
 1. Pakai **Discord Desktop** (bukan versi web).
 2. Discord → Settings → Activity Privacy → aktifkan **Display current activity as a status message**.
-3. Restart Discord dan geetRPCS.
+3. Restart Discord dan Richcord.
 4. Pastikan Anda tidak dalam mode **Pause**.
 
 </details>
@@ -240,7 +240,7 @@ geetRPCS bekerja langsung tanpa file config apa pun. Edit [`config.json`](config
 <details>
 <summary><b>Bagaimana cara kerja Automatic Apps Database Update?</b></summary>
 
-Saat startup geetRPCS mengecek apakah [`apps.json`](apps.json) Anda sudah kadaluwarsa. Jika versi baru tersedia, sebuah prompt satu-klik menawarkan untuk memperbaruinya. Custom app Anda tersimpan di `settings.json`, jadi pembaruan apps-database tidak pernah menghapusnya.
+Saat startup Richcord mengecek apakah [`apps.json`](apps.json) Anda sudah kadaluwarsa. Jika versi baru tersedia, sebuah prompt satu-klik menawarkan untuk memperbaruinya. Custom app Anda tersimpan di `settings.json`, jadi pembaruan apps-database tidak pernah menghapusnya.
 
 </details>
 
@@ -255,13 +255,13 @@ Unduh `Richcord-<versi>-setup.msi` terbaru dari [Releases](https://github.com/ia
 <summary><b>Di mana file config, statistik, dan log saya?</b></summary>
 
 ```
-📁 %LOCALAPPDATA%\geetRPCS\
+📁 %LOCALAPPDATA%\Richcord\
 ├── config.json        # konfigurasi Discord RPC (opsional)
 ├── settings.json      # pengaturan & custom app
 ├── statistics.json    # statistik penggunaan
-└── geetRPCS.log       # file log
+└── Richcord.log       # file log
 
-📁 Folder instalasi (di samping geetRPCS.exe)
+📁 Folder instalasi (di samping Richcord.exe)
 ├── apps.json          # database aplikasi
 ├── witty.json         # teks witty
 └── Languages/         # file terjemahan
@@ -275,7 +275,7 @@ Unduh `Richcord-<versi>-setup.msi` terbaru dari [Releases](https://github.com/ia
 
 **100% open source (Apache 2.0)** — periksa setiap baris di repository ini.
 
-Beberapa produk antivirus dapat menandai EXE sebagai false positive karena geetRPCS menggunakan API Windows level-rendah secara desain:
+Beberapa produk antivirus dapat menandai EXE sebagai false positive karena Richcord menggunakan API Windows level-rendah secara desain:
 
 - **Global hotkey hook** (`RegisterHotKey`) — untuk 5 shortcut sistem-wide
 - **Mouse hook** (`SetWindowsHookEx`) — untuk Mouse Energy Detector (dicabut penuh saat fitur mati)
@@ -291,14 +291,14 @@ Verifikasi biner di [VirusTotal](https://www.virustotal.com) atau whitelist di p
 ## 📞 Tautan
 
 <p align="center">
-  <a href="https://github.com/geetcr4ck/geetRPCS/issues">🐛 Laporkan Bug</a> •
-  <a href="https://github.com/geetcr4ck/geetRPCS/discussions">💬 Diskusi</a> •
-  <a href="https://github.com/geetcr4ck/geetRPCS/releases">📦 Rilis</a>
+  <a href="https://github.com/iairu/richcord/issues">🐛 Laporkan Bug</a> •
+  <a href="https://github.com/iairu/richcord/discussions">💬 Diskusi</a> •
+  <a href="https://github.com/iairu/richcord/releases">📦 Rilis</a>
 </p>
 
 ---
 
 <p align="center">
   <sub>Dibuat dengan ❤️ oleh <a href="https://github.com/geetcr4ck">geetcr4ck</a></sub><br/>
-  <sub>geetRPCS v1.4.2 • Lisensi Apache 2.0 • 2026</sub>
+  <sub>Richcord v1.4.2 • Lisensi Apache 2.0 • 2026</sub>
 </p>

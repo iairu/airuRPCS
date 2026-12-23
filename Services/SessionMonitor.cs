@@ -1,11 +1,11 @@
 /**
- * geetRPCS - Session monitor (why did the app stop?)
+ * Richcord - Session monitor (why did the app stop?)
  * Leaves a small "session.json" marker while the app runs and refreshes it
  * once a minute. A clean exit records its reason and removes the marker, so
  * a marker found at the next start means the previous run ended without
  * going through shutdown: a crash, a forced kill (Task Manager, an
  * installer, an updater) or Windows stopping it. That run is then reported
- * in geetRPCS.log with its last sign of life and any Windows error-log
+ * in Richcord.log with its last sign of life and any Windows error-log
  * entries for the process (native crashes never reach .NET handlers).
  *
  * The heartbeat also logs memory and GDI/USER handle counts every 30
@@ -30,7 +30,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal static class SessionMonitor
     {
@@ -168,7 +168,7 @@ namespace geetRPCS.Services
             Task.Run(() => LogWindowsCrashEvents(since));
         }
 
-        /// <summary>Copies Windows Application-log crash entries for geetRPCS.exe
+        /// <summary>Copies Windows Application-log crash entries for Richcord.exe
         /// (".NET Runtime" 1026, "Application Error" 1000, "Application Hang"
         /// 1002, Windows Error Reporting 1001) since the previous start.</summary>
         private static void LogWindowsCrashEvents(DateTime since)
@@ -196,14 +196,14 @@ namespace geetRPCS.Services
                 int found = 0;
                 foreach (string evt in output.Split(new[] { "Event[" }, StringSplitOptions.RemoveEmptyEntries))
                 {
-                    if (evt.IndexOf("geetRPCS", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (evt.IndexOf("Richcord", StringComparison.OrdinalIgnoreCase) < 0) continue;
                     string text = evt.Trim();
                     if (text.Length > 4000) text = text.Substring(0, 4000) + " …";
                     LogService.Log("Windows event log entry for the previous session:\n" + text, "WARN", "Session");
                     if (++found >= 5) break;
                 }
                 if (found == 0)
-                    LogService.Log("No Windows crash entries for geetRPCS.exe since the previous start " +
+                    LogService.Log("No Windows crash entries for Richcord.exe since the previous start " +
                                    "(points to a forced kill or a shutdown rather than a crash).", "INFO", "Session");
             }
             catch (Exception ex)

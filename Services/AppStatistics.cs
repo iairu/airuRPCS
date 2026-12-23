@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Statistics Service
+ * Richcord - Statistics Service
  * Tracks and manages application usage statistics
  */
 /*
@@ -20,7 +20,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal class AppStatistics
     {

@@ -1,6 +1,6 @@
-# Localization Guide for geetRPCS
+# Localization Guide for Richcord
 
-Thank you for your interest in translating geetRPCS! 🌍
+Thank you for your interest in translating Richcord! 🌍
 
 This project uses a JSON-based localization system. Translations live in the `Languages` folder (`Languages\*.json`), one file per language, keyed by ISO 639-1 codes (e.g. `en.json`, `id.json`). The app loads the file matching the language selected in `settings.json` (`"language": "id"`).
 
@@ -16,7 +16,7 @@ Missing translations never crash the app — they fall back through three layers
 
 1. **Per-file merge with English** – `MergeLanguage()` parses the requested file, then fills every key that is missing or `null` with the value from `en.json`. A new key added to `en.json` therefore automatically appears (in English) in all 23 other language files without touching them.
 
-   > **Warning**: whenever the merge fills a missing key, `LanguageManager` logs a warning to `geetRPCS.log` — `Language "xx": N untranslated key(s) fell back to English: key1, key2`. A clean startup should show no such warnings; if you see one, that language file is missing keys (see the automated parity check below).
+   > **Warning**: whenever the merge fills a missing key, `LanguageManager` logs a warning to `Richcord.log` — `Language "xx": N untranslated key(s) fell back to English: key1, key2`. A clean startup should show no such warnings; if you see one, that language file is missing keys (see the automated parity check below).
 2. **Missing language file** – if `Languages/{code}.json` doesn't exist, the app falls back to `en.json` entirely and logs a warning.
 3. **Code-level fallback** – key lookups in code use `LanguageManager.Current.X ?? "English fallback"`. This is a development safety net for keys that don't exist yet even in `en.json` (e.g. brand-new strings before translation files are updated).
 
@@ -93,8 +93,8 @@ Most keys are self-explanatory, prefixed by where they appear:
    ```
 
 3. **Test Your Translation**:
-   - Restart geetRPCS.
-   - Edit `settings.json` (in `%LOCALAPPDATA%\geetRPCS`) and change `"language"` to your file name (e.g. `"fr"` for `fr.json`).
+   - Restart Richcord.
+   - Edit `settings.json` (in `%LOCALAPPDATA%\Richcord`) and change `"language"` to your file name (e.g. `"fr"` for `fr.json`).
    - Restart the app again to see changes.
 
 4. **Submit a Pull Request**: Send your new JSON file to us via GitHub!
@@ -118,4 +118,4 @@ After editing any language file or `en.json`, run `dotnet run --project Tests` l
 
 ## Need Help?
 
-If you're unsure about the context of a string, feel free to ask in the [Discussions](https://github.com/geetcr4ck/geetRPCS/discussions).
+If you're unsure about the context of a string, feel free to ask in the [Discussions](https://github.com/iairu/richcord/discussions).

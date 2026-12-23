@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Presence image loader for the Presence Studio cards.
+ * Richcord - Presence image loader for the Presence Studio cards.
  * Two async, cached sources:
  *   - Discord application assets (same CDN + on-disk cache format as the
  *     Presence Preview window: assets_{appId}.json + {appId}_{key}.png), so
@@ -31,9 +31,9 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     internal static class PresenceImages
     {
@@ -53,7 +53,7 @@ namespace geetRPCS.UI.Modern
         private static HttpClient CreateClient()
         {
             var c = new HttpClient { Timeout = TimeSpan.FromSeconds(12) };
-            c.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "geetRPCS/1.0");
+            c.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "Richcord/1.0");
             return c;
         }
 

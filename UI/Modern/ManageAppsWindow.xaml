@@ -1,11 +1,11 @@
 <!--
-    geetRPCS - Manage Applications window (ModernWpf / Fluent).
+    Richcord - Manage Applications window (ModernWpf / Fluent).
     Replaces the WinForms ManageAppsForm with a Fluent-styled WPF window.
     Search filter, enable/disable per app, full per-app presence override
     editor (Details/State, large image, Application ID, elapsed time,
     buttons) and an Add Custom App flow — no JSON editing needed.
 -->
-<Window x:Class="geetRPCS.UI.Modern.ManageAppsWindow"
+<Window x:Class="Richcord.UI.Modern.ManageAppsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"

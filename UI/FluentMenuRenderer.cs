@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Fluent-style tray menu renderer
+ * Richcord - Fluent-style tray menu renderer
  * Custom ToolStripProfessionalRenderer for the tray context menu and its
  * drop-downs. Paints the menu background, rounded hover highlight, hairline
  * separators, accent-colored checkmarks and theme-colored text/arrows from
@@ -20,7 +20,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace geetRPCS.UI
+namespace Richcord.UI
 {
     /// <summary>Fluent-style renderer for the tray menu (background, hover, separators,
     /// checks, text and arrows all come from ThemePalette). Drop-down submenus inherit

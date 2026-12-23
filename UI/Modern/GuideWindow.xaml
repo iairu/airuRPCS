@@ -1,11 +1,11 @@
 <!--
-    geetRPCS - Help & Guide window (ModernWpf / Fluent).
+    Richcord - Help & Guide window (ModernWpf / Fluent).
     Built-in guide distilled from the README so users never have to open
     GitHub or the install folder to learn how the app works: getting
     started, presence customization, features, updates, troubleshooting
     and About (with links to the full online docs).
 -->
-<Window x:Class="geetRPCS.UI.Modern.GuideWindow"
+<Window x:Class="Richcord.UI.Modern.GuideWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"

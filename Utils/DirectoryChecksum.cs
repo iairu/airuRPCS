@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Directory Checksum
+ * Richcord - Directory Checksum
  * Deterministic combined SHA-256 over a directory's contents.
  */
 /*
@@ -18,7 +18,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     // Computes a deterministic SHA-256 over every file in a directory. Used to
     // verify that extracted update files are intact before Updater.exe copies
@@ -26,7 +26,7 @@ namespace geetRPCS.Utils
     // passes it to Updater.exe via --checksum; Updater recomputes it and aborts
     // on mismatch.
     //
-    // IMPORTANT: this file is compiled into BOTH geetRPCS and UpdaterHelper
+    // IMPORTANT: this file is compiled into BOTH Richcord and UpdaterHelper
     // (linked from UpdaterHelper.csproj), so the algorithm MUST stay identical
     // in both binaries - do not change it in only one project.
     public static class DirectoryChecksum

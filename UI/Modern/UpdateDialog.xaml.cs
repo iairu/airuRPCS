@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Update dialog (ModernWpf / Fluent)
+ * Richcord - Update dialog (ModernWpf / Fluent)
  * WPF replacement for the four WinForms dialogs that used to live in
  * UI/UpdateDialogs.cs. UI/UpdateDialogs keeps its public surface as a thin
  * shim so Program.cs and UpdateChecker.cs stay unchanged. The enhanced
@@ -25,15 +25,15 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using geetRPCS.Services;
+using Richcord.Services;
 
 #nullable enable
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class UpdateDialog : Window
     {
-        private const string PowerShellCommand = "irm https://bit.ly/geetrpcs | iex";
+        private const string PowerShellCommand = "irm https://bit.ly/richcord | iex";
 
         private UpdateChecker.GitHubRelease? _release;
         private string _downloadUrl = "";

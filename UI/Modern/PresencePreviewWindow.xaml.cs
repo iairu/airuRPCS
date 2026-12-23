@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Discord Presence Preview window (ModernWpf / Fluent)
+ * Richcord - Discord Presence Preview window (ModernWpf / Fluent)
  * WPF replacement for the WinForms PresencePreviewForm. Same features:
  * Discord asset mapping + CDN image loading with disk/memory cache,
  * placeholder emoji by asset key, 1s elapsed timer, up to two action
@@ -31,9 +31,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using DiscordRPC;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class PresencePreviewWindow : Window
     {
@@ -140,7 +140,7 @@ namespace geetRPCS.UI.Modern
         private static HttpClient CreateHttpClient()
         {
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "geetRPCS/1.0");
+            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "Richcord/1.0");
             return client;
         }
 

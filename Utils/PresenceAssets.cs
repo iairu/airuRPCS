@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Presence Assets
+ * Richcord - Presence Assets
  * Manages image assets for Rich Presence
  */
 /*
@@ -15,10 +15,10 @@
 using System;
 using System.Linq;
 using DiscordRPC;
-using geetRPCS.Models;
-using geetRPCS.Services;
+using Richcord.Models;
+using Richcord.Services;
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     internal static class PresenceAssets
     {
@@ -36,7 +36,7 @@ namespace geetRPCS.Utils
                 // fallback icon (an image URL) instead of the generic logo.
                 LargeImageKey = FallbackIcons.ResolveLargeKey(app, ov, fallback.LargeImageKey),
                 LargeImageText = app?.LargeText ?? fallback.LargeImageText,
-                SmallImageKey = "geetrpcs-small", // "Patented" key
+                SmallImageKey = FallbackIcons.DefaultSmallKey, // the Richcord badge
                 SmallImageText = "Richcord"       // "Patented" text
             };
             return assets;

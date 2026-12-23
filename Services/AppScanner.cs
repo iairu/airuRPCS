@@ -1,5 +1,5 @@
 /**
- * geetRPCS - PC App Scanner
+ * Richcord - PC App Scanner
  * Builds the user's personal program list for the Presence Studio instead of
  * showing the whole apps.json library: looks at running processes, Start
  * menu shortcuts, the Uninstall registry and App Paths, then
@@ -26,10 +26,10 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using geetRPCS.Models;
+using Richcord.Models;
 using Microsoft.Win32;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     /// <summary>Ordered by how trustworthy the source is as a user-facing app
     /// (a Start-menu shortcut names a real program; Installed is matching-only).</summary>
@@ -265,13 +265,13 @@ namespace geetRPCS.Services
         }
 
         /// <summary>True for uninstallers, updaters, Windows components, hosts,
-        /// docs links and geetRPCS/Discord themselves.</summary>
+        /// docs links and Richcord/Discord themselves.</summary>
         internal static bool IsNoise(DetectedProgram p)
         {
             if (p == null || string.IsNullOrWhiteSpace(p.ExeName)) return true;
             string exe = p.ExeName.ToLowerInvariant();
             if (GenericHosts.Contains(exe)) return true;
-            if (exe.StartsWith("geetrpcs") || exe == "discord" || exe.StartsWith("discordptb")
+            if (exe.StartsWith("richcord") || exe.StartsWith("geetrpcs") || exe == "discord" || exe.StartsWith("discordptb")
                 || exe.StartsWith("discordcanary")) return true;
             foreach (var f in NoiseExeFragments) if (exe.Contains(f)) return true;
             string name = (p.DisplayName ?? "").ToLowerInvariant();
@@ -287,7 +287,7 @@ namespace geetRPCS.Services
         }
 
         /// <summary>The custom-app entry created when a suggestion is switched on.
-        /// No clientId/largeKey: it inherits the default geetRPCS application
+        /// No clientId/largeKey: it inherits the default Richcord application
         /// (or the user's own from config.json).</summary>
         internal static AppConfig CreateCustomApp(DetectedProgram p) => new AppConfig
         {

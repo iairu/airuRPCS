@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Statistics window (ModernWpf / Fluent)
+ * Richcord - Statistics window (ModernWpf / Fluent)
  * WPF replacement for the plain-text InfoDialog dumps produced by
  * StatsCoordinator. One shared modeless instance is reused by the four
  * tray-menu views (today / week / month / all-time); each Show() call
@@ -23,9 +23,9 @@ using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class StatisticsWindow : Window
     {

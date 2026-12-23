@@ -1,6 +1,6 @@
 /**
- * geetRPCS - App Configuration
- * App configuration models for geetRPCS
+ * Richcord - App Configuration
+ * App configuration models for Richcord
  */
 /*
  * Copyright (c) 2026 geetcr4ck
@@ -18,7 +18,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace geetRPCS.Models
+namespace Richcord.Models
 {
     public class AppConfig
     {
@@ -34,7 +34,7 @@ namespace geetRPCS.Models
         public string LargeText { get; set; }
         [JsonPropertyName("smallKey")]
         public string SmallKey { get; set; }
-        // NOTE: smallText is intentionally removed - hardcoded as "geetRPCS" in PresenceAssets.cs
+        // NOTE: smallText is intentionally removed - hardcoded as "Richcord" in PresenceAssets.cs
         // This ensures consistent branding that cannot be modified via apps.json
         [JsonPropertyName("clientId")]
         public string ClientId { get; set; }

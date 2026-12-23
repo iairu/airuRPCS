@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Keyboard shortcut catalog
+ * Richcord - Keyboard shortcut catalog
  * The global shortcuts the app offers, their defaults, and a small gesture
  * model ("Ctrl+Alt+P") that is parsed, formatted and validated without any
  * UI or Win32 dependency, so the rules are unit-testable on any OS.
@@ -21,7 +21,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     /// <summary>A key combination: modifiers + one Win32 virtual-key code.</summary>
     internal readonly struct HotkeyGesture : IEquatable<HotkeyGesture>

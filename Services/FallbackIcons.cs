@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Fallback icons for apps without Discord artwork.
+ * Richcord - Fallback icons for apps without Discord artwork.
  * Many apps (everything added from a PC scan, and the entries that share the
  * default application) only have the generic app logo. Discord accepts an
  * https image URL as the large image key, so the user can pick a fun icon
@@ -20,9 +20,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using geetRPCS.Models;
+using Richcord.Models;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal sealed class FallbackIcon
     {
@@ -34,8 +34,27 @@ namespace geetRPCS.Services
 
     internal static class FallbackIcons
     {
-        /// <summary>The generic logo key of the default Discord application.</summary>
-        public const string DefaultLogoKey = "geetrpcs-logo";
+        /// <summary>Richcord's own presence images, pinned like the icons below.</summary>
+        private const string BrandBase =
+            "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/";
+
+        /// <summary>The generic large image: the Richcord logo.</summary>
+        public const string DefaultLogoKey = BrandBase + "richcord-logo.png";
+        /// <summary>The small badge shown on every presence.</summary>
+        public const string DefaultSmallKey = BrandBase + "richcord-small.png";
+
+        // Asset keys of the Discord application this app was forked from, still
+        // found in older config.json files and per-app overrides.
+        internal const string LegacyLogoKey = "geetrpcs-logo";
+        internal const string LegacySmallKey = "geetrpcs-small";
+
+        /// <summary>Maps a legacy asset key to the Richcord image; anything else is returned unchanged.</summary>
+        public static string Upgrade(string key)
+        {
+            if (string.Equals(key, LegacyLogoKey, StringComparison.OrdinalIgnoreCase)) return DefaultLogoKey;
+            if (string.Equals(key, LegacySmallKey, StringComparison.OrdinalIgnoreCase)) return DefaultSmallKey;
+            return key;
+        }
         public const string DefaultId = "default";
 
         /// <summary>Files live in assets/presence-icons, served by jsDelivr pinned to
@@ -83,7 +102,7 @@ namespace geetRPCS.Services
         /// (custom/scanned apps) or the default application's logo.</summary>
         public static bool LacksArtwork(string largeKey, string defaultKey)
             => string.IsNullOrWhiteSpace(largeKey)
-               || string.Equals(largeKey, DefaultLogoKey, StringComparison.OrdinalIgnoreCase)
+               || string.Equals(Upgrade(largeKey), DefaultLogoKey, StringComparison.OrdinalIgnoreCase)
                || (!string.IsNullOrWhiteSpace(defaultKey) && string.Equals(largeKey, defaultKey, StringComparison.OrdinalIgnoreCase));
 
         /// <summary>Large image key for an app: its own key, unless it lacks
@@ -91,7 +110,7 @@ namespace geetRPCS.Services
         /// chosen fallback icon wins. Pure, so it is unit-testable.</summary>
         public static string ResolveLargeKey(AppConfig effective, AppOverrideConfig ov, string defaultKey, string setting)
         {
-            string own = !string.IsNullOrWhiteSpace(effective?.LargeKey) ? effective.LargeKey : defaultKey;
+            string own = Upgrade(!string.IsNullOrWhiteSpace(effective?.LargeKey) ? effective.LargeKey : defaultKey);
             if (!string.IsNullOrWhiteSpace(ov?.LargeKey)) return own;
             if (!LacksArtwork(effective?.LargeKey, defaultKey)) return own;
             return GetUrl(setting) ?? own;

@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Theme Palette
+ * Richcord - Theme Palette
  * Resolves the ModernWpf theme brushes to System.Drawing colors so the
  * WinForms tray context menu (FluentMenuRenderer glyphs and backgrounds)
  * follows the current light/dark theme just like the WPF windows. Colors
@@ -20,7 +20,7 @@
 using System;
 using System.Drawing;
 
-namespace geetRPCS.UI
+namespace Richcord.UI
 {
     internal static class ThemePalette
     {

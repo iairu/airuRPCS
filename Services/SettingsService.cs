@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Settings Service
+ * Richcord - Settings Service
  * Manages persistent application settings
  */
 /*
@@ -17,9 +17,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
-using geetRPCS.Models;
+using Richcord.Models;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal class SettingsService
     {

@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Presence Presets
+ * Richcord - Presence Presets
  * One-click presence "styles" applied to every app at once (picked from the
  * chip row in the Presence Studio). A preset only supplies the Details/State
  * TEMPLATES; per-app overrides still win, and the "witty" preset keeps the
@@ -19,9 +19,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using geetRPCS.Models;
+using Richcord.Models;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal sealed class PresencePreset
     {

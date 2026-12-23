@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Narrative Service
+ * Richcord - Narrative Service
  * Manages dynamic text responses for the RPC
  */
 /*
@@ -17,9 +17,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
-using geetRPCS.Models;
+using Richcord.Models;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     public static class NarrativeService
     {

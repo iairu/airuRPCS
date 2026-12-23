@@ -1,8 +1,8 @@
-# Contributing to geetRPCS
+# Contributing to Richcord
 
 First off, thanks for taking the time to contribute! 🎉
 
-The following is a set of guidelines for contributing to geetRPCS. These are just guidelines, not rules. Use your best judgment and feel free to propose changes to this document in a pull request.
+The following is a set of guidelines for contributing to Richcord. These are just guidelines, not rules. Use your best judgment and feel free to propose changes to this document in a pull request.
 
 ## Welcome
 
@@ -13,8 +13,8 @@ We love pull requests from everyone. By participating in this project, you agree
 1.  **Fork the repository** on GitHub.
 2.  **Clone your fork** locally:
     ```bash
-    git clone https://github.com/geetcr4ck/geetRPCS.git
-    cd geetRPCS
+    git clone https://github.com/iairu/richcord.git
+    cd richcord
     ```
 3.  **Install .NET 8.0 SDK** if you haven't already.
 4.  **Build the project** to ensure everything is working:
@@ -26,11 +26,11 @@ We love pull requests from everyone. By participating in this project, you agree
 
 Bugs are tracked as GitHub issues. When filing an issue, please include:
 
-*   **Version**: The version of geetRPCS you are using (e.g., v1.3.5).
+*   **Version**: The version of Richcord you are using (e.g., v1.3.5).
 *   **Operating System**: Windows version.
 *   **Steps to Reproduce**: A clear list of steps to trigger the bug.
 *   **Expected vs Actual Behavior**: What happened compared to what you expected.
-*   **Logs**: Attach `geetRPCS.log` if possible (found in the application folder or `%LOCALAPPDATA%\geetRPCS\`).
+*   **Logs**: Attach `Richcord.log` if possible (found in the application folder or `%LOCALAPPDATA%\Richcord\`).
 
 ## Suggesting Enhancements
 
@@ -42,7 +42,7 @@ Enhancement suggestions are welcome! Please create an issue or start a discussio
 
 ## Contributing Translations
 
-Want to help translate geetRPCS into your language? We'd love that!
+Want to help translate Richcord into your language? We'd love that!
 
 Please check out our [Localization Guide](LOCALIZATION.md) for detailed instructions on how to add a new language, how the `en.json` fallback works, and how to add a new key.
 

@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Hotkey Service
+ * Richcord - Hotkey Service
  * Manages global hotkey registration and callbacks
  */
 /*
@@ -15,7 +15,7 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal class HotkeyMessageWindow : NativeWindow
     {

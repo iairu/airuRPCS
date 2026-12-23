@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Language Manager
+ * Richcord - Language Manager
  * Manages application-wide language and localization.
  *
  * Localization strategy:
@@ -28,9 +28,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using geetRPCS.Models;
+using Richcord.Models;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal static class LanguageManager
     {

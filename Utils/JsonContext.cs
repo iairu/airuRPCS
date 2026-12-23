@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using geetRPCS.Models;
-using geetRPCS.Services;
+using Richcord.Models;
+using Richcord.Services;
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     [JsonSourceGenerationOptions(
         WriteIndented = true, 
         PropertyNameCaseInsensitive = true,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-        Converters = new[] { typeof(geetRPCS.Services.TimeSpanConverter) })]
+        Converters = new[] { typeof(Richcord.Services.TimeSpanConverter) })]
     [JsonSerializable(typeof(Config))]
     [JsonSerializable(typeof(AppConfig))]
     [JsonSerializable(typeof(List<AppConfig>))]

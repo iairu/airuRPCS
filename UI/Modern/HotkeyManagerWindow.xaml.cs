@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Keyboard Shortcuts manager (code-behind).
+ * Richcord - Keyboard Shortcuts manager (code-behind).
  * One row per HotkeyCatalog action. Clicking the shortcut field starts
  * recording: the next non-modifier key together with the held modifiers
  * becomes the new shortcut. Esc cancels, Backspace/Delete removes. A
@@ -26,10 +26,10 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using geetRPCS.Models;
-using geetRPCS.Services;
+using Richcord.Models;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     /// <summary>What the manager needs from the app (Program implements it).</summary>
     internal interface IHotkeyHost

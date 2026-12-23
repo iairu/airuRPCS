@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Native Utility
+ * Richcord - Native Utility
  * Native Windows API definitions and imports
  */
 /*
@@ -12,7 +12,7 @@
  *     http://www.apache.org/licenses/LICENSE-2.0
  */
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     internal static partial class PInvoke
     {

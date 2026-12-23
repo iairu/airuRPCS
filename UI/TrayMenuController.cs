@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Tray Menu Controller
+ * Richcord - Tray Menu Controller
  * Builds and refreshes the system-tray context menu. UI-only logic that used to
  * live inside Program.cs; commands are forwarded to the AppCoordinator and shell.
  */
@@ -19,12 +19,12 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Encodings.Web;
 using System.Windows.Forms;
-using geetRPCS.Models;
-using geetRPCS.Services;
-using geetRPCS.UI.Modern;
-using geetRPCS.Utils;
+using Richcord.Models;
+using Richcord.Services;
+using Richcord.UI.Modern;
+using Richcord.Utils;
 
-namespace geetRPCS.UI
+namespace Richcord.UI
 {
     internal sealed class TrayMenuController
     {

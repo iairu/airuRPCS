@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Taskbar Watcher
+ * Richcord - Taskbar Watcher
  * Monitors active windows and taskbar changes
  */
 /*
@@ -19,9 +19,9 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
-using geetRPCS.Models;
+using Richcord.Models;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal static class TaskbarWatcher
     {

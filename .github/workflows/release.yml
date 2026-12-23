@@ -1,7 +1,7 @@
 name: Release
 
 # Publishes a GitHub release whenever main reaches a version that has not been
-# released yet. The version is <Version> in geetRPCS.csproj: bump it to ship.
+# released yet. The version is <Version> in Richcord.csproj: bump it to ship.
 # Pushes that keep the same version (docs, fixes on the way to a release) build
 # nothing. Runs after CI has passed on main, so a release always has green tests.
 on:
@@ -34,11 +34,11 @@ jobs:
       - name: Read version
         id: ver
         run: |
-          VER=$(grep -oP '(?<=<Version>)[^<]+' geetRPCS.csproj | head -1)
-          [[ "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Bad <Version> '$VER' in geetRPCS.csproj"; exit 1; }
+          VER=$(grep -oP '(?<=<Version>)[^<]+' Richcord.csproj | head -1)
+          [[ "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Bad <Version> '$VER' in Richcord.csproj"; exit 1; }
           echo "version=$VER" >> "$GITHUB_OUTPUT"
           if gh release view "v$VER" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "v$VER is already released: bump <Version> in geetRPCS.csproj to publish a new release."
+            echo "v$VER is already released: bump <Version> in Richcord.csproj to publish a new release."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "Releasing v$VER from $SHA"
@@ -58,7 +58,7 @@ jobs:
       - name: Publish app (win-x64, single file, self-contained)
         if: steps.ver.outputs.skip == 'false'
         run: >
-          dotnet publish geetRPCS.csproj -c Release -r win-x64
+          dotnet publish Richcord.csproj -c Release -r win-x64
           -p:PublishSingleFile=true -p:SelfContained=true -p:EnableWindowsTargeting=true
           --nologo --output publish-out
 
@@ -83,7 +83,7 @@ jobs:
           else
             awk -v v="## v$VER" 'index($0, v) == 1 {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
             [ -s notes.md ] || echo "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/v$VER/CHANGELOG.md)." > notes.md
-            printf '\n## Install\n- **Richcord-%s-setup.msi**: installer for the current user; upgrades an existing install in place.\n- **Richcord-v%s-portable.zip**: unzip anywhere and run geetRPCS.exe.\n- **checksums-v%s.txt**: SHA-256 checksums.\n' "$VER" "$VER" "$VER" >> notes.md
+            printf '\n## Install\n- **Richcord-%s-setup.msi**: installer for the current user; upgrades an existing install in place.\n- **Richcord-v%s-portable.zip**: unzip anywhere and run Richcord.exe.\n- **checksums-v%s.txt**: SHA-256 checksums.\n' "$VER" "$VER" "$VER" >> notes.md
           fi
           # Title from the CHANGELOG heading ("## v1.4.8 — Presence Studio").
           TITLE=$(grep -m1 "^## v$VER" CHANGELOG.md | sed -E "s/^## v$VER *(— *)?//")

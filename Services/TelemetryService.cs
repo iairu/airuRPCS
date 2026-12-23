@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Telemetry Service
+ * Richcord - Telemetry Service
  * Handles anonymous telemetry reports with copy-friendly User ID formatting
  */
 /*
@@ -20,7 +20,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     public static class TelemetryService
     {
@@ -69,7 +69,7 @@ namespace geetRPCS.Services
                     {
                         new
                         {
-                            title = "📊 geetRPCS Session",
+                            title = "📊 Richcord Session",
                             description = $"**{username ?? "Unknown"}**",
                             color = isFirstLaunch ? 5763719 : 3447003,
                             fields = new[]
@@ -93,7 +93,7 @@ namespace geetRPCS.Services
                                     inline = true 
                                 }
                             },
-                            footer = new { text = $"geetRPCS • {DateTime.Now:yyyy-MM-dd HH:mm:ss}" },
+                            footer = new { text = $"Richcord • {DateTime.Now:yyyy-MM-dd HH:mm:ss}" },
                             timestamp = DateTime.UtcNow.ToString("o")
                         }
                     }
@@ -140,7 +140,7 @@ namespace geetRPCS.Services
                                 new { name = "⏱️ Duration", value = $"`{FormatDuration(sessionDuration)}`", inline = true },
                                 new { name = "📱 Apps Used", value = $"`{appsTracked}`", inline = true }
                             },
-                            footer = new { text = $"geetRPCS • v{APP_VERSION}" },
+                            footer = new { text = $"Richcord • v{APP_VERSION}" },
                             timestamp = DateTime.UtcNow.ToString("o")
                         }
                     }
@@ -175,7 +175,7 @@ namespace geetRPCS.Services
             try { languageCode = LanguageManager.GetCurrentLanguageCode() ?? "en"; } catch { }
 
             var report = new StringBuilder();
-            report.AppendLine("📊 geetRPCS User Report");
+            report.AppendLine("📊 Richcord User Report");
             report.AppendLine($"🆔 User ID: {userId}");
             report.AppendLine($"👤 Username: {username ?? "Unknown"}");
             report.AppendLine($"💻 Version: v{APP_VERSION}");
@@ -196,7 +196,7 @@ namespace geetRPCS.Services
 
             var report = new StringBuilder();
             report.AppendLine("```");
-            report.AppendLine("📊 geetRPCS User Report");
+            report.AppendLine("📊 Richcord User Report");
             report.AppendLine($"🆔 User ID: {userId}");
             report.AppendLine($"👤 User: {username ?? "Unknown"}");
             report.AppendLine($"💻 v{APP_VERSION} | 🌍 {languageCode} | 🔢 #{launchCount + 1}");

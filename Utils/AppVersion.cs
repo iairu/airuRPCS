@@ -1,7 +1,7 @@
 /**
- * geetRPCS - App Version
+ * Richcord - App Version
  * Single source of truth for the running application version. The version number
- * itself is defined once in the project file (geetRPCS.csproj -> <Version>) and
+ * itself is defined once in the project file (Richcord.csproj -> <Version>) and
  * flows into the generated assembly metadata, which is read here.
  */
 /*
@@ -16,7 +16,7 @@
 
 using System;
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     internal static class AppVersion
     {
@@ -30,7 +30,7 @@ namespace geetRPCS.Utils
             }
         }
 
-        // Full display string, e.g. "geetRPCS v1.4.1"
+        // Full display string, e.g. "Richcord v1.4.1"
         public static string DisplayName => $"Richcord v{VersionText}";
     }
 }

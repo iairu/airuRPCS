@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Activity Tracker
+ * Richcord - Activity Tracker
  * Tracks mouse activity for energy-weighted presence
  */
 /*
@@ -19,7 +19,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     public class MouseActivityTracker : IDisposable
     {

@@ -1,5 +1,5 @@
 /**
- * geetRPCS - App Coordinator
+ * Richcord - App Coordinator
  * Central state and orchestration for the application: RPC lifecycle, app
  * detection pipeline, pause/private modes and settings persistence.
  * UI feedback is pushed to the host through IAppHost.
@@ -22,10 +22,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DiscordRPC;
-using geetRPCS.Models;
-using geetRPCS.Utils;
+using Richcord.Models;
+using Richcord.Utils;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     /// <summary>Feedback channel used by the coordinator to reach the UI layer.</summary>
     public interface IAppHost
@@ -737,14 +737,14 @@ namespace geetRPCS.Services
                 ActiveState = "{window_title}",
                 Assets = new AssetConfig
                 {
-                    LargeImageKey = "geetrpcs-logo",
+                    LargeImageKey = FallbackIcons.DefaultLogoKey,
                     LargeImageText = $"Richcord v{AppVersion.VersionText}",
-                    SmallImageKey = "geetrpcs-small",
+                    SmallImageKey = FallbackIcons.DefaultSmallKey,
                     SmallImageText = "Powered by Richcord"
                 },
                 Buttons = new[]
                 {
-                    new ButtonConfig { Label = "Try this app!", Url = "https://geetrpcs.vercel.app/" }
+                    new ButtonConfig { Label = "Try this app!", Url = "https://github.com/iairu/richcord" }
                 }
             }
         };

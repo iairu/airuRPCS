@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Tray Animator
+ * Richcord - Tray Animator
  * Manages animated tray icons for state changes
  */
 /*
@@ -17,7 +17,7 @@ using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using System.Threading;
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     public class TrayIconAnimator : IDisposable
     {

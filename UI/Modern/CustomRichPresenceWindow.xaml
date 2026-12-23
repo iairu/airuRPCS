@@ -1,12 +1,12 @@
 <!--
-    geetRPCS - Custom Rich Presence editor (ModernWpf / Fluent).
+    Richcord - Custom Rich Presence editor (ModernWpf / Fluent).
     The one-stop GUI for building your own Rich Presence without opening an
     editor: idle/active texts with click-to-insert placeholders, elapsed-time
     toggle, buttons, and (advanced) your own Discord Application ID with the
     tutorial/asset-pack links. Save writes through ITrayCoordinator.SaveConfig;
     Reset Default restores GetDefaultConfig().
 -->
-<Window x:Class="geetRPCS.UI.Modern.CustomRichPresenceWindow"
+<Window x:Class="Richcord.UI.Modern.CustomRichPresenceWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"

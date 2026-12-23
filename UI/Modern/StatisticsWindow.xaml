@@ -1,11 +1,11 @@
 <!--
-    geetRPCS - Statistics window (ModernWpf / Fluent).
+    Richcord - Statistics window (ModernWpf / Fluent).
     Replaces the plain-text InfoDialog dumps produced by StatsCoordinator
     (ShowToday/ShowWeek/ShowMonth/ShowAllTime). Renders a rank list of the
     top apps, a per-view subtitle, total lines and an empty state. One
     shared modeless instance is reused across the four tray-menu views.
 -->
-<Window x:Class="geetRPCS.UI.Modern.StatisticsWindow"
+<Window x:Class="Richcord.UI.Modern.StatisticsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"

@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Startup Service
+ * Richcord - Startup Service
  * Manages application startup and registration
  */
 /*
@@ -16,14 +16,15 @@ using System;
 using System.IO;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
-using geetRPCS.Models;
-namespace geetRPCS.Services
+using Richcord.Models;
+namespace Richcord.Services
 {
     [SupportedOSPlatform("windows")]
     internal static class StartupTask
     {
         private const string REG_KEY = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
-        private const string APP_NAME = "geetRPCS";
+        internal const string AppName = "Richcord";
+        private const string APP_NAME = AppName;
         // Windows Settings → Startup apps and Task Manager's Startup tab don't
         // delete the Run value; they mark it disabled here instead.
         private const string APPROVED_KEY = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";

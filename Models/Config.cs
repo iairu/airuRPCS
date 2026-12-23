@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 #nullable enable
 
-namespace geetRPCS.Models
+namespace Richcord.Models
 {
     public class Config
     {

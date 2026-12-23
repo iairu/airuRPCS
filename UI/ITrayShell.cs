@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Tray shell contract
+ * Richcord - Tray shell contract
  * Narrow interface over Program so TrayMenuController can be exercised
  * end-to-end in tests with a lightweight fake shell (no ApplicationContext,
  * tray icon, hotkeys or update orchestrator needed).
@@ -16,7 +16,7 @@
 
 using System.Windows.Forms;
 
-namespace geetRPCS.UI
+namespace Richcord.UI
 {
     /// <summary>Shell surface used by TrayMenuController (subset of Program).</summary>
     internal interface ITrayShell

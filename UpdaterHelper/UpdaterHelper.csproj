@@ -3,15 +3,15 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <AssemblyName>Updater</AssemblyName>
-    <RootNamespace>geetRPCS.Updater</RootNamespace>
+    <RootNamespace>Richcord.Updater</RootNamespace>
     <ApplicationIcon>..\rpicon.ico</ApplicationIcon>
-    <Version>1.4.8</Version>
-    <AssemblyVersion>1.4.8.0</AssemblyVersion>
-    <FileVersion>1.4.8.0</FileVersion>
+    <Version>1.5.1</Version>
+    <AssemblyVersion>1.5.1.0</AssemblyVersion>
+    <FileVersion>1.5.1.0</FileVersion>
     <Copyright>© 2026 geetcr4ck</Copyright>
     <Company>geetcr4ck</Company>
-    <Product>geetRPCS Maintenance Tool</Product>
-    <Description>Official maintenance utility for geetRPCS</Description>
+    <Product>Richcord Maintenance Tool</Product>
+    <Description>Official maintenance utility for Richcord</Description>
 
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -29,7 +29,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Shared integrity-check implementation (must stay identical to geetRPCS) -->
+    <!-- Shared integrity-check implementation (must stay identical to Richcord) -->
     <Compile Include="..\Utils\DirectoryChecksum.cs" Link="Utils\DirectoryChecksum.cs" />
   </ItemGroup>
 </Project>

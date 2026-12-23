@@ -1,5 +1,5 @@
 /**
- * geetRPCS - WPF Host bootstrap
+ * Richcord - WPF Host bootstrap
  * Bootstraps the WPF Application + ModernWpf (Fluent) theme so WPF windows
  * (UI/Modern/*.xaml) can be shown from the WinForms host.
  *
@@ -28,9 +28,9 @@ using System;
 using System.Windows;
 using ModernWpf;
 using ModernWpf.Controls;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     internal static class WpfHost
     {

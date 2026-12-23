@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Add Custom App dialog (ModernWpf / Fluent)
+ * Richcord - Add Custom App dialog (ModernWpf / Fluent)
  * GUI replacement for hand-editing apps.json: builds a full AppConfig entry
  * (process + match modes, optional window-title match, details template,
  * large image, timestamps, buttons, optional per-app Application ID) and
@@ -27,10 +27,10 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using geetRPCS.Models;
-using geetRPCS.Services;
+using Richcord.Models;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class AddCustomAppWindow : Window
     {

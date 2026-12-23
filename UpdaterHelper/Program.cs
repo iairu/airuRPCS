@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Updater Helper
+ * Richcord - Updater Helper
  * Helper utility for performing automated updates
  */
 /*
@@ -18,11 +18,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Runtime.InteropServices;
-using geetRPCS.Utils;
+using Richcord.Utils;
 
 [assembly: Guid("C649A8F7-9477-4402-8618-97F107198C82")]
 
-namespace geetRPCS.Updater
+namespace Richcord.Updater
 {
     class Program
     {
@@ -38,7 +38,7 @@ namespace geetRPCS.Updater
         {
             try
             {
-                Console.Title = "geetRPCS Maintenance";
+                Console.Title = "Richcord Maintenance";
                 ShowHeader();
 
                 // Parse args
@@ -81,7 +81,7 @@ namespace geetRPCS.Updater
 
                 // Step 1: Wait for app to close
                 Step(1, "Waiting for application to close...");
-                if (!WaitForExit("geetRPCS", MAX_WAIT_SECONDS))
+                if (!WaitForExit("Richcord", MAX_WAIT_SECONDS))
                 {
                     Error("Application still running!");
                     Wait();
@@ -266,7 +266,7 @@ namespace geetRPCS.Updater
             try
             {
                 string? parent = Path.GetDirectoryName(source);
-                if (!string.IsNullOrEmpty(parent) && parent.Contains("geetRPCS_update"))
+                if (!string.IsNullOrEmpty(parent) && parent.Contains("Richcord_update"))
                 {
                     Thread.Sleep(200);
                     Directory.Delete(parent, true);
@@ -281,7 +281,7 @@ namespace geetRPCS.Updater
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine();
-            Console.WriteLine("  geetRPCS Maintenance Tool v1.4.8");
+            Console.WriteLine("  Richcord Maintenance Tool v1.5.1");
             Console.WriteLine("  --------------------------------");
             Console.ResetColor();
             Console.WriteLine();

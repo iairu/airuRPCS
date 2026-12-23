@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Update Dialogs (facade)
+ * Richcord - Update Dialogs (facade)
  * The four update dialogs now live in UI/Modern/UpdateDialog (WPF ModernWpf).
  * This class keeps the original method signatures so existing call sites
  * (Program.cs, UpdateChecker.cs) are unchanged.
@@ -14,9 +14,9 @@
  *     http://www.apache.org/licenses/LICENSE-2.0
  */
 
-using static geetRPCS.Services.UpdateChecker;
+using static Richcord.Services.UpdateChecker;
 
-namespace geetRPCS.UI
+namespace Richcord.UI
 {
     internal static class UpdateDialogs
     {

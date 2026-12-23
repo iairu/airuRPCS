@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Segoe Fluent glyph constants
+ * Richcord - Segoe Fluent glyph constants
  * Single source of truth for the icon glyphs used by the ModernWpf windows AND
  * the WinForms tray menu. The font is Segoe Fluent Icons (Windows 11) with a
  * Segoe MDL2 Assets fallback (Windows 10) — the codepoints are identical in
@@ -18,7 +18,7 @@
 using System;
 using System.Windows.Media;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     /// <summary>Segoe Fluent Icons glyphs (shared so no window hardcodes the codepoints).</summary>
     public static class FluentGlyphs

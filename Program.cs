@@ -1,6 +1,6 @@
 /**
- * geetRPCS - Main Application
- * Discord Rich Presence Custom Switcher main logic.
+ * Richcord - Main Application
+ * rich presence for Discord main logic.
  *
  * This file is deliberately slim: it acts as the application host (entry point,
  * tray icon, hotkeys, preview form) and wires the feature components together:
@@ -30,10 +30,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DiscordRPC;
-using geetRPCS.Services;
-using geetRPCS.UI;
-using geetRPCS.UI.Modern;
-using geetRPCS.Utils;
+using Richcord.Services;
+using Richcord.UI;
+using Richcord.UI.Modern;
+using Richcord.Utils;
 
 class Program : ApplicationContext, IAppHost, ITrayShell
 {
@@ -51,7 +51,7 @@ class Program : ApplicationContext, IAppHost, ITrayShell
     private HotkeyManagerWindow? _hotkeyWindow;
     private UpdateChecker.GitHubRelease? _pendingUpdate;
     // Per-session Manage Apps open stats (logged as a summary at exit) so a
-    // still-failing freeze report can be mapped from geetRPCS.log without
+    // still-failing freeze report can be mapped from Richcord.log without
     // asking the user to instrument anything.
     private long _openCount, _openTotalMs, _openMaxMs;
 
@@ -73,8 +73,15 @@ class Program : ApplicationContext, IAppHost, ITrayShell
     [STAThread]
     static void Main(string[] args)
     {
-        using (Mutex mutex = new Mutex(true, "geetRPCS-v1-SingleInstance", out bool createdNew))
+        using (Mutex mutex = new Mutex(true, "Richcord-v1-SingleInstance", out bool createdNew))
         {
+            // An older build (still named geetRPCS) running at the same time would
+            // fight over the Discord presence.
+            if (createdNew && Mutex.TryOpenExisting(LegacyMigration.LegacyMutex, out var legacy))
+            {
+                legacy.Dispose();
+                createdNew = false;
+            }
             if (!createdNew)
             {
                 // Pre-WPF path: the WPF host is only initialized below, so this
@@ -91,6 +98,8 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             // WPF host for the ModernWpf windows (UI/Modern). Must run before any WPF window opens.
             WpfHost.EnsureInitialized();
             LogService.Initialize();
+            LegacyMigration.MigrateStartupEntry(StartupTask.AppName, Application.ExecutablePath);
+            foreach (string note in LegacyMigration.Notes) Log(note, "INFO", "Migration");
             // Leave a trace for every unhandled exception. The runtime log showed
             // a process death with zero log lines (right after "Creating
             // PresencePreviewWindow..."): WPF dispatcher exceptions and WinForms
@@ -457,11 +466,11 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         private readonly AppCoordinator _coordinator;
         public StudioHost(Program shell, AppCoordinator coordinator) { _shell = shell; _coordinator = coordinator; }
 
-        public geetRPCS.Models.Config Config => _coordinator.Config;
-        public IReadOnlyList<geetRPCS.Models.AppConfig> Apps => AppConfigManager.Apps;
+        public Richcord.Models.Config Config => _coordinator.Config;
+        public IReadOnlyList<Richcord.Models.AppConfig> Apps => AppConfigManager.Apps;
         public ICollection<string> DisabledApps
             => new HashSet<string>(_coordinator.DisabledApps, StringComparer.OrdinalIgnoreCase);
-        public Dictionary<string, geetRPCS.Models.AppOverrideConfig> Overrides => _coordinator.Overrides;
+        public Dictionary<string, Richcord.Models.AppOverrideConfig> Overrides => _coordinator.Overrides;
         public ICollection<string> CustomProcesses => CustomProcessSet();
         public string ActivePreset => SettingsService.Instance.ActivePreset;
         public Action OpenFullLibrary => _shell.OpenFullLibrary;
@@ -472,14 +481,14 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             _ = _coordinator.SaveSettingsAsync();
         }
 
-        public void SetOverride(string process, geetRPCS.Models.AppOverrideConfig? ov)
+        public void SetOverride(string process, Richcord.Models.AppOverrideConfig? ov)
         {
             _coordinator.SetAppOverride(process, ov);
             _ = _coordinator.SaveSettingsAsync();
             _coordinator.RefreshCurrentPresence();
         }
 
-        public void AddCustomApp(geetRPCS.Models.AppConfig app) => _coordinator.AddCustomApp(app);
+        public void AddCustomApp(Richcord.Models.AppConfig app) => _coordinator.AddCustomApp(app);
         public void RemoveCustomApp(string process) => _coordinator.RemoveCustomApp(process);
 
         public string FallbackIcon => SettingsService.Instance.FallbackIcon;
@@ -866,7 +875,7 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         catch (Exception ex) { Log($"ShowBalloonTip error: {ex.Message}"); }
     }
 
-    private static void Log(string message, string level = "INFO", string module = "geetRPCS")
+    private static void Log(string message, string level = "INFO", string module = "Richcord")
     {
         // Delegate to centralized LogService (kept for backward compatibility).
         LogService.Log(message, level, module);

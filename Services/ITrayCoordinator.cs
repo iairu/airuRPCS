@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Tray coordinator contracts
+ * Richcord - Tray coordinator contracts
  * Narrow interfaces over AppCoordinator / StatsCoordinator so the tray menu can
  * be built and exercised end-to-end (Rebuild + clicks) in tests with lightweight
  * fakes, without spinning up the full application (Program + AppCoordinator +
@@ -16,9 +16,9 @@
  */
 
 using System.Threading.Tasks;
-using geetRPCS.Models;
+using Richcord.Models;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     /// <summary>Statistics views/exports used by the tray menu (subset of StatsCoordinator).</summary>
     internal interface IStatsCoordinator

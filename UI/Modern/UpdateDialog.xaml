@@ -1,5 +1,5 @@
 <!--
-    geetRPCS - Update dialog (ModernWpf / Fluent).
+    Richcord - Update dialog (ModernWpf / Fluent).
     Replaces the four WinForms dialogs in UI/UpdateDialogs.cs:
       - Enhanced update (version row, changelog, in-app download with
         progress/cancel, PowerShell command, GitHub releases link)
@@ -8,7 +8,7 @@
       - Up-to-date confirmation
     One window; each static factory configures the visible sections.
 -->
-<Window x:Class="geetRPCS.UI.Modern.UpdateDialog"
+<Window x:Class="Richcord.UI.Modern.UpdateDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"

@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Tests
+ * Richcord - Tests
  * Minimal dependency-free test runner (no test framework needed).
  * Run with: dotnet run --project Tests
  */
@@ -20,11 +20,11 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using DiscordRPC;
-using geetRPCS.Models;
-using geetRPCS.Services;
-using geetRPCS.UI;
-using geetRPCS.UI.Modern;
-using geetRPCS.Utils;
+using Richcord.Models;
+using Richcord.Services;
+using Richcord.UI;
+using Richcord.UI.Modern;
+using Richcord.Utils;
 
 namespace Tests
 {
@@ -260,16 +260,16 @@ namespace Tests
                 var parent = new System.Drawing.Rectangle(1200, 500, 260, 400);   // room on the right
                 var item = new System.Drawing.Rectangle(1201, 620, 258, 24);
                 var size = new System.Drawing.Size(200, 150);
-                var p1 = geetRPCS.UI.SubmenuPlacement.Compute(parent, item, size, 4, work);
+                var p1 = Richcord.UI.SubmenuPlacement.Compute(parent, item, size, 4, work);
                 Check("submenu opens flush right of the menu (shared border, no gap)",
-                    p1.X == parent.Right - geetRPCS.UI.SubmenuPlacement.BorderOverlap);
+                    p1.X == parent.Right - Richcord.UI.SubmenuPlacement.BorderOverlap);
                 Check("submenu's first item is level with the hovered item", p1.Y == item.Top - 4);
                 var nearEdge = new System.Drawing.Rectangle(1700, 500, 210, 400);
-                var p2 = geetRPCS.UI.SubmenuPlacement.Compute(nearEdge, item, size, 4, work);
+                var p2 = Richcord.UI.SubmenuPlacement.Compute(nearEdge, item, size, 4, work);
                 Check("submenu flips left, flush, when the right side is off-screen",
-                    p2.X == nearEdge.Left - size.Width + geetRPCS.UI.SubmenuPlacement.BorderOverlap);
+                    p2.X == nearEdge.Left - size.Width + Richcord.UI.SubmenuPlacement.BorderOverlap);
                 var low = new System.Drawing.Rectangle(1201, 1010, 258, 24);
-                var p3 = geetRPCS.UI.SubmenuPlacement.Compute(parent, low, size, 4, work);
+                var p3 = Richcord.UI.SubmenuPlacement.Compute(parent, low, size, 4, work);
                 Check("submenu is kept above the taskbar", p3.Y + size.Height == work.Bottom);
             }
 
@@ -284,7 +284,7 @@ namespace Tests
                 UiErrorGuard.Reset();
                 Check("session duration formats readably",
                     SessionMonitor.Format(TimeSpan.FromMinutes(95)) == "1h 35m" && SessionMonitor.Format(TimeSpan.FromSeconds(42)) == "42s");
-                string tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "airurpcs-session-test.json");
+                string tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "richcord-session-test.json");
                 System.IO.File.WriteAllText(tmp, "{\"Pid\":42,\"Version\":\"1.4.2\",\"Started\":\"2026-01-01T10:00:00\",\"LastAlive\":\"2026-01-01T11:00:00\"}");
                 var marker = SessionMonitor.ReadMarker(tmp);
                 Check("leftover session marker is read back", marker != null && marker.Pid == 42 && marker.LastAlive.Hour == 11);
@@ -332,9 +332,29 @@ namespace Tests
                     !HotkeyCatalog.Resolve(new Dictionary<string, string> { ["pause"] = "Shift+P" })["pause"].HasValue);
             }
 
+            Console.WriteLine("Legacy migration (geetRPCS -> Richcord):");
+            {
+                string oldDir = @"C:\Users\u\AppData\Local\geetRPCS", newDir = @"C:\Users\u\AppData\Local\Richcord";
+                var present = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    Path.Combine(oldDir, "settings.json"), Path.Combine(oldDir, "statistics.json"),
+                    Path.Combine(oldDir, "apps.json"), Path.Combine(oldDir, "geetRPCS.log"),
+                    Path.Combine(newDir, "statistics.json"),
+                };
+                var plan = LegacyMigration.Plan(oldDir, newDir, present.Contains).ToList();
+                Check("copies user files missing from the new folder", plan.SequenceEqual(new[] { "settings.json" }));
+                Check("never copies shipped files or logs", !plan.Contains("apps.json") && !plan.Contains("geetRPCS.log"));
+                Check("same folder means nothing to do", !LegacyMigration.Plan(oldDir, oldDir + "\\", present.Contains).Any());
+                Check("no legacy folder means nothing to do", !LegacyMigration.Plan(oldDir, newDir, _ => false).Any());
+            }
+
             Console.WriteLine("Fallback icons (apps without artwork):");
             {
-                const string def = "geetrpcs-logo";
+                string def = FallbackIcons.DefaultLogoKey;
+                Check("legacy logo key maps to the Richcord logo", FallbackIcons.Upgrade("geetrpcs-logo") == FallbackIcons.DefaultLogoKey
+                    && FallbackIcons.Upgrade("geetrpcs-small") == FallbackIcons.DefaultSmallKey && FallbackIcons.Upgrade("flstudio") == "flstudio");
+                Check("legacy logo key still counts as 'no artwork'", FallbackIcons.LacksArtwork("geetrpcs-logo", null));
+                Check("Richcord images are valid Discord image URLs", FallbackIcons.IsImageUrl(FallbackIcons.DefaultLogoKey) && FallbackIcons.IsImageUrl(FallbackIcons.DefaultSmallKey));
                 var noArt = new AppConfig { Process = "gw2-64", LargeKey = def };
                 var scanned = new AppConfig { Process = "mytool", LargeKey = null };
                 var withArt = new AppConfig { Process = "fl64", LargeKey = "flstudio" };
@@ -456,21 +476,21 @@ namespace Tests
                 File.WriteAllText(Path.Combine(sub, "a.txt"), "hello");
                 File.WriteAllText(Path.Combine(tmpDir, "b.txt"), "world");
 
-                string h1 = geetRPCS.Utils.DirectoryChecksum.Compute(tmpDir);
-                string h2 = geetRPCS.Utils.DirectoryChecksum.Compute(tmpDir);
+                string h1 = Richcord.Utils.DirectoryChecksum.Compute(tmpDir);
+                string h2 = Richcord.Utils.DirectoryChecksum.Compute(tmpDir);
                 Check("hash is deterministic (same dir computed twice)", h1 == h2);
                 Check("hash is 64 uppercase hex chars", h1.Length == 64 && h1 == h1.ToUpperInvariant());
 
                 File.WriteAllText(Path.Combine(sub, "a.txt"), "hello world");
-                string h3 = geetRPCS.Utils.DirectoryChecksum.Compute(tmpDir);
+                string h3 = Richcord.Utils.DirectoryChecksum.Compute(tmpDir);
                 Check("hash changes when content changes", h3 != h1);
 
                 File.WriteAllText(Path.Combine(sub, "a.txt"), "hello");
-                string h4 = geetRPCS.Utils.DirectoryChecksum.Compute(tmpDir);
+                string h4 = Richcord.Utils.DirectoryChecksum.Compute(tmpDir);
                 Check("hash is independent of file timestamps", h4 == h1);
 
                 File.Move(Path.Combine(sub, "a.txt"), Path.Combine(tmpDir, "a-moved.txt"));
-                string h5 = geetRPCS.Utils.DirectoryChecksum.Compute(tmpDir);
+                string h5 = Richcord.Utils.DirectoryChecksum.Compute(tmpDir);
                 Check("hash changes when a file is renamed/moved", h5 != h1);
             }
             finally
@@ -669,7 +689,7 @@ namespace Tests
                 memWin.Close();
                 for (int i = 0; i < 30; i++) { System.Windows.Forms.Application.DoEvents(); Thread.Sleep(10); }
                 GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect();
-                geetRPCS.Utils.MemoryHelper.TrimMemory();
+                Richcord.Utils.MemoryHelper.TrimMemory();
                 long afterTrim = WorkingSet();
                 Console.WriteLine("      [working set] before={0}KB open={1}KB afterTrim={2}KB",
                     before / 1024, afterOpen / 1024, afterTrim / 1024);
@@ -1045,8 +1065,8 @@ namespace Tests
                     Assets = new Assets
                     {
                         LargeImageText = "Richcord",
-                        LargeImageKey = "geetrpcs-logo",
-                        SmallImageKey = "geetrpcs-small"
+                        LargeImageKey = FallbackIcons.DefaultLogoKey,
+                        SmallImageKey = FallbackIcons.DefaultSmallKey
                     },
                     Buttons = new[] { new DiscordRPC.Button { Label = "Open Link", Url = "https://example.com" } }
                 });
@@ -1146,7 +1166,7 @@ namespace Tests
 
                 var upToDateWin = UpdateDialog.CreateUpToDate();
                 Check("up-to-date dialog shows current version",
-                    upToDateWin.VersionLeftValueText == "v" + geetRPCS.Utils.AppVersion.VersionText);
+                    upToDateWin.VersionLeftValueText == "v" + Richcord.Utils.AppVersion.VersionText);
                 // Language-agnostic: the header must equal the localized title
                 // (emoji stripped) whatever UI language the machine uses.
                 Check("up-to-date header title has no duplicate emoji",
@@ -1158,7 +1178,7 @@ namespace Tests
                 {
                     TagName = "v9.9.9",
                     Body = "- fix a bug",
-                    HtmlUrl = "https://github.com/geetcr4ck/geetRPCS/releases",
+                    HtmlUrl = "https://github.com/iairu/richcord/releases",
                     PublishedAt = new DateTime(2026, 8, 10, 12, 0, 0)
                 });
                 Check("enhanced dialog shows latest version", enhancedWin.VersionRightValueText == "v9.9.9");
@@ -1941,7 +1961,7 @@ namespace Tests
                 IntPtr hWnd = new System.Windows.Interop.WindowInteropHelper(kWin).Handle;
                 var swKeys = System.Diagnostics.Stopwatch.StartNew();
                 foreach (char c in "abcdefgh")
-                    geetRPCS.Utils.PInvoke.User32.SendMessage(hWnd, geetRPCS.Utils.PInvoke.User32.WM_CHAR, (IntPtr)c, IntPtr.Zero);
+                    Richcord.Utils.PInvoke.User32.SendMessage(hWnd, Richcord.Utils.PInvoke.User32.WM_CHAR, (IntPtr)c, IntPtr.Zero);
                 swKeys.Stop();
                 for (int i = 0; i < 5; i++) { System.Windows.Forms.Application.DoEvents(); Thread.Sleep(10); }
                 Console.WriteLine("      [8 real WM_CHAR keystrokes] {0} ms", swKeys.ElapsedMilliseconds);

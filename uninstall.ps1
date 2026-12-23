@@ -1,203 +1,46 @@
-function Uninstall-GeetRPCS {
-    [CmdletBinding()]
-    param(
-        [Parameter(Mandatory = $false)]
-        [switch]$Silent,
+# Richcord uninstaller.
+#   irm https://raw.githubusercontent.com/iairu/richcord/main/uninstall.ps1 | iex
+# Removes the installed Richcord MSI (and an older geetRPCS/airuRPCS install of
+# it, which shares the same upgrade code). Your settings and statistics in
+# %LOCALAPPDATA%\Richcord are kept unless you choose to delete them.
 
-        [Parameter(Mandatory = $false)]
-        [switch]$KeepUserData
-    )
+function Uninstall-Richcord {
+    $upgradeCode = '{8E0C1C9A-3F5B-4C51-9C1E-4A7B2D6E9F10}'
 
-    $installDir = "$env:LOCALAPPDATA\geetRPCS"
-    $desktopShortcut = Join-Path ([Environment]::GetFolderPath("Desktop")) "geetRPCS.lnk"
-    $startMenuFolder = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\geetRPCS"
+    Write-Host ''
+    Write-Host '  Richcord uninstaller' -ForegroundColor Red
+    Write-Host ''
 
-    # ══════════════════════════════════════════════════════════════
-    # HELPER FUNCTION: Show Yes/No Prompt
-    # ══════════════════════════════════════════════════════════════
-    function Show-YesNo {
-        param (
-            [string]$Question,
-            [bool]$Default = $true
-        )
+    Get-Process -Name 'Richcord', 'geetRPCS' -ErrorAction SilentlyContinue | Stop-Process -Force
 
-        $defaultText = if ($Default) { "Y/n" } else { "y/N" }
-        $response = Read-Host "$Question [$defaultText]"
-
-        if ([string]::IsNullOrWhiteSpace($response)) {
-            return $Default
-        }
-
-        return $response.ToLower() -eq 'y' -or $response.ToLower() -eq 'yes'
+    $installer = New-Object -ComObject WindowsInstaller.Installer
+    $products = @($installer.GetType().InvokeMember('RelatedProducts', 'GetProperty', $null, $installer, @($upgradeCode)))
+    if ($products.Count -eq 0) {
+        Write-Host '  Richcord is not installed.' -ForegroundColor Yellow
+    }
+    foreach ($code in $products) {
+        Write-Host "  Removing $code..."
+        $p = Start-Process msiexec.exe -ArgumentList @('/x', $code, '/passive', '/norestart') -Wait -PassThru
+        if ($p.ExitCode -ne 0 -and $p.ExitCode -ne 3010) { Write-Warning "msiexec exited with code $($p.ExitCode)." }
     }
 
-    # ══════════════════════════════════════════════════════════════
-    # HEADER
-    # ══════════════════════════════════════════════════════════════
-    Clear-Host
-    Write-Host ""
-    Write-Host "  ╔═══════════════════════════════════════════╗" -ForegroundColor Red
-    Write-Host "  ║                                           ║" -ForegroundColor Red
-    Write-Host "  ║         geetRPCS Uninstaller              ║" -ForegroundColor Red
-    Write-Host "  ║                                           ║" -ForegroundColor Red
-    Write-Host "  ╚═══════════════════════════════════════════╝" -ForegroundColor Red
-    Write-Host ""
-
-    # ══════════════════════════════════════════════════════════════
-    # CHECK IF INSTALLED
-    # ══════════════════════════════════════════════════════════════
-    if (-not (Test-Path $installDir)) {
-        Write-Host "  ⚠️  geetRPCS is not installed." -ForegroundColor Yellow
-        Write-Host "  📁 Expected location: $installDir" -ForegroundColor DarkGray
-        Write-Host ""
-        return
+    # Leftover startup entries from any version.
+    foreach ($name in 'Richcord', 'geetRPCS') {
+        Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name $name -ErrorAction SilentlyContinue
     }
 
-    # Show current installation info
-    $versionFile = Join-Path $installDir ".version"
-    if (Test-Path $versionFile) {
-        $versionData = Get-Content $versionFile -Raw | ConvertFrom-Json -ErrorAction SilentlyContinue
-        if ($versionData) {
-            Write-Host "  📦 Installed Version: $($versionData.version) ($($versionData.type))" -ForegroundColor Cyan
-            Write-Host "  📅 Installed At: $($versionData.installedAt)" -ForegroundColor DarkGray
-            Write-Host ""
+    $data = Join-Path $env:LOCALAPPDATA 'Richcord'
+    if (Test-Path $data) {
+        $answer = Read-Host "  Also delete your settings and statistics in $data? (y/N)"
+        if ($answer -match '^(y|yes)$') {
+            Remove-Item $data -Recurse -Force
+            Write-Host '  Deleted.'
         }
     }
 
-    # ══════════════════════════════════════════════════════════════
-    # CONFIRMATION (if not Silent)
-    # ══════════════════════════════════════════════════════════════
-    if (-not $Silent) {
-        $confirm = Show-YesNo -Question "  Are you sure you want to uninstall geetRPCS?" -Default $false
-        if (-not $confirm) {
-            Write-Host ""
-            Write-Host "  ❌ Uninstallation cancelled." -ForegroundColor Yellow
-            Write-Host ""
-            return
-        }
-
-        if (-not $PSBoundParameters.ContainsKey('KeepUserData')) {
-            Write-Host ""
-            $KeepUserData = Show-YesNo -Question "  Keep user data (settings.json, statistics.json)?" -Default $false
-        }
-
-        Write-Host ""
-    }
-
-    try {
-        # ══════════════════════════════════════════════════════════════
-        # [1/4] CLOSE RUNNING INSTANCE
-        # ══════════════════════════════════════════════════════════════
-        $process = Get-Process | Where-Object { $_.ProcessName -eq "geetRPCS" }
-        if ($process) {
-            Write-Host "[1/4] Closing running instance..." -ForegroundColor Yellow
-            Stop-Process -Name "geetRPCS" -Force
-            Start-Sleep -Seconds 2
-            Write-Host "      └─ ✅ Process terminated" -ForegroundColor DarkGray
-        }
-        else {
-            Write-Host "[1/4] No running instance found" -ForegroundColor DarkGray
-        }
-
-        # ══════════════════════════════════════════════════════════════
-        # [2/4] BACKUP USER DATA (if KeepUserData)
-        # ══════════════════════════════════════════════════════════════
-        $backupDir = $null
-        if ($KeepUserData) {
-            Write-Host "[2/4] Backing up user data..." -ForegroundColor Yellow
-            $backupDir = Join-Path $env:TEMP "geetRPCS_backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
-            New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-
-            $filesToBackup = @("settings.json", "statistics.json", "apps.json", "config.json", "witty.json")
-            $backed = 0
-
-            foreach ($file in $filesToBackup) {
-                $filePath = Join-Path $installDir $file
-                if (Test-Path $filePath) {
-                    Copy-Item -Path $filePath -Destination $backupDir -Force
-                    $backed++
-                }
-            }
-
-            if ($backed -gt 0) {
-                Write-Host "      └─ ✅ Backed up $backed files to $backupDir" -ForegroundColor DarkGray
-            }
-            else {
-                Write-Host "      └─ No user data found to backup" -ForegroundColor DarkGray
-            }
-        }
-        else {
-            Write-Host "[2/4] Skipping backup (user data will be deleted)" -ForegroundColor DarkGray
-        }
-
-        # ══════════════════════════════════════════════════════════════
-        # [3/4] REMOVE SHORTCUTS
-        # ══════════════════════════════════════════════════════════════
-        Write-Host "[3/4] Removing shortcuts..." -ForegroundColor Yellow
-
-        $shortcutsRemoved = 0
-
-        if (Test-Path $desktopShortcut) {
-            Remove-Item $desktopShortcut -Force
-            $shortcutsRemoved++
-            Write-Host "      ├─ ✅ Desktop shortcut" -ForegroundColor DarkGray
-        }
-
-        if (Test-Path $startMenuFolder) {
-            Remove-Item $startMenuFolder -Recurse -Force
-            $shortcutsRemoved++
-            Write-Host "      ├─ ✅ Start Menu folder" -ForegroundColor DarkGray
-        }
-
-        if ($shortcutsRemoved -eq 0) {
-            Write-Host "      └─ No shortcuts found" -ForegroundColor DarkGray
-        }
-        else {
-            Write-Host "      └─ Removed $shortcutsRemoved shortcut(s)" -ForegroundColor DarkGray
-        }
-
-        # ══════════════════════════════════════════════════════════════
-        # [4/4] REMOVE INSTALLATION DIRECTORY
-        # ══════════════════════════════════════════════════════════════
-        Write-Host "[4/4] Removing installation directory..." -ForegroundColor Yellow
-
-        Remove-Item -Path $installDir -Recurse -Force -ErrorAction Stop
-        Write-Host "      └─ ✅ Removed: $installDir" -ForegroundColor DarkGray
-
-        # ══════════════════════════════════════════════════════════════
-        # REMOVE STARTUP REGISTRY (if exists)
-        # ══════════════════════════════════════════════════════════════
-        $registryPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
-        $registryName = "geetRPCS"
-
-        if (Get-ItemProperty -Path $registryPath -Name $registryName -ErrorAction SilentlyContinue) {
-            Remove-ItemProperty -Path $registryPath -Name $registryName -ErrorAction SilentlyContinue
-            Write-Host "      └─ ✅ Removed startup registry entry" -ForegroundColor DarkGray
-        }
-
-        # ══════════════════════════════════════════════════════════════
-        # DONE
-        # ══════════════════════════════════════════════════════════════
-        Write-Host ""
-        Write-Host "  ╔═══════════════════════════════════════════╗" -ForegroundColor Green
-        Write-Host "  ║  ✅ Uninstallation completed successfully! ║" -ForegroundColor Green
-        Write-Host "  ╚═══════════════════════════════════════════╝" -ForegroundColor Green
-        Write-Host ""
-
-        if ($KeepUserData -and $backupDir) {
-            Write-Host "  📁 User data backup: $backupDir" -ForegroundColor Cyan
-            Write-Host ""
-        }
-
-        Write-Host "  Thank you for using geetRPCS! 👋" -ForegroundColor Magenta
-        Write-Host ""
-
-    }
-    catch {
-        Write-Host ""
-        Write-Host "  ❌ Uninstallation failed: $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host ""
-    }
+    Write-Host ''
+    Write-Host '  Richcord has been removed.' -ForegroundColor Green
+    Write-Host ''
 }
 
-Uninstall-GeetRPCS
+Uninstall-Richcord

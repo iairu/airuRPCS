@@ -1,15 +1,15 @@
 <!--
-    geetRPCS - Discord Presence Preview window (ModernWpf / Fluent).
+    Richcord - Discord Presence Preview window (ModernWpf / Fluent).
     ModernWpf-styled card: rounded large image + small status badge,
     app name / details / state / elapsed, up to two action buttons,
     asset info with CDN status, and footer actions (refresh / clear
     cache / always-on-top). Double-click anywhere hides the window.
 -->
-<Window x:Class="geetRPCS.UI.Modern.PresencePreviewWindow"
+<Window x:Class="Richcord.UI.Modern.PresencePreviewWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"
-        xmlns:local="clr-namespace:geetRPCS.UI.Modern"
+        xmlns:local="clr-namespace:Richcord.UI.Modern"
         Title="Discord Presence Preview"
         Width="360"
         SizeToContent="Height"

@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json.Serialization;
 
-namespace geetRPCS.Models
+namespace Richcord.Models
 {
     public class DiscordAsset
     {

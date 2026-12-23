@@ -1,6 +1,6 @@
 /**
- * geetRPCS - App Settings
- * Application settings models for geetRPCS
+ * Richcord - App Settings
+ * Application settings models for Richcord
  */
 /*
  * Copyright (c) 2026 geetcr4ck
@@ -16,7 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace geetRPCS.Models
+namespace Richcord.Models
 {
     public class AppSettings
     {

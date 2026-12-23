@@ -43,11 +43,11 @@
 2. The **Presence Studio** opens on first launch: it scans your PC, shows a Discord-style preview for each app it finds, and you click the cards you want on your profile.
 3. That's it. Richcord lives in the tray; right-click it for every option, including **❓ Help & Guide**.
 
-Prefer no installer? Grab **`Richcord-v<version>-portable.zip`**, unzip anywhere and run `geetRPCS.exe`. Every release also lists SHA-256 checksums.
+Prefer no installer? Grab **`Richcord-v<version>-portable.zip`**, unzip anywhere and run `Richcord.exe`. Every release also lists SHA-256 checksums.
 
 **Uninstall:** Windows Settings → Apps → Installed apps → **Richcord** → Uninstall.
 
-> 💡 Coming from geetRPCS or an airuRPCS test build? Richcord keeps using `%LOCALAPPDATA%\geetRPCS`, so your settings and statistics carry over. airuRPCS installs are upgraded in place by the new installer.
+> 💡 Coming from geetRPCS or airuRPCS? The installer upgrades it in place, and on first start Richcord copies your settings and statistics over from `%LOCALAPPDATA%\geetRPCS`.
 
 <details>
 <summary><b>🛠️ For Developers: Build from Source</b></summary>
@@ -59,13 +59,13 @@ git clone https://github.com/iairu/richcord.git
 cd richcord
 
 # Portable: single self-contained EXE
-dotnet publish geetRPCS.csproj -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true --output publish/portable
+dotnet publish Richcord.csproj -c Release -r win-x64 -p:PublishSingleFile=true -p:SelfContained=true --output publish/portable
 
 # Run the test suite (Windows)
 dotnet run --project Tests
 ```
 
-**Releasing:** bump `<Version>` in `geetRPCS.csproj` and push to `main`. Once CI passes, `.github/workflows/release.yml` builds the installer (`installer/build_msi.py`, needs the `msitools` and `wixl` packages), a portable zip and checksums, and publishes the GitHub release `v<version>`. Pushes that keep the version publish nothing. Optional hand-written notes go in `.github/release-notes/v<version>.md`; otherwise the version's CHANGELOG section is used.
+**Releasing:** bump `<Version>` in `Richcord.csproj` and push to `main`. Once CI passes, `.github/workflows/release.yml` builds the installer (`installer/build_msi.py`, needs the `msitools` and `wixl` packages), a portable zip and checksums, and publishes the GitHub release `v<version>`. Pushes that keep the version publish nothing. Optional hand-written notes go in `.github/release-notes/v<version>.md`; otherwise the version's CHANGELOG section is used.
 
 </details>
 
@@ -110,7 +110,7 @@ dotnet run --project Tests
 - 🔇 Optional auto-update from Richcord releases (default off) + automatic app-database sync
 - 🔁 Network retry, shared `HttpClient`, true hot reload of `config.json` / `apps.json`
 - 📡 Telemetry is **off by default**; see [PRIVACY.md](PRIVACY.md) for exactly what it would send
-- 🪵 Centralized logging to `%LOCALAPPDATA%\geetRPCS\geetRPCS.log` (tray → **Open Log File**): records why each run ended, crashes with full details, Windows crash entries after an unexpected stop, and a health line (memory, GDI/USER handles) every 30 minutes
+- 🪵 Centralized logging to `%LOCALAPPDATA%\Richcord\Richcord.log` (tray → **Open Log File**): records why each run ended, crashes with full details, Windows crash entries after an unexpected stop, and a health line (memory, GDI/USER handles) every 30 minutes
 - 🧹 Event-driven memory trims (no scheduled 30-min cycle), FIFO 16-entry preview image cache
 
 > 🆕 **New in Richcord** — the Presence Studio (PC scan + click-to-toggle preview grid), quick styles including 🐧 Linus, fun fallback icons, a keyboard-shortcut manager, tray toggles that show On/Off, crash-proof error handling with exit-reason logging, and telemetry off by default. Full list in the [changelog](CHANGELOG.md).
@@ -214,7 +214,7 @@ Out of the box Richcord works without any config file. Edit [`config.json`](conf
     "ActiveState": "{window_title}",
     "showTimestamps": true,
     "Assets": {
-      "LargeImageKey": "geetrpcs-logo",
+      "LargeImageKey": "richcord-logo",
       "LargeImageText": "Richcord v1.5.0",
       "SmallImageKey": "verified",
       "SmallImageText": "Powered by Richcord"
@@ -266,13 +266,13 @@ Download the newest `Richcord-<version>-setup.msi` from [Releases](https://githu
 <summary><b>Where are my config, stats, and log files?</b></summary>
 
 ```
-📁 %LOCALAPPDATA%\geetRPCS\
+📁 %LOCALAPPDATA%\Richcord\
 ├── config.json        # optional Discord RPC configuration
 ├── settings.json      # user settings & custom apps
 ├── statistics.json    # usage statistics
-└── geetRPCS.log       # log file
+└── Richcord.log       # log file
 
-📁 Install folder (the same %LOCALAPPDATA%\geetRPCS, next to geetRPCS.exe)
+📁 Install folder (the same %LOCALAPPDATA%\Richcord, next to Richcord.exe)
 ├── apps.json          # application database
 ├── witty.json         # witty texts
 └── Languages/         # translation files

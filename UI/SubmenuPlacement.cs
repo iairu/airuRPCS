@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Tray submenu placement
+ * Richcord - Tray submenu placement
  * WinForms places tray submenus with a visible gap from the parent menu
  * (worse with per-monitor DPI and Windows 11's popup chrome). Every submenu
  * is moved to the spot a native menu uses: its edge against the parent
@@ -21,7 +21,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace geetRPCS.UI
+namespace Richcord.UI
 {
     internal static class SubmenuPlacement
     {

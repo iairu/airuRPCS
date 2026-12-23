@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Help & Guide window (ModernWpf / Fluent)
+ * Richcord - Help & Guide window (ModernWpf / Fluent)
  * In-app guide distilled from the README (getting started, customization,
  * features, updates, troubleshooting, About). Content comes from the
  * guide_* localization keys; the About topic adds links to the full
@@ -25,9 +25,9 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class GuideWindow : Window
     {

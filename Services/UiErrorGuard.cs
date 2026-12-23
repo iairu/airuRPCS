@@ -1,5 +1,5 @@
 /**
- * geetRPCS - UI-thread error guard
+ * Richcord - UI-thread error guard
  * Logs an exception that escaped a click handler, window or menu action on
  * the WPF or WinForms UI thread, and lets the app keep running. Logging is
  * rate-limited so an error that repeats in a loop cannot flood the log.
@@ -16,7 +16,7 @@
 
 using System;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal static class UiErrorGuard
     {

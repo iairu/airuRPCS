@@ -1,10 +1,29 @@
 # Changelog
 
-All notable changes to **geetRPCS**, newest first. Entries before v1.3.4 are condensed from repository history; the v1.0.0 – v1.2.9 period is reconstructed from git tags and the READMEs of the time.
+All notable changes to **Richcord**, newest first. Entries before v1.3.4 are condensed from repository history; the v1.0.0 – v1.2.9 period is reconstructed from git tags and the READMEs of the time.
 
 ---
 
-## v1.5.0 — Richcord
+## v1.5.1 — Richcord everywhere
+
+The last traces of the old names are gone: the program, its data folder, the Discord images and the release downloads are all Richcord now. Your settings move over on their own.
+
+### Changed 🔄
+
+- `[BRAND]` **Program file is now `Richcord.exe`** – Task Manager, the Startup apps list and Windows' "open with" lists show Richcord. The installer installs to `%LOCALAPPDATA%\Richcord` and replaces an older install in place, closing a running old copy first.
+- `[BRAND]` **Richcord images on Discord** – The large logo for apps without artwork of their own and the small badge on every presence now show the Richcord mark (served from this repository) instead of the old app's images. Saved custom presences and overrides that named the old image keys switch over automatically.
+- `[BRAND]` **Remaining names renamed** – Code namespaces, the solution and project files, the maintenance tool, the log file (`Richcord.log`), statistics exports, documentation, the app database's "Try it" buttons (now linking to this repository), and the default custom presence.
+- `[CHORE]` **`install.ps1` / `uninstall.ps1` rewritten** – They used to install upstream geetRPCS. `install.ps1` now downloads the latest Richcord MSI, checks it against the release checksums and installs it; `uninstall.ps1` removes it (any version), clears startup entries and asks before deleting your data.
+
+### Migration 🧳
+
+- `[COMPAT]` **Settings carry over** – On first start, `settings.json`, `config.json`, `statistics.json` and the telemetry choice are copied from `%LOCALAPPDATA%\geetRPCS` to `%LOCALAPPDATA%\Richcord` (never overwriting, never deleting the old folder). Each step is noted in the log.
+- `[COMPAT]` **Start with Windows keeps working** – An enabled `geetRPCS` startup entry is replaced by one for `Richcord.exe`; one you had disabled in Windows is removed rather than re-enabled.
+- `[COMPAT]` **No double presence** – Richcord won't start while an old geetRPCS-named copy is still running, and the app scanner skips both names.
+
+---
+
+## v1.5.0 — A new name
 
 airuRPCS is now **Richcord: rich presence for Discord.** New name, logo and look, inspired by Discord's own apps; same app, settings and data underneath.
 
@@ -19,7 +38,7 @@ airuRPCS is now **Richcord: rich presence for Discord.** New name, logo and look
 
 ## v1.4.8 — Presence Studio
 
-Getting good rich presence no longer means scrolling the whole app database and filling in forms. **Manage Apps** now opens the **Presence Studio**: geetRPCS scans the PC, shows each program it found as a live Discord rich-presence preview in a two-column grid, and a click on a card switches that app on or off. A row of quick styles (including a Linus Torvalds meme preset) restyles every preview at once. Editing stays available but is optional. On first launch the studio opens by itself, so setup is: launch → pick a style → Start sharing.
+Getting good rich presence no longer means scrolling the whole app database and filling in forms. **Manage Apps** now opens the **Presence Studio**: Richcord scans the PC, shows each program it found as a live Discord rich-presence preview in a two-column grid, and a click on a card switches that app on or off. A row of quick styles (including a Linus Torvalds meme preset) restyles every preview at once. Editing stays available but is optional. On first launch the studio opens by itself, so setup is: launch → pick a style → Start sharing.
 
 ### Added ✨
 
@@ -28,20 +47,20 @@ Getting good rich presence no longer means scrolling the whole app database and 
 - `[FEAT]` **Quick Styles (`Services/PresencePresets.cs`)** – ✨ Witty (classic), 🎯 Focused, 🪶 Minimal, 🔥 Locked in, 🕶️ Incognito and 🐧 Linus. Saved as `activePreset` in `settings.json`. Template precedence is now: per-app override > style > `apps.json` `customDetails` > `config.json`.
 - `[FEAT]` **`{linus_text}` placeholder** – Rotating Linus Torvalds quotes ("Talk is cheap. Show me the code.", "WE DO NOT BREAK USERSPACE!", "NVIDIA, f*** you! 🖕", …) on the same 60 s cadence as witty texts.
 - `[FEAT]` **Fallback icons (`Services/FallbackIcons.cs`)** – Apps without their own Discord artwork (the generic logo, or no large key at all, e.g. scanned apps) can show a fun icon instead: Linus (Torvalds), Linus (LTT), Tux, Moai, Nerd, This is fine, Skull, Big brain, Coffee, Rubber duck, Frog, or any https image URL. Picked in the studio's new icon row (saved as `fallbackIcon` in `settings.json`); Discord loads the image by URL, served from `assets/presence-icons` via jsDelivr pinned to a commit. Apps with real artwork and hand-set large keys are untouched.
-- `[FEAT]` **Keyboard Shortcuts manager (`UI/Modern/HotkeyManagerWindow`, `Services/HotkeyCatalog.cs`)** – Tray → ⌨️ Keyboard Shortcuts… lists every system-wide shortcut airuRPCS registers (Pause, Private mode, Preview, Reload, Today's stats, and a new optional Open Presence Studio). Click a shortcut and press a new combination, ✕ removes it (freeing the keys for other programs), ↺ restores the default, plus Restore defaults / Remove all and a toggle for the confirmation beep. Combinations without Ctrl/Alt/Win, duplicates and keys already owned by another program are refused with an explanation. Our shortcuts are released while the window is open so they can be re-recorded. The tray menu shows each action's current shortcut. Saved as `hotkeys` / `hotkeySound` in `settings.json`; registration now uses `MOD_NOREPEAT` and a valid hotkey id.
+- `[FEAT]` **Keyboard Shortcuts manager (`UI/Modern/HotkeyManagerWindow`, `Services/HotkeyCatalog.cs`)** – Tray → ⌨️ Keyboard Shortcuts… lists every system-wide shortcut Richcord registers (Pause, Private mode, Preview, Reload, Today's stats, and a new optional Open Presence Studio). Click a shortcut and press a new combination, ✕ removes it (freeing the keys for other programs), ↺ restores the default, plus Restore defaults / Remove all and a toggle for the confirmation beep. Combinations without Ctrl/Alt/Win, duplicates and keys already owned by another program are refused with an explanation. Our shortcuts are released while the window is open so they can be re-recorded. The tray menu shows each action's current shortcut. Saved as `hotkeys` / `hotkeySound` in `settings.json`; registration now uses `MOD_NOREPEAT` and a valid hotkey id.
 - `[UX]` **Tray toggles show their state** – Private mode, Mouse Energy Tracking, Tray animation, Telemetry, Auto-Update and Run on Windows startup now read “…: On” / “…: Off”, updated on every change (including hotkeys). The startup item is re-checked each time the menu opens. It also notices when startup was turned off in Windows Settings → Startup apps or Task Manager (`StartupApproved`), and turning it on from the tray clears that block so it really takes effect.
 - `[FIX]` **Stability: errors no longer close the app** – Exceptions in a click handler, window, menu action or shortcut are logged with full details and the app keeps running (previously WPF and WinForms UI-thread exceptions were fatal by design). The foreground-app watcher's timer and WinEvent callbacks, which run on background/native threads where an escaping exception kills the process, are now guarded too.
 - `[FEAT]` **Session diagnostics (`Services/SessionMonitor.cs`)** – A `session.json` marker with a one-minute heartbeat: every clean exit logs its reason (tray Exit, auto-update, Update now, Windows sign-out/shutdown, startup failure), and a run that ended without one is reported at the next start with its last sign of life plus any Windows Application-log crash entries for the process. A health line (memory, handles, GDI/USER objects) is logged every 30 minutes, as a WARN when GDI/USER objects approach Windows' limit. Warnings and errors are flushed to disk immediately.
 - `[UX]` **Tray submenus open in the right place** – Submenus are placed flush against the menu (shared border, no gap) with their first item level with the hovered item, flipping to the left near the screen edge and staying above the taskbar (`UI/SubmenuPlacement.cs`).
 - `[PRIVACY]` **Telemetry is off by default** – New installs start with it off, and installs that only had it on because of the old default are switched off once (`telemetryChoiceMade` in `settings.json`); turning it on in the tray is remembered. PRIVACY.md now states what is actually sent (Discord username and user ID, version, language, launch count, session length) and when (every Discord connection and at shutdown).
 - `[UX]` **First-run setup** – The studio opens automatically on first launch (`setupCompleted` in `settings.json`).
-- `[FEAT]` **51 new apps (60 process entries)** – Games (Guild Wars 2, AION 2, World of Warcraft, OpenMW/Morrowind, osu!, Where Winds Meet), launchers (Steam, GOG GALAXY), development tools (VS Code, Cursor, Zed, OpenCode, Fork, Wireshark, WinSCP, FileZilla, PuTTY), notes and productivity apps (Obsidian, OneNote, Anki, LibreOffice, draw.io, SumatraPDF, NAPS2, Buzz), utilities (ShareX, JDownloader 2, qBittorrent, AOMEI Partition Assistant, Windhawk, CCleaner, Everything, WinDirStat, 7-Zip, Notepad++, HandBrake, Aegisub), media apps (VLC, MPC-HC, foobar2000, iTunes, OBS Studio, Mangayomi, MyPaint) and the remaining Craft Suite apps (SolidCraft, MailCraft, TextureCraft, MaterialCraft, AniCraft, ArtCraft), each with its own witty lines. They use the default geetRPCS Discord application and logo until dedicated applications and artwork are created; details read `{app_name} · {witty_text}` so the app name is visible. `apps.json` `db_version` → `1.4.6`, `witty.json` `_version` → `1.3.2`.
+- `[FEAT]` **51 new apps (60 process entries)** – Games (Guild Wars 2, AION 2, World of Warcraft, OpenMW/Morrowind, osu!, Where Winds Meet), launchers (Steam, GOG GALAXY), development tools (VS Code, Cursor, Zed, OpenCode, Fork, Wireshark, WinSCP, FileZilla, PuTTY), notes and productivity apps (Obsidian, OneNote, Anki, LibreOffice, draw.io, SumatraPDF, NAPS2, Buzz), utilities (ShareX, JDownloader 2, qBittorrent, AOMEI Partition Assistant, Windhawk, CCleaner, Everything, WinDirStat, 7-Zip, Notepad++, HandBrake, Aegisub), media apps (VLC, MPC-HC, foobar2000, iTunes, OBS Studio, Mangayomi, MyPaint) and the remaining Craft Suite apps (SolidCraft, MailCraft, TextureCraft, MaterialCraft, AniCraft, ArtCraft), each with its own witty lines. They use the default Richcord Discord application and logo until dedicated applications and artwork are created; details read `{app_name} · {witty_text}` so the app name is visible. `apps.json` `db_version` → `1.4.6`, `witty.json` `_version` → `1.3.2`.
 - `[TEST]` Shortcut parsing/validation/removal and the tray entry, fallback icon resolution, preset precedence, Linus line limits and rotation, and scanner composition (grouping, source merge, generic-host guard, noise filter, suggestions).
 
 ### Changed 🔄
 
-- `[CI]` **Automatic releases (`.github/workflows/release.yml`)** – After CI passes on `main`, a release is published if `<Version>` in `geetRPCS.csproj` has no release yet: the installer (`installer/build_msi.py`, built on Linux with msitools), a portable zip and `checksums-v<version>.txt` for the in-app updater. Notes come from `.github/release-notes/v<version>.md` or the version's CHANGELOG section.
-- `[CHORE]` **First airuRPCS release** – Version 1.4.8. Update checks, the in-app release link and the guide's repository link now point at `iairu/airuRPCS`, and the app database (`apps.json`, `witty.json`) is synced from the fork, so an update never swaps the fork for upstream geetRPCS and upstream's smaller app list never overwrites this one.
+- `[CI]` **Automatic releases (`.github/workflows/release.yml`)** – After CI passes on `main`, a release is published if `<Version>` in `Richcord.csproj` has no release yet: the installer (`installer/build_msi.py`, built on Linux with msitools), a portable zip and `checksums-v<version>.txt` for the in-app updater. Notes come from `.github/release-notes/v<version>.md` or the version's CHANGELOG section.
+- `[CHORE]` **First release of this fork (then named Richcord)** – Version 1.4.8. Update checks, the in-app release link and the guide's repository link now point at `iairu/richcord` (then `iairu/Richcord`), and the app database (`apps.json`, `witty.json`) is synced from the fork, so an update never swaps the fork for upstream Richcord and upstream's smaller app list never overwrites this one.
 - `[FIX]` An empty state line (Minimal style) with Mouse Energy on now shows just the energy label instead of ` | Focused`.
 
 ---
@@ -82,7 +101,7 @@ This update is about **privacy masking**, the **move off WinForms**, and removin
 - `[TEST]` **Detector Test Coverage** – 47 automated cases in the dependency-free test runner: per-language positives, unknown-language annotations caught by the structural rule, and false-positive guards (lone "privé"/"anonymous" words, Brave guest windows, page titles ending in "(Private)", non-browser apps).
 - `[TEST]` **Self-Test Harness** – New diagnostic flags: `--selftest-manageapps` opens/closes the Manage Apps window 3 times through the real tray-menu path then exits cleanly (pairs with an external screen watcher), and `--selftest-idle` runs normally for ~65s then exits cleanly (pairs with `Tests/measure.ps1`).
 - `[PERF]` **RAM/CPU Measurement Harness** – New `Tests/measure.ps1` samples working set, private bytes and CPU time of an idle run, drops the startup-skewed first 10 seconds and writes a CSV + summary; baseline vs optimized runs are committed as the verification method for this update.
-- `[CORE]` **Crash Trace Logging** – Global handlers for WPF `DispatcherUnhandledException`, `AppDomain.UnhandledException` and unobserved task exceptions now write to `geetRPCS.log` before the process goes down; the runtime log previously showed a process death with zero trace right after "Creating PresencePreviewWindow...". UI-thread exceptions from the WinForms tray host are routed to the AppDomain handler.
+- `[CORE]` **Crash Trace Logging** – Global handlers for WPF `DispatcherUnhandledException`, `AppDomain.UnhandledException` and unobserved task exceptions now write to `Richcord.log` before the process goes down; the runtime log previously showed a process death with zero trace right after "Creating PresencePreviewWindow...". UI-thread exceptions from the WinForms tray host are routed to the AppDomain handler.
 - `[CORE]` **Trim Telemetry** – `MemoryHelper.TrimMemory` logs the working set before/after at DEBUG, so memory behavior is finally visible in the log.
 - `[TEST]` **New Regression Tests** – Manage Apps fresh-window lifecycle (Esc really closes), instant full-opacity show, and the presence-preview image-cache FIFO bound (16 entries, oldest evicted, newest kept). Full suite passes warning-free.
 
@@ -124,7 +143,7 @@ This update is all about **polish and correctness**: custom Discord-style dark-t
 - `[CORE]` **Application ID Validation** – New `IsValidApplicationId()` guard enforces Discord snowflake rules (17–20 decimal digits) in the Change App ID dialog and at config load.
 - `[LOC]` **Full Tray Menu Localization** – The Auto-Update toggle, Manage Shortcuts submenu, shortcut created/removed notifications, Yes/No/OK buttons and shortcut error messages are now translated across all 24 language files.
 - `[LOC]` **100% Localization Coverage** – Every user-visible string (tray menu, dialogs, Change App ID dialog, preview window, update dialogs, startup errors) now flows through `LanguageManager`, and all 24 language files ship complete translations for every key — nothing falls back to English anymore.
-- `[LOC]` **Fallback Warnings** – `LanguageManager` logs a warning naming each key that falls back to English (`Language "xx": N untranslated key(s) fell back to English: ...`), surfacing untranslated strings in `geetRPCS.log`.
+- `[LOC]` **Fallback Warnings** – `LanguageManager` logs a warning naming each key that falls back to English (`Language "xx": N untranslated key(s) fell back to English: ...`), surfacing untranslated strings in `Richcord.log`.
 - `[TEST]` **Automated Test Suite** – New dependency-free `Tests` project validating ID rules, telemetry defaults, `apps.json` integrity (unique processes, valid client ids, non-empty image keys, valid button URLs/labels, max 2 buttons) **and language parity** (every `en.json` key exists in every language file and `template.json`).
 - `[CI]` **GitHub Actions Pipeline** – New `.github/workflows/ci.yml` builds the solution and runs the full test suite on every push to `main` and every pull request; a missing translation key fails the build.
 - `[DOC]` **Localization Guide & Contributing** – [`LOCALIZATION.md`](LOCALIZATION.md) documents the fallback architecture and how to add keys/languages; [`CONTRIBUTING.md`](CONTRIBUTING.md) now points contributors at it and at the `Tests` project.
@@ -151,7 +170,7 @@ This update focused on **internal architecture and foundation improvements**: th
 
 - `[CORE]` **Split Program.cs** – The 1,549-line monolith was broken down into single-purpose components (`AppCoordinator`, `PresenceBuilder`, `TrayMenuController`, `StatsCoordinator`, `UpdateOrchestrator`), leaving `Program.cs` as a thin host.
 - `[CORE]` **AppVersion** – New single source of truth for version info, read directly from the assembly and consumed by all version consumers.
-- `[CORE]` **AppPaths** – Centralized path definitions splitting ship-able resources (`apps.json`, `witty.json`, `rpicon.ico`, `Languages\`) from user data (`%LOCALAPPDATA%\geetRPCS`).
+- `[CORE]` **AppPaths** – Centralized path definitions splitting ship-able resources (`apps.json`, `witty.json`, `rpicon.ico`, `Languages\`) from user data (`%LOCALAPPDATA%\Richcord`).
 - `[LOC]` **Localization Overhaul** – Languages are now scanned from `Languages\*.json` instead of being hardcoded, with centralized fallback to `en.json`.
 - `[FEAT]` **Idle Presence Fallback** – Idle presence now falls back to config `Details`/`State` when empty and appends the current mouse energy state.
 - `[FEAT]` **Per-App Timestamps** – Added a `showTimestamps` toggle per app (overrides the global Discord setting), backward compatible with existing configs.
@@ -223,7 +242,7 @@ This update focused on **internal architecture and foundation improvements**: th
 
 ## v1.0.0 – v1.2.9 — Early Releases
 
-The early versions built the foundation of geetRPCS. Tag history for this period only carries documentation commits, so these entries are reconstructed from the READMEs of the time.
+The early versions built the foundation of Richcord. Tag history for this period only carries documentation commits, so these entries are reconstructed from the READMEs of the time.
 
 ### v1.2.x — Docs & Repo Polish
 
@@ -244,5 +263,5 @@ The early versions built the foundation of geetRPCS. Tag history for this period
 ---
 
 <div align="center">
-<sub>Made with ❤️ by geetcr4ck • © 2026 geetRPCS</sub>
+<sub>Made with ❤️ by geetcr4ck • © 2026 geetcr4ck</sub>
 </div>

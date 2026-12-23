@@ -1,6 +1,6 @@
 /**
- * geetRPCS - Localization
- * Language localization models for geetRPCS
+ * Richcord - Localization
+ * Language localization models for Richcord
  */
 /*
  * Copyright (c) 2026 geetcr4ck
@@ -13,7 +13,7 @@
  */
 
 using System.Text.Json.Serialization;
-namespace geetRPCS.Models
+namespace Richcord.Models
 {
     internal class Language
     {

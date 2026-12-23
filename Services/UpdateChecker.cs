@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Update Checker
+ * Richcord - Update Checker
  * Checks for application and apps.json updates
  */
 /*
@@ -24,13 +24,13 @@ using System.Windows.Forms;
 
 #nullable enable
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal static class UpdateChecker
     {
         // --- Configuration ---
         // Richcord: releases and the app database come from the fork, so an
-        // update never replaces it with upstream geetRPCS and an upstream
+        // update never replaces it with upstream Richcord and an upstream
         // apps.json (which lacks the fork's apps) never overwrites the local one.
         private const string GITHUB_API_URL = "https://api.github.com/repos/iairu/richcord/releases/latest";
         private const string APPS_RAW_URL = "https://raw.githubusercontent.com/iairu/richcord/main/apps.json";
@@ -49,7 +49,7 @@ namespace geetRPCS.Services
         private static HttpClient CreateSharedHttpClient()
         {
             var client = new HttpClient();
-            client.DefaultRequestHeaders.Add("User-Agent", "geetRPCS-UpdateChecker");
+            client.DefaultRequestHeaders.Add("User-Agent", "Richcord-UpdateChecker");
             client.Timeout = TimeSpan.FromSeconds(15);
             return client;
         }

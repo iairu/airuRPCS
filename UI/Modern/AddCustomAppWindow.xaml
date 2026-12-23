@@ -1,12 +1,12 @@
 <!--
-    geetRPCS - Add Custom App dialog (ModernWpf / Fluent).
+    Richcord - Add Custom App dialog (ModernWpf / Fluent).
     GUI replacement for hand-editing apps.json to add an app: process name +
     match modes, optional window-title match, details template with
     click-to-insert placeholders, large image, elapsed-time override,
     buttons and an optional per-app Application ID. Result is a full AppConfig
     stored in settings.json (customApps), never in apps.json.
 -->
-<Window x:Class="geetRPCS.UI.Modern.AddCustomAppWindow"
+<Window x:Class="Richcord.UI.Modern.AddCustomAppWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"

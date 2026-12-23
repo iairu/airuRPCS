@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Log Service
+ * Richcord - Log Service
  * Centralized logging with log levels, rotation, and thread-safety
  */
 /*
@@ -18,7 +18,7 @@ using System.Runtime.CompilerServices;
 
 #nullable enable
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     // Log levels for filtering messages
     public enum LogLevel
@@ -56,7 +56,7 @@ namespace geetRPCS.Services
             {
                 if (_initialized) return;
 
-                _logPath = Path.Combine(AppFolder, logFileName ?? "geetRPCS.log");
+                _logPath = Path.Combine(AppFolder, logFileName ?? "Richcord.log");
                 _minLevel = minLevel ?? ParseLogLevel(GetConfiguredLogLevel());
 
                 try
@@ -117,7 +117,7 @@ namespace geetRPCS.Services
             => Write(LogLevel.ERROR, message, module);
 
         // Log with explicit level and module (for backward compatibility)
-        public static void Log(string message, string level = "INFO", string module = "geetRPCS")
+        public static void Log(string message, string level = "INFO", string module = "Richcord")
         {
             var logLevel = ParseLogLevel(level);
             Write(logLevel, message, module);

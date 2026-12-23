@@ -1,6 +1,6 @@
 # ============================================================================
-#  geetRPCS - .gitignore
-#  GitHub: https://github.com/geetcr4ck/geetRPCS
+#  Richcord - .gitignore
+#  GitHub: https://github.com/iairu/richcord
 # ============================================================================
 
 # Local working notes (only used by the author)
@@ -126,7 +126,7 @@ nlog-*.log
 # =========================== Assets Folder ===================================
 # Ignore everything in assets except files needed for README
 assets/*
-!assets/geetrpcs-banner.png
+!assets/richcord-banner.png
 !assets/screenshot-1.png
 !assets/screenshot-2.png
 !assets/screenshot-3.png

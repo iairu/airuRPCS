@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Statistics Coordinator
+ * Richcord - Statistics Coordinator
  * Centralizes usage-statistics views and exports (today / week / month / all-time)
  * on top of the AppStatistics store.
  */
@@ -18,10 +18,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using geetRPCS.UI;
-using geetRPCS.UI.Modern;
+using Richcord.UI;
+using Richcord.UI.Modern;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal sealed class StatsCoordinator : IStatsCoordinator
     {

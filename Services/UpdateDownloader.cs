@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Update Downloader
+ * Richcord - Update Downloader
  * Downloads and prepares application updates
  */
 /*
@@ -24,9 +24,9 @@ using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using static geetRPCS.Services.UpdateChecker;
+using static Richcord.Services.UpdateChecker;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal class UpdateDownloader
     {
@@ -38,7 +38,7 @@ namespace geetRPCS.Services
         // --- Constants ---
         private static readonly string AppFolder = Utils.AppPaths.InstallDir;
 
-        private static readonly string TempUpdateFolder = Path.Combine(Path.GetTempPath(), "geetRPCS_update");
+        private static readonly string TempUpdateFolder = Path.Combine(Path.GetTempPath(), "Richcord_update");
         private const int BUFFER_SIZE = 81920; // 80 KB buffer for faster downloads
 
         // Detects the installed version type based on file structure.
@@ -47,13 +47,13 @@ namespace geetRPCS.Services
         {
             try
             {
-                string exePath = Path.Combine(AppFolder, "geetRPCS.exe");
+                string exePath = Path.Combine(AppFolder, "Richcord.exe");
                 if (File.Exists(exePath))
                 {
                     var fileInfo = new FileInfo(exePath);
                     long sizeInMB = fileInfo.Length / 1024 / 1024;
 
-                    Log($"geetRPCS.exe size: {fileInfo.Length} bytes ({sizeInMB} MB)", "DEBUG");
+                    Log($"Richcord.exe size: {fileInfo.Length} bytes ({sizeInMB} MB)", "DEBUG");
 
                     // Portable (self-contained) is typically > 30MB
                     if (fileInfo.Length > 30 * 1024 * 1024)
@@ -146,7 +146,7 @@ namespace geetRPCS.Services
                 }
 
                 // Verify SHA-256 checksum against checksums-*.txt from the release
-                // before extracting anything (same trust model as install.ps1).
+                // before extracting anything (same trust model as install.ps1, which checks the MSI against it).
                 if (!await VerifyChecksumAsync(release, zipPath, asset, ct))
                 {
                     CleanupTempFolder();
@@ -352,7 +352,7 @@ namespace geetRPCS.Services
         // the downloaded zip before it is extracted. Fails closed: if the release
         // ships a checksums file but the entry is missing or the hash mismatches,
         // the update is aborted. If no checksums file exists, verification is skipped
-        // with a warning (mirrors install.ps1 behavior).
+        // with a warning (as install.ps1 does).
         private async Task<bool> VerifyChecksumAsync(GitHubRelease release, string zipPath, GitHubAsset asset, CancellationToken ct)
         {
             try
@@ -478,7 +478,7 @@ namespace geetRPCS.Services
             {
                 string nestedFolder = dirs[0];
                 // Verify it contains the expected content
-                if (File.Exists(Path.Combine(nestedFolder, "geetRPCS.exe")))
+                if (File.Exists(Path.Combine(nestedFolder, "Richcord.exe")))
                 {
                     Log($"Found nested content folder: {nestedFolder}", "INFO");
                     return nestedFolder;
@@ -486,7 +486,7 @@ namespace geetRPCS.Services
             }
 
             // Check if current folder is the content folder
-            if (File.Exists(Path.Combine(extractPath, "geetRPCS.exe")))
+            if (File.Exists(Path.Combine(extractPath, "Richcord.exe")))
             {
                 return extractPath;
             }
@@ -494,7 +494,7 @@ namespace geetRPCS.Services
             // Search deeper
             foreach (var dir in dirs)
             {
-                if (File.Exists(Path.Combine(dir, "geetRPCS.exe")))
+                if (File.Exists(Path.Combine(dir, "Richcord.exe")))
                 {
                     return dir;
                 }
@@ -536,7 +536,7 @@ namespace geetRPCS.Services
                 }
 
                 string targetPath = AppFolder.TrimEnd('\\', '/');
-                string exeName = "geetRPCS.exe";
+                string exeName = "Richcord.exe";
 
                 // Deterministic hash over the extracted files; Updater.exe re-computes
                 // it (--checksum) and aborts before copying if anything changed.

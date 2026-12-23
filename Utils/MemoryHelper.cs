@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Memory Utility
+ * Richcord - Memory Utility
  * Utility for optimizing application memory usage
  */
 /*
@@ -15,9 +15,9 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     internal static class MemoryHelper
     {

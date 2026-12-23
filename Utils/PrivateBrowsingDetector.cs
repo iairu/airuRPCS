@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Private Browsing Detector
+ * Richcord - Private Browsing Detector
  * Detects browser-private windows from process-specific title indicators.
  */
 /*
@@ -16,7 +16,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     /// <summary>
     /// Best-effort detection for private browser windows. Browsers do not expose a

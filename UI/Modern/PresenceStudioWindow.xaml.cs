@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Presence Studio window (ModernWpf / Fluent)
+ * Richcord - Presence Studio window (ModernWpf / Fluent)
  * Scan -> preview -> click. Replaces the "browse the whole apps.json
  * library" flow with the user's own programs:
  *   1. on open the PC is scanned (AppScanner) behind a progress overlay;
@@ -37,9 +37,9 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class PresenceStudioWindow : Window
     {

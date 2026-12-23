@@ -1,8 +1,8 @@
 /**
- * geetRPCS - App Paths
+ * Richcord - App Paths
  * Central path provider. Program files (shipped resources) stay next to the
  * executable, while user data (settings, statistics, logs, telemetry, caches)
- * lives in %LOCALAPPDATA%\geetRPCS - matching the documented install layout in
+ * lives in %LOCALAPPDATA%\Richcord - matching the documented install layout in
  * install.ps1 / PRIVACY.md regardless of where the portable exe is placed.
  */
 /*
@@ -18,15 +18,15 @@
 using System;
 using System.IO;
 
-namespace geetRPCS.Utils
+namespace Richcord.Utils
 {
     internal static class AppPaths
     {
-        // Directory that contains geetRPCS.exe and the shipped resource files.
+        // Directory that contains Richcord.exe and the shipped resource files.
         public static string InstallDir { get; } = AppDomain.CurrentDomain.BaseDirectory;
 
         // Directory for user-generated data (same as InstallDir when the app is
-        // installed to %LOCALAPPDATA%\geetRPCS, otherwise a central data folder).
+        // installed to %LOCALAPPDATA%\Richcord, otherwise a central data folder).
         public static string UserDataDir { get; } = InitializeUserDataDir();
 
         // --- Application resources (next to the executable) ---
@@ -35,11 +35,11 @@ namespace geetRPCS.Utils
         public static string IconPath => Path.Combine(InstallDir, "rpicon.ico");
         public static string LanguagesDir => Path.Combine(InstallDir, "Languages");
 
-        // --- User data (centralized under %LOCALAPPDATA%\geetRPCS) ---
+        // --- User data (centralized under %LOCALAPPDATA%\Richcord) ---
         public static string ConfigPath => Path.Combine(UserDataDir, "config.json");
         public static string SettingsPath => Path.Combine(UserDataDir, "settings.json");
         public static string StatisticsPath => Path.Combine(UserDataDir, "statistics.json");
-        public static string LogPath => Path.Combine(UserDataDir, "geetRPCS.log");
+        public static string LogPath => Path.Combine(UserDataDir, "Richcord.log");
         public static string TelemetryPath => Path.Combine(UserDataDir, ".telemetry");
         public static string TelemetryLogPath => Path.Combine(UserDataDir, "telemetry.log");
         public static string ImageCacheDir => Path.Combine(UserDataDir, "ImageCache");
@@ -48,9 +48,12 @@ namespace geetRPCS.Utils
         {
             string dir = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "geetRPCS");
+                "Richcord");
             try { Directory.CreateDirectory(dir); }
             catch { /* Non-fatal: fall back gracefully at write time */ }
+            // First start after the rename: bring settings and statistics over
+            // from %LOCALAPPDATA%\geetRPCS before anything reads them.
+            Services.LegacyMigration.MigrateData(dir);
             return dir;
         }
     }

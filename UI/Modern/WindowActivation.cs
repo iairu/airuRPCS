@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Window Activation helper
+ * Richcord - Window Activation helper
  * Win32 foreground-forcing shared by the ModernWpf windows opened from the
  * tray menu. The OS foreground lock can keep a modeless WPF window from
  * receiving real keyboard input even though logical focus looks correct
@@ -19,7 +19,7 @@ using System;
 using System.Windows;
 using System.Windows.Interop;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     internal static class WindowActivation
     {

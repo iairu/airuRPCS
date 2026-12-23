@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Custom Rich Presence editor (ModernWpf / Fluent)
+ * Richcord - Custom Rich Presence editor (ModernWpf / Fluent)
  * The one-stop GUI for building your own Rich Presence without opening an
  * editor: idle/active texts, elapsed-time toggle, buttons and (advanced,
  * collapsed by default) your own Discord Application ID with the tutorial
@@ -26,14 +26,14 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using geetRPCS.Models;
-using geetRPCS.Services;
+using Richcord.Models;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class CustomRichPresenceWindow : Window
     {
-        private const string AssetsUrl = "https://github.com/geetcr4ck/geetRPCS/raw/main/AssetPack.zip";
+        private const string AssetsUrl = "https://github.com/iairu/richcord/raw/main/AssetPack.zip";
 
         private readonly Config _current;
 

@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Create a report to help us improve geetRPCS
+about: Create a report to help us improve Richcord
 title: "[BUG] "
 labels: bug
 assignees: ''
@@ -25,7 +25,7 @@ If applicable, add screenshots to help explain your problem.
 
 **Environment (please complete the following information):**
  - OS: [e.g. Windows 11]
- - geetRPCS Version: [e.g. v1.3.5]
+ - Richcord Version: [e.g. v1.3.5]
  - Discord Version: [e.g. Stable/PTB/Canary]
 
 **Additional context**

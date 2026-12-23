@@ -1,6 +1,6 @@
 # Privacy Policy for Richcord
 
-_Richcord is based on geetRPCS. Your data stays in the `%LOCALAPPDATA%\geetRPCS\` folder it always used._
+_Richcord is based on geetRPCS. Data from a geetRPCS-named install is copied to `%LOCALAPPDATA%\Richcord\` on first start; the old folder is left as it was._
 
 Last Updated: August 15, 2026
 
@@ -43,11 +43,11 @@ This feature analyzes mouse movement speed and click frequency locally to determ
 
 ## 3. Data Storage
 
-All user data is stored locally in your `%LOCALAPPDATA%\geetRPCS\` directory:
+All user data is stored locally in your `%LOCALAPPDATA%\Richcord\` directory:
 - `settings.json`: Your configuration.
 - `apps.json`: App definitions.
 - `statistics.json`: Your personal usage stats (viewable only by you).
-- `geetRPCS.log`: Local debug logs.
+- `Richcord.log`: Local debug logs.
 - `Languages\`: Translation files shipped with the app (updated with each release; no user data). Your language preference is stored in `settings.json`.
 
 ## 4. Updates to this Policy

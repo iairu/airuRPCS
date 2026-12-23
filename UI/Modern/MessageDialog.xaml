@@ -1,11 +1,11 @@
 <!--
-    geetRPCS - Message dialog (ModernWpf / Fluent).
+    Richcord - Message dialog (ModernWpf / Fluent).
     Replaces the last WinForms dialog surfaces: the custom InfoDialog /
     ConfirmDialog Forms and the native MessageBox calls. Three flavors:
     info (OK), error (OK + critical accent bar) and confirm (Yes/No with
     caution accent bar). Enter picks the affirmative button, Esc cancels.
 -->
-<Window x:Class="geetRPCS.UI.Modern.MessageDialog"
+<Window x:Class="Richcord.UI.Modern.MessageDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"

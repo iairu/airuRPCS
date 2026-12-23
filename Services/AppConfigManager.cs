@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Config Manager
+ * Richcord - Config Manager
  * Manages loading and saving of app configurations
  */
 /*
@@ -18,10 +18,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using geetRPCS.Models;
-using geetRPCS.Utils;
+using Richcord.Models;
+using Richcord.Utils;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal static class AppConfigManager
     {

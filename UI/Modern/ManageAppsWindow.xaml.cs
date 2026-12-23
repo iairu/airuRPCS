@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Manage Applications window (ModernWpf / Fluent)
+ * Richcord - Manage Applications window (ModernWpf / Fluent)
  * WPF replacement for the WinForms ManageAppsForm. Shows the app database
  * with enable/disable toggles, the FULL per-app presence override editor
  * (Details/State, large image, Application ID, elapsed time, buttons) and
@@ -29,10 +29,10 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using geetRPCS.Models;
-using geetRPCS.Services;
+using Richcord.Models;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class ManageAppsWindow : Window
     {
@@ -433,7 +433,7 @@ namespace geetRPCS.UI.Modern
                 LanguageManager.Current.ManageAppsFound ?? "{0} apps found", _view.Count);
             sw.Stop();
             // DEBUG-level (visible when settings.json logLevel is DEBUG): lets a
-            // still-failing report be pinpointed from geetRPCS.log — if the filter
+            // still-failing report be pinpointed from Richcord.log — if the filter
             // itself is the hitch this line shows it.
             LogService.Log(
                 $"Search filter applied ({_view.Count} of {_allItems.Count} shown) in {sw.ElapsedMilliseconds}ms",

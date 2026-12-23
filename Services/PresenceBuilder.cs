@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Presence Builder
+ * Richcord - Presence Builder
  * Builds RichPresence payloads (idle/active) from the loaded config, the app
  * database, placeholder expansion, narrative texts and mouse-energy state.
  * Kept UI-free so RPC payload assembly is testable and decoupled from the host.
@@ -18,10 +18,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DiscordRPC;
-using geetRPCS.Models;
-using geetRPCS.Utils;
+using Richcord.Models;
+using Richcord.Utils;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     internal sealed class PresenceBuilder
     {
@@ -98,9 +98,10 @@ namespace geetRPCS.Services
 
         public Assets GetDefaultAssets() => new Assets
         {
-            LargeImageKey = Config.Discord?.Assets?.LargeImageKey ?? "",
+            // Older config.json files name the previous app's asset keys.
+            LargeImageKey = FallbackIcons.Upgrade(Config.Discord?.Assets?.LargeImageKey ?? ""),
             LargeImageText = Config.Discord?.Assets?.LargeImageText ?? "",
-            SmallImageKey = Config.Discord?.Assets?.SmallImageKey ?? "",
+            SmallImageKey = FallbackIcons.Upgrade(Config.Discord?.Assets?.SmallImageKey ?? ""),
             SmallImageText = Config.Discord?.Assets?.SmallImageText ?? ""
         };
 

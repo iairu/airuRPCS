@@ -18,7 +18,7 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Build solution
-        run: dotnet build geetRPCS.sln -c Release --nologo
+        run: dotnet build Richcord.sln -c Release --nologo
 
       # Tests validates apps.json integrity, app-ID rules, the telemetry default,
       # and language parity (every key in en.json must exist in every language

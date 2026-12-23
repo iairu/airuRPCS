@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Update Orchestrator
+ * Richcord - Update Orchestrator
  * Runs the background update checks (application/data) and maintenance loops that
  * used to live inside Program.cs. All loops are cooperative-cancellable.
  */
@@ -18,7 +18,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace geetRPCS.Services
+namespace Richcord.Services
 {
     /// <summary>
     /// Centralizes the delayed startup update check and the periodic

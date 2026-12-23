@@ -1,10 +1,10 @@
-# geetRPCS Architecture Overview
+# Richcord Architecture Overview
 
-This document describes the high-level architecture of **geetRPCS** (Discord Rich Presence Custom Switcher). Its purpose is to help developers understand how the application works, how data flows, and how its main components interact.
+This document describes the high-level architecture of **Richcord** (rich presence for Discord). Its purpose is to help developers understand how the application works, how data flows, and how its main components interact.
 
 ## High-Level Architecture
 
-geetRPCS operates as a **System Tray** application running in the background. The core of the application is the main loop in `Program.cs`, which orchestrates application detection, state management, and communication with Discord RPC.
+Richcord operates as a **System Tray** application running in the background. The core of the application is the main loop in `Program.cs`, which orchestrates application detection, state management, and communication with Discord RPC.
 
 ```mermaid
 graph TD
@@ -54,7 +54,7 @@ graph TD
 
 ### 1. Core Controller (`Program.cs`)
 
-This file is the "brain" of the application. Unlike modern .NET applications that might use complex Dependency Injection containers, geetRPCS is designed to be _straightforward_, with `Program.cs` acting as the central controller.
+This file is the "brain" of the application. Unlike modern .NET applications that might use complex Dependency Injection containers, Richcord is designed to be _straightforward_, with `Program.cs` acting as the central controller.
 
 - **Responsibilities:**
   - Initializing all services (`DiscordRPC`, `TaskbarWatcher`, etc.).
@@ -111,7 +111,7 @@ Since it is System Tray-based, the UI is minimalist:
 - **`ManageAppsForm`**: Interface to disable detection of specific applications.
 - **`InfoDialog` / `ConfirmDialog` / `UpdateDialogs`**: Custom dark-theme dialogs replacing native message boxes.
 
-Every user-visible string is routed through `LanguageManager`; all 24 shipped languages are complete, and a missing key falls back to English with a warning in `geetRPCS.log` (see [LOCALIZATION.md](LOCALIZATION.md)).
+Every user-visible string is routed through `LanguageManager`; all 24 shipped languages are complete, and a missing key falls back to English with a warning in `Richcord.log` (see [LOCALIZATION.md](LOCALIZATION.md)).
 
 ## Data Flow
 
@@ -145,12 +145,12 @@ GitHub Actions builds the solution and runs the full test suite on every push to
 
 ### Localization
 
-See [LOCALIZATION.md](LOCALIZATION.md) for the architecture: `LanguageManager` is the single access point, per-file keys missing from a language fall back to `en.json` (with a `WARNING` naming them in `geetRPCS.log`), and `template.json` is the canonical English reference for translators.
+See [LOCALIZATION.md](LOCALIZATION.md) for the architecture: `LanguageManager` is the single access point, per-file keys missing from a language fall back to `en.json` (with a `WARNING` naming them in `Richcord.log`), and `template.json` is the canonical English reference for translators.
 
 ## Source Folder Structure
 
 ```text
-geetRPCS/
+Richcord/
 ├── Program.cs           # Thin host (startup, single instance, hotkeys)
 ├── Models/              # Data Structures (json mapping objects)
 ├── Services/            # Logic Providers (AppCoordinator, PresenceBuilder, LanguageManager, ...)

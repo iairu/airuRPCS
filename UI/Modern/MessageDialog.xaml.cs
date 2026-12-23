@@ -1,5 +1,5 @@
 /**
- * geetRPCS - Message dialog (ModernWpf / Fluent)
+ * Richcord - Message dialog (ModernWpf / Fluent)
  * The single Fluent message surface for the app: replaces the WinForms
  * InfoDialog / ConfirmDialog Forms and every remaining native MessageBox.
  */
@@ -15,9 +15,9 @@
 
 using System;
 using System.Windows;
-using geetRPCS.Services;
+using Richcord.Services;
 
-namespace geetRPCS.UI.Modern
+namespace Richcord.UI.Modern
 {
     public partial class MessageDialog : Window
     {

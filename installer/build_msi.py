@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Richcord MSI installer (per-user, %LOCALAPPDATA%\\geetRPCS):
+"""Builds the Richcord MSI installer (per-user, %LOCALAPPDATA%\\Richcord):
 requires msitools (wixl, msibuild); runs on Linux. Uses wixl for the base package, then
 msibuild to add a full wizard UI (Welcome, License, Install folder + Browse,
 Ready/Install, Progress, Finish, Cancel, Maintenance/Remove, error screens)."""
@@ -13,7 +13,7 @@ _ap.add_argument('--version', required=True, help='product version, e.g. 1.4.8')
 _ap.add_argument('--license', default=os.path.join(_here, '..', 'LICENSE'))
 _args = _ap.parse_args()
 
-S = tempfile.mkdtemp(prefix='airurpcs-msi-')   # scratch: .wxs and .idt files
+S = tempfile.mkdtemp(prefix='richcord-msi-')   # scratch: .wxs and .idt files
 P = os.path.abspath(_args.publish)
 MSI = os.path.abspath(_args.out)
 NAME = 'Richcord'
@@ -28,13 +28,13 @@ comps, refs, exe_id = [], [], None
 def comp(rel, i):
     g = str(uuid.uuid5(ns, rel)).upper()
     return (f'          <Component Id="c{i}" Guid="{g}">\n'
-            f'            <RegistryValue Root="HKCU" Key="Software\\geetRPCS\\Files" Name="{rel.replace(os.sep, "_")}" Type="integer" Value="1" KeyPath="yes"/>\n'
+            f'            <RegistryValue Root="HKCU" Key="Software\\Richcord\\Files" Name="{rel.replace(os.sep, "_")}" Type="integer" Value="1" KeyPath="yes"/>\n'
             f'            <File Id="f{i}" Source="{os.path.join(P, rel)}"/>\n          </Component>')
 i = 0
 top = []
 for f in files:
     top.append(comp(f, i)); refs.append(i)
-    if f == 'geetRPCS.exe': exe_id = f'f{i}'
+    if f == 'Richcord.exe': exe_id = f'f{i}'
     i += 1
 lang = []
 for f in langs:
@@ -46,7 +46,7 @@ wxs = f'''<?xml version="1.0" encoding="utf-8"?>
   <Product Id="*" Name="{NAME}" Language="1033" Version="{VERSION}"
            Manufacturer="Richcord" UpgradeCode="8E0C1C9A-3F5B-4C51-9C1E-4A7B2D6E9F10">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
-             Description="{NAME} - Rich presence for Discord" Comments="Based on geetRPCS by geetcr4ck (Apache-2.0)"/>
+             Description="{NAME} - Rich presence for Discord" Comments="Based on Richcord by geetcr4ck (Apache-2.0)"/>
     <Property Id="ALLUSERS" Value="2"/>
     <Property Id="MSIINSTALLPERUSER" Value="1"/>
     <Property Id="ARPPRODUCTICON" Value="AppIcon"/>
@@ -57,7 +57,7 @@ wxs = f'''<?xml version="1.0" encoding="utf-8"?>
     <Media Id="1" Cabinet="app.cab" EmbedCab="yes"/>
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="LocalAppDataFolder">
-        <Directory Id="INSTALLDIR" Name="geetRPCS">
+        <Directory Id="INSTALLDIR" Name="Richcord">
 {nl.join(top)}
           <Directory Id="LANGDIR" Name="Languages">
 {nl.join(lang)}
@@ -67,8 +67,8 @@ wxs = f'''<?xml version="1.0" encoding="utf-8"?>
       <Directory Id="ProgramMenuFolder">
         <Component Id="cShortcut" Guid="{str(uuid.uuid5(ns, 'shortcut')).upper()}">
           <Shortcut Id="StartMenuShortcut" Name="{NAME}" Description="Rich presence for Discord"
-                    Target="[INSTALLDIR]geetRPCS.exe" WorkingDirectory="INSTALLDIR" Icon="AppIcon"/>
-          <RegistryValue Root="HKCU" Key="Software\\geetRPCS\\Files" Name="shortcut" Type="integer" Value="1" KeyPath="yes"/>
+                    Target="[INSTALLDIR]Richcord.exe" WorkingDirectory="INSTALLDIR" Icon="AppIcon"/>
+          <RegistryValue Root="HKCU" Key="Software\\Richcord\\Files" Name="shortcut" Type="integer" Value="1" KeyPath="yes"/>
         </Component>
       </Directory>
     </Directory>
@@ -266,7 +266,7 @@ d = Dlg('MaintenanceDlg', TITLE)
 d.add('Big', 'Text', 20, 30, 330, 40, TXT, '', '{\\DlgBig}[ProductName] is already installed')
 d.add('Desc', 'Text', 20, 80, 330, 60, TXT, '',
       'Click Remove to uninstall [ProductName] from this computer, or Cancel to exit.\r\n\r\n'
-      'Your settings in %LOCALAPPDATA%\\geetRPCS are kept.')
+      'Your settings in %LOCALAPPDATA%\\Richcord are kept.')
 d.add('BottomLine', 'Line', 0, 234, W, 0, 1)
 d.add('Remove', 'PushButton', 220, 243, 56, 17, BTN, '', '&Remove')
 d.add('Cancel', 'PushButton', 296, 243, 56, 17, BTN, '', 'Cancel')
@@ -323,7 +323,7 @@ sql = [
     # over an existing install never hits "files in use" (taskkill; errors such
     # as "not running" are ignored: type 50 + 64).
     "INSERT INTO `CustomAction` (`Action`, `Type`, `Source`, `Target`) VALUES ('SetTaskkillPath', 51, 'TASKKILL_EXE', '[SystemFolder]taskkill.exe')",
-    "INSERT INTO `CustomAction` (`Action`, `Type`, `Source`, `Target`) VALUES ('CloseRunningApp', 114, 'TASKKILL_EXE', '/F /IM geetRPCS.exe')",
+    "INSERT INTO `CustomAction` (`Action`, `Type`, `Source`, `Target`) VALUES ('CloseRunningApp', 114, 'TASKKILL_EXE', '/F /IM Richcord.exe /IM geetRPCS.exe')",
     "INSERT INTO `InstallExecuteSequence` (`Action`, `Sequence`) VALUES ('SetTaskkillPath', 1397)",
     "INSERT INTO `InstallExecuteSequence` (`Action`, `Sequence`) VALUES ('CloseRunningApp', 1398)",
     "INSERT INTO `InstallUISequence` (`Action`, `Condition`, `Sequence`) VALUES ('WelcomeDlg', 'NOT Installed', 1297)",

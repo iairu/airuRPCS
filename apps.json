@@ -1,6 +1,6 @@
 ﻿[
   {
-    "db_version": "1.4.6",
+    "db_version": "1.4.7",
     "_comment": "Database Version - DO NOT REMOVE"
   },
   {
@@ -12,7 +12,7 @@
     "clientId": "1461667363102654518",
     "largeKey": "flstudio",
     "largeText": "FL Studio 2026",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
@@ -31,7 +31,7 @@
     "clientId": "1461667363102654518",
     "largeKey": "flstudio",
     "largeText": "FL Studio 2026",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
@@ -46,7 +46,7 @@
     "clientId": "1461306928864035043",
     "largeKey": "ableton",
     "largeText": "Ableton Live 12 Suite",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
@@ -65,7 +65,7 @@
     "clientId": "1461601267557203968",
     "largeKey": "cubase",
     "largeText": "Cubase",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -75,7 +75,7 @@
     "clientId": "1461601267557203968",
     "largeKey": "cubase",
     "largeText": "Cubase 13",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -85,7 +85,7 @@
     "clientId": "1461601267557203968",
     "largeKey": "cubase",
     "largeText": "Cubase 15",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -95,7 +95,7 @@
     "clientId": "1461679107816554636",
     "largeKey": "reaper",
     "largeText": "REAPER",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -105,7 +105,7 @@
     "clientId": "1461679857346936975",
     "largeKey": "protools",
     "largeText": "Pro Tools",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -115,7 +115,7 @@
     "clientId": "1461679857346936975",
     "largeKey": "protools",
     "largeText": "Pro Tools",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -125,7 +125,7 @@
     "clientId": "1461679341078450309",
     "largeKey": "studioone",
     "largeText": "Studio One",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -135,7 +135,7 @@
     "clientId": "1461679341078450309",
     "largeKey": "studioone",
     "largeText": "Studio One 6",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -145,7 +145,7 @@
     "clientId": "1461679631408037918",
     "largeKey": "reason",
     "largeText": "Reason",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -155,7 +155,7 @@
     "clientId": "1461588028777824422",
     "largeKey": "cakewalk",
     "largeText": "Cakewalk by BandLab",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -165,7 +165,7 @@
     "clientId": "1461588028777824422",
     "largeKey": "cakewalk",
     "largeText": "Cakewalk by BandLab",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -175,7 +175,7 @@
     "clientId": "1461568784866476145",
     "largeKey": "bitwig",
     "largeText": "Bitwig Studio",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -188,7 +188,7 @@
     "clientId": "1461568490103247020",
     "largeKey": "audition",
     "largeText": "Adobe Audition",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -198,7 +198,7 @@
     "clientId": "1461568318384373800",
     "largeKey": "audacity",
     "largeText": "Audacity",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -211,7 +211,7 @@
     "clientId": "1461680115309219901",
     "largeKey": "premierepro",
     "largeText": "Adobe Premiere Pro",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -221,7 +221,7 @@
     "clientId": "1461567942956159017",
     "largeKey": "aftereffects",
     "largeText": "Adobe After Effects",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -231,7 +231,7 @@
     "clientId": "1461666003665817630",
     "largeKey": "davinci",
     "largeText": "DaVinci Resolve",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -241,7 +241,7 @@
     "clientId": "1461666003665817630",
     "largeKey": "davinci",
     "largeText": "DaVinci Resolve",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -251,7 +251,7 @@
     "clientId": "1461666678281863333",
     "largeKey": "filmora",
     "largeText": "Wondershare Filmora",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -261,7 +261,7 @@
     "clientId": "1461666678281863333",
     "largeKey": "filmora",
     "largeText": "Wondershare Filmora X",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -271,7 +271,7 @@
     "clientId": "1461709042832507057",
     "largeKey": "vegaspro",
     "largeText": "Vegas Pro",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -281,7 +281,7 @@
     "clientId": "1461709042832507057",
     "largeKey": "vegaspro",
     "largeText": "Vegas Pro",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -291,7 +291,7 @@
     "clientId": "1461589007396901078",
     "largeKey": "capcut",
     "largeText": "CapCut",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -304,7 +304,7 @@
     "clientId": "1461568908501848246",
     "largeKey": "blender",
     "largeText": "Blender",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -314,7 +314,7 @@
     "clientId": "1461710809292996781",
     "largeKey": "maya",
     "largeText": "Autodesk Maya",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -324,7 +324,7 @@
     "clientId": "1461725050368430090",
     "largeKey": "zbrush",
     "largeText": "ZBrush",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -334,7 +334,7 @@
     "clientId": "1461710404865626248",
     "largeKey": "substancepainter",
     "largeText": "Substance 3D Painter",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -344,7 +344,7 @@
     "clientId": "1461710404865626248",
     "largeKey": "substancepainter",
     "largeText": "Substance 3D Painter",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -357,7 +357,7 @@
     "clientId": "1461711041120571392",
     "largeKey": "sketchup",
     "largeText": "SketchUp",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -367,7 +367,7 @@
     "clientId": "1461711041120571392",
     "largeKey": "sketchup",
     "largeText": "SketchUp 2024",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -377,7 +377,7 @@
     "clientId": "1461711041120571392",
     "largeKey": "sketchup",
     "largeText": "SketchUp 2023",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -387,7 +387,7 @@
     "clientId": "1461568630453043383",
     "largeKey": "autocad",
     "largeText": "AutoCAD",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -397,7 +397,7 @@
     "clientId": "1461568630453043383",
     "largeKey": "autocad",
     "largeText": "AutoCAD",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -407,7 +407,7 @@
     "clientId": "1461568630453043383",
     "largeKey": "autocad",
     "largeText": "AutoCAD 2024",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -417,7 +417,7 @@
     "clientId": "1461568630453043383",
     "largeKey": "autocad",
     "largeText": "AutoCAD 2025",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -430,7 +430,7 @@
     "clientId": "1461680428976050372",
     "largeKey": "photoshop",
     "largeText": "Adobe Photoshop",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -440,7 +440,7 @@
     "clientId": "1461678096787968052",
     "largeKey": "illustrator",
     "largeText": "Adobe Illustrator",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -450,7 +450,7 @@
     "clientId": "1461680631997268080",
     "largeKey": "lightroom",
     "largeText": "Adobe Lightroom",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -460,7 +460,7 @@
     "clientId": "1461668129288753325",
     "largeKey": "gimp",
     "largeText": "GIMP",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -470,7 +470,7 @@
     "clientId": "1461668129288753325",
     "largeKey": "gimp",
     "largeText": "GIMP",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -480,7 +480,7 @@
     "clientId": "1461678377361473668",
     "largeKey": "inkscape",
     "largeText": "Inkscape",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -490,7 +490,7 @@
     "clientId": "1461567798080966801",
     "largeKey": "affinity",
     "largeText": "Affinity Studio",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -500,7 +500,7 @@
     "clientId": "1461600992221986817",
     "largeKey": "coreldraw",
     "largeText": "CorelDRAW",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -510,7 +510,7 @@
     "clientId": "1461600992221986817",
     "largeKey": "coreldraw",
     "largeText": "CorelDRAW",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -520,7 +520,7 @@
     "clientId": "1538110534765772841",
     "largeKey": "krita",
     "largeText": "Krita",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -530,7 +530,7 @@
     "clientId": "1461591032478171222",
     "largeKey": "clipstudiopaint",
     "largeText": "Clip Studio Paint",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -540,7 +540,7 @@
     "clientId": "1461568231142854688",
     "largeKey": "aseprite",
     "largeText": "Aseprite",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -550,7 +550,7 @@
     "clientId": "1555925441368555571",
     "largeKey": "photon",
     "largeText": "Photon Studio",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -563,7 +563,7 @@
     "clientId": "1461666416087269538",
     "largeKey": "figma",
     "largeText": "Figma",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -573,7 +573,7 @@
     "clientId": "1461588833647853600",
     "largeKey": "canva",
     "largeText": "Canva",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -583,7 +583,7 @@
     "clientId": "1543218469515034694",
     "largeKey": "miro",
     "largeText": "Miro",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -596,7 +596,7 @@
     "clientId": "1560457423523680317",
     "largeKey": "photocraft",
     "largeText": "PhotoCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -606,7 +606,7 @@
     "clientId": "1560457583016550470",
     "largeKey": "vectorcraft",
     "largeText": "VectorCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -616,7 +616,7 @@
     "clientId": "1560457713572519966",
     "largeKey": "filmcraft",
     "largeText": "FilmCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -626,7 +626,7 @@
     "clientId": "1560457899887829022",
     "largeKey": "lightcraft",
     "largeText": "LightCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -636,7 +636,7 @@
     "clientId": "1560458043391742024",
     "largeKey": "pdfcraft",
     "largeText": "PdfCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -646,7 +646,7 @@
     "clientId": "1560458202322305044",
     "largeKey": "effectcraft",
     "largeText": "EffectCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -656,7 +656,7 @@
     "clientId": "1560458364415119370",
     "largeKey": "designcraft",
     "largeText": "DesignCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -666,7 +666,7 @@
     "clientId": "1560458530014761081",
     "largeKey": "figcraft",
     "largeText": "FigCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -676,7 +676,7 @@
     "clientId": "1560458687611666492",
     "largeKey": "wordcraft",
     "largeText": "WordCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -686,7 +686,7 @@
     "clientId": "1560458800224403608",
     "largeKey": "soundcraft",
     "largeText": "SoundCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -696,7 +696,7 @@
     "clientId": "1560700962790834238",
     "largeKey": "deckcraft",
     "largeText": "DeckCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -706,7 +706,7 @@
     "clientId": "1560701092436639876",
     "largeKey": "cadcraft",
     "largeText": "CADCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -716,7 +716,7 @@
     "clientId": "1560701235202359399",
     "largeKey": "gridcraft",
     "largeText": "GridCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -732,12 +732,12 @@
     "clientId": "1461569034976759979",
     "largeKey": "brave",
     "largeText": "Brave Browser",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
-        "label": "Try geetRPCS!",
-        "url": "https://geetrpcs.vercel.app/"
+        "label": "Try Richcord!",
+        "url": "https://github.com/iairu/richcord"
       }
     ]
   },
@@ -747,12 +747,12 @@
     "clientId": "1461589215921049768",
     "largeKey": "chrome",
     "largeText": "Google Chrome",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
-        "label": "Try geetRPCS!",
-        "url": "https://geetrpcs.vercel.app/"
+        "label": "Try Richcord!",
+        "url": "https://github.com/iairu/richcord"
       }
     ]
   },
@@ -762,12 +762,12 @@
     "clientId": "1461667004519026699",
     "largeKey": "firefox",
     "largeText": "Mozilla Firefox",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
-        "label": "Try geetRPCS!",
-        "url": "https://geetrpcs.vercel.app/"
+        "label": "Try Richcord!",
+        "url": "https://github.com/iairu/richcord"
       }
     ]
   },
@@ -777,12 +777,12 @@
     "clientId": "1461681192507277546",
     "largeKey": "zen",
     "largeText": "Zen Browser",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
-        "label": "Try geetRPCS!",
-        "url": "https://geetrpcs.vercel.app/"
+        "label": "Try Richcord!",
+        "url": "https://github.com/iairu/richcord"
       }
     ]
   },
@@ -792,12 +792,12 @@
     "clientId": "1461680977129508995",
     "largeKey": "msedge",
     "largeText": "Microsoft Edge",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": [
       {
-        "label": "Try geetRPCS!",
-        "url": "https://geetrpcs.vercel.app/"
+        "label": "Try Richcord!",
+        "url": "https://github.com/iairu/richcord"
       }
     ]
   },
@@ -810,7 +810,7 @@
     "clientId": "1461682385669324883",
     "largeKey": "msword",
     "largeText": "Microsoft Word",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -820,7 +820,7 @@
     "clientId": "1461691782168580230",
     "largeKey": "msexcel",
     "largeText": "Microsoft Excel",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -830,7 +830,7 @@
     "clientId": "1461692188785115292",
     "largeKey": "mspowerpoint",
     "largeText": "Microsoft PowerPoint",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -840,7 +840,7 @@
     "clientId": "1461725295907176649",
     "largeKey": "notion",
     "largeText": "Notion",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -853,7 +853,7 @@
     "clientId": "1461709383879626905",
     "largeKey": "telegram",
     "largeText": "Telegram",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -863,7 +863,7 @@
     "clientId": "1461735183630860539",
     "largeKey": "slack",
     "largeText": "Slack",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -873,7 +873,7 @@
     "clientId": "1461724732335325184",
     "largeKey": "whatsapp",
     "largeText": "WhatsApp",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -883,7 +883,7 @@
     "clientId": "1461731845011017822",
     "largeKey": "zoom",
     "largeText": "Zoom",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -896,7 +896,7 @@
     "clientId": "1538098512472965141",
     "largeKey": "orange",
     "largeText": "Orange Data Mining",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -906,7 +906,7 @@
     "clientId": "1538098512472965141",
     "largeKey": "orange",
     "largeText": "Orange Data Mining",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -917,7 +917,7 @@
     "clientId": "1538098512472965141",
     "largeKey": "orange",
     "largeText": "Orange Data Mining",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -928,7 +928,7 @@
     "clientId": "1538098512472965141",
     "largeKey": "orange",
     "largeText": "Orange Data Mining",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -941,7 +941,7 @@
     "clientId": "1538097132031057971",
     "largeKey": "unity",
     "largeText": "Unity",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -951,7 +951,7 @@
     "clientId": "1538096793026564166",
     "largeKey": "unrealengine",
     "largeText": "Unreal Engine",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -961,7 +961,7 @@
     "clientId": "1538096793026564166",
     "largeKey": "unrealengine",
     "largeText": "Unreal Engine",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -971,7 +971,7 @@
     "clientId": "1538101138925293608",
     "largeKey": "robloxstudio",
     "largeText": "Roblox Studio",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -981,7 +981,7 @@
     "clientId": "1538103984164700200",
     "largeKey": "godot",
     "largeText": "Godot Engine",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -992,7 +992,7 @@
     "clientId": "1538103984164700200",
     "largeKey": "godot",
     "largeText": "Godot Engine",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{witty_text}",
     "buttons": []
   },
@@ -1003,9 +1003,9 @@
     "process": "Gw2-64",
     "appName": "Guild Wars 2",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Guild Wars 2",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1014,9 +1014,9 @@
     "processMatchMode": "Contains",
     "appName": "AION 2",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "AION 2",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1024,9 +1024,9 @@
     "process": "Wow",
     "appName": "World of Warcraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "World of Warcraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1034,9 +1034,9 @@
     "process": "Wow-64",
     "appName": "World of Warcraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "World of Warcraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1044,9 +1044,9 @@
     "process": "WowClassic",
     "appName": "World of Warcraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "World of Warcraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1054,9 +1054,9 @@
     "process": "openmw",
     "appName": "OpenMW",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "OpenMW",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1064,9 +1064,9 @@
     "process": "Morrowind",
     "appName": "The Elder Scrolls III: Morrowind",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "The Elder Scrolls III: Morrowind",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1074,9 +1074,9 @@
     "process": "osu!",
     "appName": "osu!",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "osu!",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1084,9 +1084,9 @@
     "process": "wwm",
     "appName": "Where Winds Meet",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Where Winds Meet",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1097,9 +1097,9 @@
     "process": "steam",
     "appName": "Steam",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Steam",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1107,9 +1107,9 @@
     "process": "GalaxyClient",
     "appName": "GOG GALAXY",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "GOG GALAXY",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1120,9 +1120,9 @@
     "process": "Code",
     "appName": "Visual Studio Code",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Visual Studio Code",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1130,9 +1130,9 @@
     "process": "Cursor",
     "appName": "Cursor",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Cursor",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1140,9 +1140,9 @@
     "process": "Zed",
     "appName": "Zed",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Zed",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1150,9 +1150,9 @@
     "process": "OpenCode",
     "appName": "OpenCode",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "OpenCode",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1160,9 +1160,9 @@
     "process": "Fork",
     "appName": "Fork",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Fork",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1170,9 +1170,9 @@
     "process": "Wireshark",
     "appName": "Wireshark",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Wireshark",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1180,9 +1180,9 @@
     "process": "WinSCP",
     "appName": "WinSCP",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "WinSCP",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1190,9 +1190,9 @@
     "process": "filezilla",
     "appName": "FileZilla",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "FileZilla",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1200,9 +1200,9 @@
     "process": "putty",
     "appName": "PuTTY",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "PuTTY",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1213,9 +1213,9 @@
     "process": "Obsidian",
     "appName": "Obsidian",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Obsidian",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1223,9 +1223,9 @@
     "process": "ONENOTE",
     "appName": "Microsoft OneNote",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Microsoft OneNote",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1233,9 +1233,9 @@
     "process": "anki",
     "appName": "Anki",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Anki",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1243,9 +1243,9 @@
     "process": "soffice.bin",
     "appName": "LibreOffice",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "LibreOffice",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1253,9 +1253,9 @@
     "process": "soffice",
     "appName": "LibreOffice",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "LibreOffice",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1263,9 +1263,9 @@
     "process": "swriter",
     "appName": "LibreOffice",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "LibreOffice",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1273,9 +1273,9 @@
     "process": "scalc",
     "appName": "LibreOffice",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "LibreOffice",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1283,9 +1283,9 @@
     "process": "simpress",
     "appName": "LibreOffice",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "LibreOffice",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1293,9 +1293,9 @@
     "process": "draw.io",
     "appName": "draw.io",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "draw.io",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1303,9 +1303,9 @@
     "process": "SumatraPDF",
     "appName": "SumatraPDF",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "SumatraPDF",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1313,9 +1313,9 @@
     "process": "NAPS2",
     "appName": "NAPS2",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "NAPS2",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1323,9 +1323,9 @@
     "process": "Buzz",
     "appName": "Buzz",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Buzz",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1336,9 +1336,9 @@
     "process": "ShareX",
     "appName": "ShareX",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "ShareX",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1346,9 +1346,9 @@
     "process": "JDownloader2",
     "appName": "JDownloader 2",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "JDownloader 2",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1356,9 +1356,9 @@
     "process": "qbittorrent",
     "appName": "qBittorrent",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "qBittorrent",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1366,9 +1366,9 @@
     "process": "PartAssist",
     "appName": "AOMEI Partition Assistant",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "AOMEI Partition Assistant",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1376,9 +1376,9 @@
     "process": "windhawk",
     "appName": "Windhawk",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Windhawk",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1386,9 +1386,9 @@
     "process": "CCleaner64",
     "appName": "CCleaner",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "CCleaner",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1396,9 +1396,9 @@
     "process": "CCleaner",
     "appName": "CCleaner",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "CCleaner",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1406,9 +1406,9 @@
     "process": "Everything",
     "appName": "Everything",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Everything",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1416,9 +1416,9 @@
     "process": "windirstat",
     "appName": "WinDirStat",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "WinDirStat",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1426,9 +1426,9 @@
     "process": "7zFM",
     "appName": "7-Zip",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "7-Zip",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1436,9 +1436,9 @@
     "process": "notepad++",
     "appName": "Notepad++",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Notepad++",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1446,9 +1446,9 @@
     "process": "HandBrake",
     "appName": "HandBrake",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "HandBrake",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1456,9 +1456,9 @@
     "process": "aegisub64",
     "appName": "Aegisub",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Aegisub",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1466,9 +1466,9 @@
     "process": "aegisub32",
     "appName": "Aegisub",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Aegisub",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1479,9 +1479,9 @@
     "process": "vlc",
     "appName": "VLC media player",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "VLC media player",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1489,9 +1489,9 @@
     "process": "mpc-hc64",
     "appName": "MPC-HC",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "MPC-HC",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1499,9 +1499,9 @@
     "process": "mpc-hc",
     "appName": "MPC-HC",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "MPC-HC",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1509,9 +1509,9 @@
     "process": "foobar2000",
     "appName": "foobar2000",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "foobar2000",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1519,9 +1519,9 @@
     "process": "iTunes",
     "appName": "iTunes",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "iTunes",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1529,9 +1529,9 @@
     "process": "obs64",
     "appName": "OBS Studio",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "OBS Studio",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1539,9 +1539,9 @@
     "process": "mangayomi",
     "appName": "Mangayomi",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "Mangayomi",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1549,9 +1549,9 @@
     "process": "mypaint",
     "appName": "MyPaint",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "MyPaint",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1562,9 +1562,9 @@
     "process": "solidcraft",
     "appName": "SolidCraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "SolidCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1572,9 +1572,9 @@
     "process": "mailcraft",
     "appName": "MailCraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "MailCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1582,9 +1582,9 @@
     "process": "texturecraft",
     "appName": "TextureCraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "TextureCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1592,9 +1592,9 @@
     "process": "materialcraft",
     "appName": "MaterialCraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "MaterialCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1602,9 +1602,9 @@
     "process": "anicraft",
     "appName": "AniCraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "AniCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   },
@@ -1613,9 +1613,9 @@
     "processMatchMode": "StartsWith",
     "appName": "ArtCraft",
     "clientId": "1433700335863726183",
-    "largeKey": "geetrpcs-logo",
+    "largeKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-logo.png",
     "largeText": "ArtCraft",
-    "smallKey": "geetrpcs-small",
+    "smallKey": "https://cdn.jsdelivr.net/gh/iairu/richcord@e23df30fa4dc1634fa8bee91359591ddb4cf7ded/assets/presence-icons/richcord-small.png",
     "customDetails": "{app_name} · {witty_text}",
     "buttons": []
   }
