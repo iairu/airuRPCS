@@ -214,15 +214,20 @@ namespace geetRPCS.UI
                 menu.Items.Add(PreviewMenuItem);
                 menu.Items.Add(new ToolStripSeparator());
 
+                // The label says the current state ("Run on Windows startup: On")
+                // so it's clear what a click will toggle; the glyph color alone
+                // was too subtle.
+                bool startupOn = StartupTask.IsEnabled();
                 var startupItem = CreateMenuItem(LanguageManager.Current.MenuStartup, FluentGlyphs.Flag,
-                    isChecked: StartupTask.IsEnabled());
+                    isChecked: startupOn);
+                startupItem.Text = GetStartupMenuText(startupOn);
                 startupItem.Click += (_, __) =>
                 {
                     try
                     {
                         bool wasOn = StartupTask.IsEnabled();
                         StartupTask.Enable(!wasOn);
-                        SetToggleState(startupItem, !wasOn);
+                        UpdateStartupItem(startupItem);
                     }
                     catch (Exception ex)
                     {
@@ -232,6 +237,9 @@ namespace geetRPCS.UI
                     }
                 };
                 menu.Items.Add(startupItem);
+                // Re-read on every open: Settings → Startup apps or Task Manager
+                // can change it while the app runs.
+                menu.Opening += (_, __) => UpdateStartupItem(startupItem);
                 AddQuickActionsMenu(menu);
                 menu.Items.Add(new ToolStripSeparator());
                 AddLanguageMenu(menu);
@@ -273,6 +281,23 @@ namespace geetRPCS.UI
             // deferred rebuild re-renders every icon with the new theme's color.
             _shell.RebuildTrayMenuDeferred();
             LogService.Log($"Theme mode set to {mode}", "INFO", "TrayMenu");
+        }
+
+        /// <summary>Menu text for the startup item with its state, e.g. "Run on Windows startup: On".</summary>
+        internal static string GetStartupMenuText(bool on)
+        {
+            string state = on ? (LanguageManager.Current.MenuStateOn ?? "On")
+                              : (LanguageManager.Current.MenuStateOff ?? "Off");
+            return EscapeMnemonics($"{FluentGlyphs.StripLeadingEmoji(LanguageManager.Current.MenuStartup ?? "🚀 Run on Windows startup")}: {state}");
+        }
+
+        private static void UpdateStartupItem(ToolStripMenuItem item)
+        {
+            if (item == null || item.IsDisposed) return;
+            bool on;
+            try { on = StartupTask.IsEnabled(); } catch { return; }
+            item.Text = GetStartupMenuText(on);
+            SetToggleState(item, on);
         }
 
         /// <summary>Menu text for the Theme item including the active mode, e.g. "🌗 Theme: Dark".</summary>

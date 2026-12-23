@@ -1156,6 +1156,16 @@ namespace Tests
                     TrayMenuController.GetThemeMenuText("Dark").EndsWith(LanguageManager.Current.MenuThemeDark ?? "Dark"));
                 Check("theme menu text shows Light mode",
                     TrayMenuController.GetThemeMenuText("Light").EndsWith(LanguageManager.Current.MenuThemeLight ?? "Light"));
+                Check("startup item says On when enabled",
+                    TrayMenuController.GetStartupMenuText(true).EndsWith(": " + (LanguageManager.Current.MenuStateOn ?? "On")));
+                Check("startup item says Off when disabled",
+                    TrayMenuController.GetStartupMenuText(false).EndsWith(": " + (LanguageManager.Current.MenuStateOff ?? "Off")));
+                Check("startup item text has no emoji leak", !TrayMenuController.GetStartupMenuText(true).StartsWith("\U0001F680"));
+                Check("startup disabled in Windows Settings is detected",
+                    StartupTask.IsDisabledByWindows(new byte[] { 0x03, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }));
+                Check("startup enabled in Windows Settings is detected",
+                    !StartupTask.IsDisabledByWindows(new byte[] { 0x02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }));
+                Check("no StartupApproved entry means enabled", !StartupTask.IsDisabledByWindows(null));
                 // The emoji prefix (🌗) is replaced by a Fluent glyph image, so the text is clean.
                 Check("theme menu text has no emoji prefix", !TrayMenuController.GetThemeMenuText("Dark").Contains("🌗"));
             }

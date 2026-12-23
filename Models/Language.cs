@@ -748,5 +748,9 @@ namespace geetRPCS.Models
         public string HkSaved { get; set; }
         [JsonPropertyName("hk_balloon_failed")]
         public string HkBalloonFailed { get; set; }
+        [JsonPropertyName("menu_state_on")]
+        public string MenuStateOn { get; set; }
+        [JsonPropertyName("menu_state_off")]
+        public string MenuStateOff { get; set; }
     }
 }
