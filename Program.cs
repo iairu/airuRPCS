@@ -96,17 +96,28 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             // PresencePreviewWindow..."): WPF dispatcher exceptions and WinForms
             // UI-thread exceptions never reach the catch below, so they vanished
             // silently. These handlers log before the process goes down.
+            SessionMonitor.Start(AppPaths.UserDataDir, AppVersion.VersionText);
+            // A tray app should survive a failed click handler, window or menu
+            // action: exceptions on the UI threads (WPF dispatcher and WinForms
+            // message loop) are logged with full details and the app keeps
+            // running. Previously both were fatal, which made one bad click
+            // look like the app "quitting on its own".
             System.Windows.Application.Current.DispatcherUnhandledException += (s, e) =>
             {
-                try { Log($"Unhandled WPF dispatcher exception: {e.Exception}", "ERROR", "Fatal"); } catch { }
-                // Handled stays false: the app is in an unknown state, crash with
-                // the evidence written rather than limp on corrupted state.
+                e.Handled = UiErrorGuard.Report("Unhandled WPF dispatcher exception", e.Exception);
             };
-            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException); // route UI-thread exceptions to AppDomain
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (s, e) => UiErrorGuard.Report("Unhandled UI-thread exception", e.Exception);
+            // Background-thread exceptions cannot be survived by .NET: record
+            // them (flushed) before the process goes down.
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
             {
-                try { Log($"Unhandled exception (terminating={e.IsTerminating}): {e.ExceptionObject}", "ERROR", "Fatal"); } catch { }
+                SessionMonitor.SetExitReason("crash in a background thread (see [Fatal] lines)");
+                SessionMonitor.RecordFatal($"Unhandled exception (terminating={e.IsTerminating})", e.ExceptionObject);
             };
+            Application.ApplicationExit += (s, e) => SessionMonitor.End();
+            Microsoft.Win32.SystemEvents.SessionEnding += (s, e) =>
+                SessionMonitor.SetExitReason($"Windows is ending the session ({e.Reason})");
             TaskScheduler.UnobservedTaskException += (s, e) =>
             {
                 // Unobserved task faults are usually benign (racing shutdown
@@ -127,7 +138,8 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             }
             catch (Exception ex)
             {
-                Log($"Fatal error: {ex.Message}", "ERROR", "Fatal");
+                SessionMonitor.SetExitReason("fatal error in the message loop (see [Fatal] lines)");
+                SessionMonitor.RecordFatal("Fatal error", ex);
                 MessageDialog.ShowError(string.Format(LanguageManager.Current.ErrorStartupFatal, ex.Message),
                     LanguageManager.Current.DialogFatalTitle);
             }
@@ -138,16 +150,22 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         try
         {
             _threadMarshaller.CreateControl();
-            if (!ValidateRequiredFiles()) { Application.Exit(); return; }
+            if (!ValidateRequiredFiles()) { SessionMonitor.SetExitReason("required files are missing"); Application.Exit(); return; }
 
             _coordinator = new AppCoordinator(this);
             if (!_coordinator.Prepare())
             {
                 MessageDialog.ShowError(LanguageManager.Current.ErrorUnableLoadConfig, LanguageManager.Current.DialogErrorTitle);
+                SessionMonitor.SetExitReason("config could not be loaded");
                 Application.Exit();
                 return;
             }
-            if (!InitializeDiscordRPC() || !SetupTrayIcon()) { Application.Exit(); return; }
+            if (!InitializeDiscordRPC() || !SetupTrayIcon())
+            {
+                SessionMonitor.SetExitReason("Discord connection or tray icon setup failed");
+                Application.Exit();
+                return;
+            }
 
             _coordinator.PublishIdlePresence();
             _coordinator.StartWatcher();
@@ -191,7 +209,8 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         }
         catch (Exception ex)
         {
-            Log($"INIT ERROR: {ex}");
+            Log($"INIT ERROR: {ex}", "ERROR", "Startup");
+            SessionMonitor.SetExitReason("startup error (see INIT ERROR)");
             MessageDialog.ShowError(string.Format(LanguageManager.Current.ErrorStartupFatal, ex.Message),
                 LanguageManager.Current.DialogErrorTitle);
             Application.Exit();
@@ -565,7 +584,11 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         catch (Exception ex) { Log($"Failed to open log file: {ex.Message}"); }
     }
 
-    public void ExitApp() => OnExit(null, EventArgs.Empty);
+    public void ExitApp()
+    {
+        SessionMonitor.SetExitReason("Exit chosen in the tray menu");
+        OnExit(null, EventArgs.Empty);
+    }
 
     // ----------------------------------------------------------------
     // Initialization helpers
@@ -687,8 +710,12 @@ class Program : ApplicationContext, IAppHost, ITrayShell
         var hk = new GlobalHotkey(gesture);
         hk.HotkeyPressed += () =>
         {
-            if (SettingsService.Instance.HotkeySound) System.Media.SystemSounds.Beep.Play();
-            _threadMarshaller.Invoke(action);
+            try
+            {
+                if (SettingsService.Instance.HotkeySound) System.Media.SystemSounds.Beep.Play();
+                _threadMarshaller.Invoke(action);
+            }
+            catch (Exception ex) { Log($"Shortcut {name} failed: {ex}", "ERROR", "Hotkeys"); }
         };
         Log(hk.IsRegistered
             ? $"Hotkey registered: {name} ({gesture})"
@@ -881,6 +908,7 @@ class Program : ApplicationContext, IAppHost, ITrayShell
             trayIcon?.ContextMenuStrip?.Dispose();
             if (trayIcon != null) trayIcon.Visible = false;
             trayIcon?.Dispose();
+            SessionMonitor.End();
             LogService.Shutdown();
             _threadMarshaller?.Dispose();
         }

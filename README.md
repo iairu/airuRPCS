@@ -131,7 +131,7 @@ Output lands in `publish/portable/` or `publish/minimal/`.
 
 - 🔇 Silent auto-update (configurable cadence, default off) + auto apps-DB sync
 - 🔁 Network retry, shared `HttpClient`, true hot reload of `config.json` / `apps.json`
-- 🪵 Centralized logging to `%LOCALAPPDATA%\geetRPCS\geetRPCS.log`
+- 🪵 Centralized logging to `%LOCALAPPDATA%\geetRPCS\geetRPCS.log` (tray → **Open Log File**): records why each run ended, crashes with full details, Windows crash entries after an unexpected stop, and a health line (memory, GDI/USER handles) every 30 minutes
 - 🧹 Event-driven memory trims (no scheduled 30-min cycle), FIFO 16-entry preview image cache
 
 > 🆕 **What changed in v1.4.2** — every window and dialog moved to Fluent WPF, browser private/incognito windows are detected automatically, custom Rich Presence is editable from the tray, and idle CPU/RAM dropped (working set 78.4 → 69.3 MB, idle CPU 3.83% → 3.29%).

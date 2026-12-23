@@ -285,6 +285,7 @@ namespace geetRPCS.UI.Modern
                         LogService.Log("Updater launched, closing application for update", "INFO", "UpdateDialog");
                         DialogResult = true;
                         // Defer the app exit until the modal frame has unwound.
+                        SessionMonitor.SetExitReason("closing to install an update (Update now)");
                         _ = Dispatcher.BeginInvoke(new Action(() => System.Windows.Forms.Application.Exit()));
                     }
                     else

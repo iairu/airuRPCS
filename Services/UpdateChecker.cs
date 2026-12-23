@@ -165,6 +165,7 @@ namespace geetRPCS.Services
                                     await Task.Delay(1000);
 
                                     // Exit application to allow update
+                                    SessionMonitor.SetExitReason("auto-update is installing a new version (turn Auto-Update off to stop this)");
                                     Application.Exit();
                                 }
                                 else

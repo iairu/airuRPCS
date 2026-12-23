@@ -83,8 +83,10 @@ namespace geetRPCS.Services
                 _callback = callback;
                 _eventDelegate = new WinEventDelegate(WinEventProc);
 
-                _debounceTimer = new System.Threading.Timer(_ => CheckCurrentApp(), null, Timeout.Infinite, Timeout.Infinite);
-                _livenessTimer = new System.Threading.Timer(_ => CheckLiveness(), null, 3000, 3000);
+                // Thread-pool timer callbacks: an exception escaping one of these
+                // would terminate the whole process, so each tick is guarded.
+                _debounceTimer = new System.Threading.Timer(_ => Guarded(CheckCurrentApp, "app check"), null, Timeout.Infinite, Timeout.Infinite);
+                _livenessTimer = new System.Threading.Timer(_ => Guarded(CheckLiveness, "liveness check"), null, 3000, 3000);
 
                 _hookHandle = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, IntPtr.Zero, _eventDelegate, 0, 0, WINEVENT_OUTOFCONTEXT);
                 _nameChangeHookHandle = SetWinEventHook(EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_NAMECHANGE, IntPtr.Zero, _eventDelegate, 0, 0, WINEVENT_OUTOFCONTEXT);
@@ -124,6 +126,15 @@ namespace geetRPCS.Services
         private static void WinEventProc(IntPtr hWinEventHook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint dwEventThread, uint dwmsEventTime)
         {
             if (!_started) return;
+            // Called from native code: an exception escaping here (e.g. the
+            // timer was disposed by Stop on another thread) kills the process.
+            try { OnWinEvent(eventType, hwnd, idObject, idChild); }
+            catch (ObjectDisposedException) { }
+            catch (Exception ex) { LogService.Log($"WinEvent handler failed: {ex.Message}", "WARN", "TaskbarWatcher"); }
+        }
+
+        private static void OnWinEvent(uint eventType, IntPtr hwnd, int idObject, int idChild)
+        {
             if (eventType == EVENT_SYSTEM_FOREGROUND)
             {
                 _cachedForegroundHwnd = hwnd;
@@ -177,6 +188,19 @@ namespace geetRPCS.Services
                 }
             }
             callback?.Invoke(callbackProc, callbackDetails, callbackState, callbackHwnd);
+        }
+
+        private static DateTime _lastGuardLog = DateTime.MinValue;
+        private static void Guarded(Action tick, string what)
+        {
+            try { tick(); }
+            catch (Exception ex)
+            {
+                // At most one detailed entry per minute: the liveness tick runs every 3s.
+                if (DateTime.UtcNow - _lastGuardLog < TimeSpan.FromMinutes(1)) return;
+                _lastGuardLog = DateTime.UtcNow;
+                LogService.Log($"Watcher {what} failed (watcher kept running): {ex}", "ERROR", "TaskbarWatcher");
+            }
         }
 
         private static void CheckLiveness()

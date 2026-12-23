@@ -246,6 +246,45 @@ namespace Tests
                 AppConfigManager.Apps.All(a => !a.Process.Equals("myapp", StringComparison.OrdinalIgnoreCase)));
             AppConfigManager.Reload(); // restore real state for anything later
 
+            Console.WriteLine("Tray submenu placement:");
+            {
+                var work = new System.Drawing.Rectangle(0, 0, 1920, 1040);
+                var parent = new System.Drawing.Rectangle(1500, 500, 260, 400);
+                var item = new System.Drawing.Rectangle(1501, 620, 258, 24);
+                var size = new System.Drawing.Size(200, 150);
+                var p1 = geetRPCS.UI.SubmenuPlacement.Compute(parent, item, size, 4, work);
+                Check("submenu opens flush right of the menu (shared border, no gap)",
+                    p1.X == parent.Right - geetRPCS.UI.SubmenuPlacement.BorderOverlap);
+                Check("submenu's first item is level with the hovered item", p1.Y == item.Top - 4);
+                var nearEdge = new System.Drawing.Rectangle(1700, 500, 210, 400);
+                var p2 = geetRPCS.UI.SubmenuPlacement.Compute(nearEdge, item, size, 4, work);
+                Check("submenu flips left, flush, when the right side is off-screen",
+                    p2.X == nearEdge.Left - size.Width + geetRPCS.UI.SubmenuPlacement.BorderOverlap);
+                var low = new System.Drawing.Rectangle(1501, 1010, 258, 24);
+                var p3 = geetRPCS.UI.SubmenuPlacement.Compute(parent, low, size, 4, work);
+                Check("submenu is kept above the taskbar", p3.Y + size.Height == work.Bottom);
+            }
+
+            Console.WriteLine("UI error guard:");
+            {
+                UiErrorGuard.Reset();
+                var t0 = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+                bool allHandled = true;
+                for (int i = 0; i < 25; i++) allHandled &= UiErrorGuard.Report("test", new InvalidOperationException("boom"), t0.AddSeconds(i));
+                Check("UI errors are survived (handled)", allHandled);
+                Check("every error is counted", UiErrorGuard.Total == 25);
+                UiErrorGuard.Reset();
+                Check("session duration formats readably",
+                    SessionMonitor.Format(TimeSpan.FromMinutes(95)) == "1h 35m" && SessionMonitor.Format(TimeSpan.FromSeconds(42)) == "42s");
+                string tmp = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "airurpcs-session-test.json");
+                System.IO.File.WriteAllText(tmp, "{\"Pid\":42,\"Version\":\"1.4.2\",\"Started\":\"2026-01-01T10:00:00\",\"LastAlive\":\"2026-01-01T11:00:00\"}");
+                var marker = SessionMonitor.ReadMarker(tmp);
+                Check("leftover session marker is read back", marker != null && marker.Pid == 42 && marker.LastAlive.Hour == 11);
+                System.IO.File.WriteAllText(tmp, "not json");
+                Check("corrupt marker is ignored", SessionMonitor.ReadMarker(tmp) == null);
+                System.IO.File.Delete(tmp);
+            }
+
             Console.WriteLine("Keyboard shortcuts (HotkeyCatalog):");
             {
                 var none = new Dictionary<string, string>();

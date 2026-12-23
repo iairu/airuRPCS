@@ -264,6 +264,8 @@ namespace geetRPCS.UI
 
                 _trayIcon.ContextMenuStrip = menu;
                 PinImageMargins(menu);
+                // Submenus open flush against the menu, level with the hovered item.
+                SubmenuPlacement.AttachAll(menu);
                 UpdateTrayText();
                 LogService.Log("Tray menu updated", "INFO", "TrayMenu");
             }

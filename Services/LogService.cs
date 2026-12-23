@@ -153,6 +153,14 @@ namespace geetRPCS.Services
 
                     _writer?.WriteLine(logLine);
                     _dirty = true;
+                    // Warnings and errors go to disk at once: if the process
+                    // dies right after (crash, kill, power loss), the buffered
+                    // 1s flush would lose exactly the lines that explain why.
+                    if (level >= LogLevel.WARN)
+                    {
+                        _writer?.Flush();
+                        _dirty = false;
+                    }
 
                     // Also write to debug output for development
                     System.Diagnostics.Debug.WriteLine(logLine);
@@ -163,6 +171,9 @@ namespace geetRPCS.Services
                 Console.WriteLine($"[LogService] Write failed: {ex.Message}");
             }
         }
+
+        /// <summary>Writes buffered lines to disk now (crash handlers, exit paths).</summary>
+        public static void FlushNow() => Flush();
 
         // Flush buffered lines to disk (called by the 1s timer and on exit).
         private static void Flush()
