@@ -89,7 +89,7 @@ dotnet run --project Tests
 
 Output lands in `publish/portable/` or `publish/minimal/`.
 
-**Releasing:** bump `<Version>` in `geetRPCS.csproj` and push to `main`. Once CI passes, `.github/workflows/release.yml` builds the installer (`installer/build_msi.py`, needs msitools: `wixl`, `msibuild`), a portable zip and checksums, and publishes the GitHub release `v<version>`. Pushes that keep the version publish nothing. Optional hand-written notes go in `.github/release-notes/v<version>.md`; otherwise the version's CHANGELOG section is used.
+**Releasing:** bump `<Version>` in `geetRPCS.csproj` and push to `main`. Once CI passes, `.github/workflows/release.yml` builds the installer (`installer/build_msi.py`, needs the `msitools` and `wixl` packages), a portable zip and checksums, and publishes the GitHub release `v<version>`. Pushes that keep the version publish nothing. Optional hand-written notes go in `.github/release-notes/v<version>.md`; otherwise the version's CHANGELOG section is used.
 
 </details>
 

@@ -51,9 +51,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Install msitools
+      - name: Install msitools and wixl
         if: steps.ver.outputs.skip == 'false'
-        run: sudo apt-get update -q && sudo apt-get install -y -q msitools
+        run: sudo apt-get update -q && sudo apt-get install -y -q msitools wixl
 
       - name: Publish app (win-x64, single file, self-contained)
         if: steps.ver.outputs.skip == 'false'
