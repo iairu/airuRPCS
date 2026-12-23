@@ -1,0 +1,97 @@
+name: Release
+
+# Publishes a GitHub release whenever main reaches a version that has not been
+# released yet. The version is <Version> in geetRPCS.csproj: bump it to ship.
+# Pushes that keep the same version (docs, fixes on the way to a release) build
+# nothing. Runs after CI has passed on main, so a release always has green tests.
+on:
+  workflow_run:
+    workflows: [ CI ]
+    types: [ completed ]
+    branches: [ main ]
+  workflow_dispatch:   # manual run from the Actions tab (same version check)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+
+      - name: Read version
+        id: ver
+        run: |
+          VER=$(grep -oP '(?<=<Version>)[^<]+' geetRPCS.csproj | head -1)
+          [[ "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Bad <Version> '$VER' in geetRPCS.csproj"; exit 1; }
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VER" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v$VER is already released: bump <Version> in geetRPCS.csproj to publish a new release."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Releasing v$VER from $SHA"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup .NET 8
+        if: steps.ver.outputs.skip == 'false'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install msitools
+        if: steps.ver.outputs.skip == 'false'
+        run: sudo apt-get update -q && sudo apt-get install -y -q msitools
+
+      - name: Publish app (win-x64, single file, self-contained)
+        if: steps.ver.outputs.skip == 'false'
+        run: >
+          dotnet publish geetRPCS.csproj -c Release -r win-x64
+          -p:PublishSingleFile=true -p:SelfContained=true -p:EnableWindowsTargeting=true
+          --nologo --output publish-out
+
+      - name: Build installer, portable zip and checksums
+        if: steps.ver.outputs.skip == 'false'
+        run: |
+          VER=${{ steps.ver.outputs.version }}
+          mkdir -p dist
+          python3 installer/build_msi.py --publish publish-out --out "dist/airuRPCS-$VER-setup.msi" --version "$VER"
+          (cd publish-out && zip -q -r -9 "../dist/airuRPCS-v$VER-portable.zip" .)
+          # The in-app updater verifies downloads against checksums-v<version>.txt.
+          (cd dist && sha256sum "airuRPCS-$VER-setup.msi" "airuRPCS-v$VER-portable.zip" > "checksums-v$VER.txt")
+          cat "dist/checksums-v$VER.txt"
+
+      - name: Release notes
+        if: steps.ver.outputs.skip == 'false'
+        run: |
+          VER=${{ steps.ver.outputs.version }}
+          # Hand-written notes win; otherwise use the version's CHANGELOG.md section.
+          if [ -f ".github/release-notes/v$VER.md" ]; then
+            cp ".github/release-notes/v$VER.md" notes.md
+          else
+            awk -v v="## v$VER" 'index($0, v) == 1 {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
+            [ -s notes.md ] || echo "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/v$VER/CHANGELOG.md)." > notes.md
+            printf '\n## Install\n- **airuRPCS-%s-setup.msi**: installer for the current user; upgrades an existing install in place.\n- **airuRPCS-v%s-portable.zip**: unzip anywhere and run geetRPCS.exe.\n- **checksums-v%s.txt**: SHA-256 checksums.\n' "$VER" "$VER" "$VER" >> notes.md
+          fi
+          # Title from the CHANGELOG heading ("## v1.4.8 — Presence Studio").
+          TITLE=$(grep -m1 "^## v$VER" CHANGELOG.md | sed -E "s/^## v$VER *(— *)?//")
+          echo "TITLE=airuRPCS v$VER${TITLE:+ — $TITLE}" >> "$GITHUB_ENV"
+
+      - name: Publish release
+        if: steps.ver.outputs.skip == 'false'
+        run: |
+          VER=${{ steps.ver.outputs.version }}
+          gh release create "v$VER" dist/* --repo "$GITHUB_REPOSITORY" --target "$SHA" \
+            --title "$TITLE" --notes-file notes.md --latest
